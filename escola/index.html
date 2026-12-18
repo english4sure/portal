@@ -1699,6 +1699,13 @@ function executiveCfg(){
       <label class="rot" style="margin-top:10px">Alertas que você quer receber<\/label>
       ${x.alertas.map(a => `<label style="display:flex;gap:8px;align-items:center;font-size:14px;margin:4px 0"><input type="checkbox" class="eAl" value="${a.chave}" ${a.ligado ? 'checked' : ''} style="width:auto"> ${esc(a.nome)}<\/label>`).join('')}
       <p class="mudo" style="font-size:12px">Cada alerta é uma mensagem da Meta (cerca de R$ 0,04). Desligue o que não precisar.<\/p>
+      <h4 style="margin:14px 0 6px;font-size:14px">Anna responde os alunos<\/h4>
+      <label style="display:flex;gap:8px;align-items:center;font-size:14px;margin:4px 0"><input type="checkbox" id="eAnA" ${x.annaAlunos ? 'checked' : ''} style="width:auto"> Quando um aluno escrever, a Anna responde com IA (Claude Haiku)<\/label>
+      <p class="mudo" style="font-size:12px">Ela ajuda a estudar inglês em cima das aulas do aluno e responde sobre próximas aulas, homework, mensalidades, regras e portal. Relatórios e comandos ficam só nos números autorizados acima. Ela não muda nada: para remarcar, negociar ou falar com alguém, ela avisa você. Só responde com IA quem tem <b>Autoriza IA = Sim<\/b> (${x.alunos.filter(a => a.autoriza).length} de ${x.alunos.length} alunos); os outros recebem uma resposta padrão e você é avisado. As respostas a quem escreve primeiro não pagam nada à Meta.${x.emTeste ? ' <b>Agora está em modo de teste: ela ainda não responde alunos de verdade.<\/b>' : ''}<\/p>
+      <details style="margin:6px 0 10px"><summary style="cursor:pointer;font-size:13px"><b>Testar como se fosse um aluno<\/b> <span class="mudo">(não manda nada pelo WhatsApp)<\/span><\/summary>
+        <div class="grade g2" style="gap:10px;margin-top:8px"><div><label class="rot" for="eTA">Aluno<\/label><select id="eTA" onchange="S.annaHist=[];$('eTR').innerHTML=''">${x.alunos.map(a => `<option value="${esc(a.id)}">${esc(a.nome)}${a.autoriza ? '' : ' (sem autorização de IA)'}<\/option>`).join('')}<\/select><\/div>
+        <div><label class="rot" for="eTM">Mensagem do aluno<\/label><input id="eTM" placeholder="Ex.: que horas é minha aula?" onkeydown="if(event.key==='Enter')testarAnnaAluno()"><\/div><\/div>
+        <button class="btn sec peq" id="bTA" onclick="testarAnnaAluno()" style="margin-top:8px">Perguntar à Anna<\/button><div id="eTR" style="margin-top:10px"><\/div><\/details>
       ${x.webhook ? `<details style="margin-top:8px"><summary style="cursor:pointer;font-size:13px"><b>Link do webhook (para colar na Meta)<\/b><\/summary>
         <p class="mudo" style="font-size:12px">No app da Meta: WhatsApp › Configuração › Webhook › Editar. URL de callback e token de verificação abaixo; depois assine o campo <b>messages<\/b>.<\/p>
         <label class="rot">URL de callback<\/label><textarea readonly rows="2" id="eWh" style="width:100%;font-size:12px">${esc(x.webhook)}<\/textarea><button class="btn sec peq" onclick="copiar($('eWh').value)">Copiar<\/button>
@@ -1707,9 +1714,18 @@ function executiveCfg(){
       ${x.comandos.length ? `<h4 style="margin:12px 0 6px;font-size:14px">Últimos comandos<\/h4><div class="lista">${x.comandos.map(c => `<div class="item"><div class="tx"><b>${esc(c.tipo)}<\/b><small>${esc(c.data)} · ${esc(c.msg)}<\/small><\/div><\/div>`).join('')}<\/div>` : ''}`;
   }).catch(e => $('cExe').textContent = e.message);
 }
+function testarAnnaAluno(){
+  const t = $('eTM').value.trim(); if (!t) return; const b = $('bTA'); b.disabled = true; S.annaHist = S.annaHist || [];
+  const bolha = (quem, txt) => `<div style="margin:6px 0;display:flex;${quem === 'a' ? 'justify-content:flex-end' : ''}"><div style="max-width:85%;padding:8px 12px;border-radius:12px;font-size:14px;white-space:pre-wrap;background:${quem === 'a' ? '#DCF8C6' : '#fff'};border:1px solid rgba(35,29,79,.08)">${esc(txt)}<\/div><\/div>`;
+  $('eTR').insertAdjacentHTML('beforeend', bolha('a', t)); $('eTM').value = '';
+  api('painelTestarAnnaAluno', $('eTA').value, t, S.annaHist).then(r => {
+    S.annaHist.push({ role: 'user', content: t }, { role: 'assistant', content: r.resposta });
+    $('eTR').insertAdjacentHTML('beforeend', bolha('i', r.resposta) + (r.avisar ? `<p class="mudo" style="font-size:12px;margin:2px 0 8px">Aqui ela avisaria você: ${esc(r.motivo || 'precisa de atenção')}<\/p>` : '') + (r.autoriza ? '' : '<p class="mudo" style="font-size:12px">Este aluno não autorizou IA: no WhatsApp de verdade ele receberia a resposta padrão.<\/p>'));
+  }).catch(falhou).finally(() => { b.disabled = false; });
+}
 function salvarExe(){
   const al = Array.from(document.querySelectorAll('.eAl')).filter(c => c.checked).map(c => c.value);
-  api('painelSalvarExecutive', { dono: $('eDono').value, autorizados: $('eAut').value, alertas: al }).then(() => { toast('Salvo.'); executiveCfg(); relatoriosCfg(); }).catch(falhou);
+  api('painelSalvarExecutive', { dono: $('eDono').value, autorizados: $('eAut').value, alertas: al, annaAlunos: $('eAnA').checked }).then(() => { toast('Salvo.'); executiveCfg(); relatoriosCfg(); }).catch(falhou);
 }
 
 /* v13 · Relatórios: canal de cada um, por teacher, prévias */
