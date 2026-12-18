@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Painel da escola English 4Sure · versão 2026-12-18 · v13 · gerado do Painel.html do Apps Script. Não edite aqui. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32-v2.png">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<title>Painel da escola · English 4Sure</title>
+<script>window.E4S_API = 'https://script.google.com/macros/s/AKfycbx6UqJxNfp20SDhf-_7R9GbslwmUWfXw7ZjTCPqFeU0jAsdsbplzYWKgBMVS3scb1SVhA/exec';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--indigo:#231D4F;--indigo2:#3A3470;--ambar:#F6B21B;--papel:#F6F3EC;--grafite:#4E4B66;--nevoa:#E4E2EE;--ok:#1E7A4F;--erro:#B3362B;--alerta:#7A5200;--branco:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--papel);color:var(--indigo);font:14px/1.5 "DM Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Montserrat,Arial;margin:0;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.hide{display:none!important}
+
+/* ---------- Login ---------- */
+#login{position:fixed;inset:0;z-index:90;display:grid;grid-template-columns:1.1fr 1fr;background:var(--papel)}
+#login .lado{background:var(--indigo);color:var(--papel);padding:48px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+#login .lado .logo svg{width:220px;height:auto}
+#login .lado h1{font-size:34px;line-height:1.12;max-width:420px}
+#login .lado h1 em{font-style:normal;color:var(--ambar)}
+#login .lado p{opacity:.8;max-width:420px}
+#login .lado .tag{font:700 11px Montserrat;letter-spacing:.2em;color:var(--ambar)}
+#login .dedos{position:absolute;right:-30px;bottom:-40px;width:300px;fill:var(--ambar);opacity:.12}
+#login form{align-self:center;justify-self:center;width:min(380px,90vw);background:#fff;border-radius:18px;padding:28px;box-shadow:0 10px 40px rgba(35,29,79,.08)}
+#login form h2{font-size:20px;margin-bottom:4px}
+#login form .dica{color:var(--grafite);margin:0 0 18px;font-size:13px}
+
+/* ---------- Estrutura ---------- */
+#app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+#lado{background:var(--indigo);color:var(--papel);padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column}
+#lado .logo{padding:4px 10px 18px}
+#lado .logo svg{width:150px;height:auto}
+#lado .grupo{font:700 10.5px Montserrat;letter-spacing:.16em;text-transform:uppercase;opacity:.55;margin:16px 10px 6px}
+#lado nav button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--papel);padding:9px 10px;border-radius:10px;cursor:pointer;font-weight:500;text-align:left}
+#lado nav button:hover{background:rgba(255,255,255,.07)}
+#lado nav button.on{background:var(--ambar);color:var(--indigo);font-weight:700}
+#lado nav button .ic{width:18px;height:18px;flex:none;opacity:.9}
+#lado nav button .n{margin-left:auto;background:var(--ambar);color:var(--indigo);border-radius:999px;font:800 11px Montserrat;padding:1px 7px}
+#lado nav button.on .n{background:var(--indigo);color:var(--ambar)}
+#lado .pe{margin-top:auto;padding:14px 10px 0;border-top:1px solid rgba(255,255,255,.12);font-size:12px;opacity:.85}
+#lado .pe button{margin-top:8px}
+main{min-width:0;padding:26px 32px 60px}
+.topo{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.topo h1{font-size:26px}
+.topo .sub{color:var(--grafite);margin-top:2px}
+.topo .acoes{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+#menuBtn{display:none}
+
+/* ---------- Componentes ---------- */
+.btn{border:0;border-radius:10px;padding:9px 15px;font:700 13px Montserrat,Arial;cursor:pointer;background:var(--indigo);color:var(--papel);display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+.btn:hover{filter:brightness(1.12)}
+.btn.ambar{background:var(--ambar);color:var(--indigo)}
+.btn.sec{background:#fff;color:var(--indigo);border:1.5px solid var(--nevoa)}
+.btn.verde{background:var(--ok);color:#fff}
+.btn.perigo{background:#fff;color:var(--erro);border:1.5px solid #f0d4d1}
+.btn.peq{padding:6px 10px;font-size:12px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn.bloco{width:100%;justify-content:center;padding:12px}
+.cartao{background:#fff;border-radius:16px;padding:18px;box-shadow:0 1px 0 rgba(35,29,79,.04)}
+.cartao h3{font-size:14px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.cartao h3 .extra{margin-left:auto;font:500 12px "DM Sans";color:var(--grafite)}
+.grade{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.num{background:var(--indigo);color:var(--papel);border-radius:16px;padding:16px;cursor:pointer;position:relative;overflow:hidden;border:0;text-align:left}
+.num:hover{background:var(--indigo2)}
+.num b{display:block;font:800 28px Montserrat;color:var(--ambar);line-height:1.1}
+.num span{font-size:13px;opacity:.9}
+.num.claro{background:#fff;color:var(--indigo);border:1.5px solid var(--nevoa)}
+.num.claro b{color:var(--indigo)}
+.num.alerta b{color:#FFB4A8}
+.num.claro.alerta b{color:var(--erro)}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 9px;font:700 11px Montserrat;background:var(--nevoa);color:var(--indigo);white-space:nowrap}
+.chip.ok{background:#DDF0E6;color:var(--ok)}
+.chip.erro{background:#F7DEDA;color:var(--erro)}
+.chip.alerta{background:#FDF0D2;color:var(--alerta)}
+.chip.ambar{background:var(--ambar);color:var(--indigo)}
+.chip.indigo{background:var(--indigo);color:var(--papel)}
+.lista{display:flex;flex-direction:column}
+.item{display:flex;gap:12px;align-items:center;padding:11px 4px;border-top:1px solid var(--nevoa)}
+.selbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#FFF6E0;border:1px solid #F6B21B;border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.selFin{width:20px!important;height:20px;flex:0 0 20px;padding:0;accent-color:#231D4F}
+.item:first-child{border-top:0}
+.item .tx{min-width:0;flex:1}
+.item .tx b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .tx small{color:var(--grafite);display:block}
+.item .ac{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.data{width:46px;flex:none;text-align:center;border-radius:10px;background:var(--papel);padding:4px 0;line-height:1.1}
+.data span{display:block;font:700 9.5px Montserrat;letter-spacing:.1em;text-transform:uppercase;color:var(--grafite)}
+.data b{font:800 17px Montserrat}
+.data.hoje{background:var(--ambar)}
+.vazio{color:var(--grafite);padding:14px 4px;font-size:13px}
+.barra{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.barra input[type=search]{flex:1;min-width:180px}
+.filtros{display:flex;gap:6px;flex-wrap:wrap}
+.filtros button{border:1.5px solid var(--nevoa);background:#fff;border-radius:999px;padding:5px 12px;font:600 12px Montserrat;cursor:pointer;color:var(--indigo)}
+.filtros button.on{background:var(--indigo);color:var(--papel);border-color:var(--indigo)}
+.abas{display:flex;gap:4px;border-bottom:2px solid var(--nevoa);margin-bottom:16px;flex-wrap:wrap}
+.abas button{border:0;background:none;padding:10px 14px;font:700 13px Montserrat;cursor:pointer;color:var(--grafite);border-bottom:3px solid transparent;margin-bottom:-2px}
+.abas button.on{color:var(--indigo);border-color:var(--ambar)}
+input,select,textarea{width:100%;padding:9px 11px;border:1.5px solid var(--nevoa);border-radius:10px;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--indigo2)}
+textarea{min-height:90px;resize:vertical}
+label.rot{display:block;font-weight:700;font-size:12px;margin:10px 0 4px}
+label.rot em{font-style:normal;font-weight:400;color:var(--grafite)}
+.erro-msg{color:var(--erro);font-size:13px;min-height:18px;margin-top:8px}
+
+/* tabela */
+.tab{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+.tab th{text-align:left;font:700 11px Montserrat;letter-spacing:.06em;text-transform:uppercase;color:var(--grafite);padding:11px 12px;background:#FBFAF7;border-bottom:1px solid var(--nevoa)}
+.tab td{padding:11px 12px;border-bottom:1px solid var(--nevoa);vertical-align:top;max-width:320px;overflow:hidden;text-overflow:ellipsis}
+.tab tr:last-child td{border-bottom:0}
+.tab tbody tr{cursor:pointer}
+.tab tbody tr:hover td{background:#FBFAF7}
+.tab td.long{white-space:nowrap}
+.rolar{overflow:auto;border-radius:14px;box-shadow:0 1px 0 rgba(35,29,79,.04)}
+
+/* modal */
+#fundo{position:fixed;inset:0;background:rgba(35,29,79,.45);z-index:80;display:flex;justify-content:flex-end}
+#painelLado{width:min(560px,100%);height:100%;background:var(--papel);overflow:auto;padding:22px 24px 30px;box-shadow:-10px 0 40px rgba(0,0,0,.15)}
+#painelLado .cab{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+#painelLado .cab h2{font-size:19px;flex:1}
+#painelLado .rodape{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.fechar{border:0;background:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1}
+.nota{background:#FDF0D2;border-left:4px solid var(--ambar);border-radius:8px;padding:9px 12px;font-size:13px;margin:8px 0}
+.codigo{font:800 30px Montserrat;letter-spacing:.2em;border:2px dashed var(--ambar);border-radius:14px;padding:10px 18px;display:inline-block;background:#fff;margin:6px 0}
+
+/* ferramenta (planejador, cadastro, matrícula) */
+#ferr{position:fixed;inset:0;z-index:70;background:var(--papel);display:flex;flex-direction:column}
+#ferr .barraF{background:var(--indigo);color:var(--papel);display:flex;align-items:center;gap:12px;padding:10px 16px}
+#ferr .barraF b{font:700 15px Montserrat}
+#ferr .barraF button{background:rgba(255,255,255,.1);color:var(--papel);border:0;border-radius:8px;padding:7px 12px;font:700 12px Montserrat;cursor:pointer}
+#ferr iframe{flex:1;border:0;width:100%;background:var(--papel)}
+#ferr .carregando{position:absolute;inset:56px 0 0;display:grid;place-items:center;color:var(--grafite)}
+
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--indigo);color:var(--papel);padding:11px 18px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:99;pointer-events:none;max-width:90vw}
+#toast.on{opacity:1;transform:translateX(-50%)}
+#toast.ruim{background:var(--erro)}
+.girando{display:inline-block;width:16px;height:16px;border:2.5px solid var(--nevoa);border-top-color:var(--ambar);border-radius:50%;animation:g 0.8s linear infinite;vertical-align:middle}
+@keyframes g{to{transform:rotate(360deg)}}
+.carga{padding:40px;text-align:center;color:var(--grafite)}
+.dias{display:flex;gap:6px;flex-wrap:wrap}
+.dias button{border:1.5px solid var(--nevoa);background:#fff;border-radius:999px;padding:6px 12px;font:700 12px Montserrat;cursor:pointer}
+.dias button.on{background:var(--indigo);color:var(--papel);border-color:var(--indigo)}
+.verif .l{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--nevoa)}
+.verif .l i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:11px;flex:none;margin-top:1px}
+
+@media (max-width: 1100px){ .g4{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width: 860px){
+  #login{grid-template-columns:1fr}
+  #login .lado{padding:28px;min-height:220px}
+  #login .lado h1{font-size:24px}
+  #login form{margin:-40px auto 30px;position:relative}
+  #app{grid-template-columns:1fr}
+  #lado{position:fixed;left:0;top:0;bottom:0;width:260px;z-index:50;transform:translateX(-100%);transition:.25s}
+  #lado.aberto{transform:none;box-shadow:0 0 0 100vmax rgba(35,29,79,.45)}
+  #menuBtn{display:inline-flex}
+  main{padding:16px 14px 60px}
+  .topo h1{font-size:21px}
+  .g2,.g3{grid-template-columns:1fr}
+  .tab .opc{display:none}
+  .item{flex-wrap:wrap}
+  .item .ac{width:100%;justify-content:flex-start}
+  #inicio{display:flex;flex-direction:column}
+  #inicio .agora{display:contents}
+  #inicio .agora > :first-child{order:-1;margin-bottom:14px}
+  #inicio .agora > :last-child{order:2;margin-top:14px}
+  #inicio .g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #inicio .g4 + .g4{margin-top:8px !important}
+  #inicio .num{padding:10px 12px;border-radius:12px}
+  #inicio .num b{font-size:19px}
+  #inicio .num span{font-size:11.5px;display:block;line-height:1.25}
+}
+.url{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.verif details summary{cursor:pointer;font-weight:700;padding:10px 0 4px;color:var(--grafite)}
+.verif .l .acao{margin-left:auto;flex:none}
+
+/* v9 · Financeiro */
+.manter{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:12px;cursor:pointer}
+.manter input{width:16px;height:16px;margin:0;accent-color:var(--indigo)}
+.metaB{height:6px;background:var(--nevoa);border-radius:4px;margin-top:10px;overflow:hidden}.metaB div{height:100%;background:var(--ok);border-radius:4px}
+.metaT{display:block;font-size:12px;color:var(--grafite);margin-top:6px}.metaT a,.num span a{color:inherit;font-weight:600}
+.miniStats{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:13px;color:var(--grafite)}.miniStats b{color:var(--indigo)}
+.alertasF{display:flex;flex-direction:column;gap:8px}
+.alertaF{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#FDF6E6;font-size:14px}
+.alertaF.erro{background:#FBEAE7}.alertaF span{flex:1}
+.alertaF i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 13px Montserrat;font-style:normal;color:#fff;background:var(--alerta)}
+.alertaF.erro i{background:var(--erro)}
+.cabProj{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.cabProj h3{flex:1}
+.resumoProj{font-size:14px;color:var(--grafite);margin:10px 0}
+.legendaF{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--grafite);margin-bottom:6px}
+.legendaF i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legendaF i.listra{background:repeating-linear-gradient(45deg,#5B4FC4 0 2px,#ECEAF8 2px 5px)}
+.legendaF i.linha{height:2px;border-radius:0;vertical-align:3px;width:16px}.legendaF i.trac{background:repeating-linear-gradient(90deg,#4E4B66 0 5px,transparent 5px 9px)}
+.grafF{position:relative}.grafF svg{width:100%;height:auto;display:block}
+.grafF .eixo{font:11px 'DM Sans',sans-serif;fill:#4E4B66}.grafF .eixo.hoje{font-weight:700;fill:#231D4F}
+.barraF{cursor:pointer;outline:none}.barraF:hover rect:not([fill=transparent]),.barraF:focus rect:not([fill=transparent]){filter:brightness(1.12)}
+.dicaG{position:absolute;width:200px;background:#fff;border:1px solid var(--nevoa);box-shadow:0 6px 20px rgba(35,29,79,.12);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--grafite);pointer-events:none}
+.dicaG b{color:var(--indigo);font-size:13px}.dicaG .tit{font-weight:700;color:var(--indigo);margin-bottom:4px}.dicaG .tot{border-top:1px solid var(--nevoa);margin-top:3px;padding-top:3px}
+.rolaT{overflow-x:auto}.tabProj{width:100%;border-collapse:collapse;font-size:13px}.tabProj th,.tabProj td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--nevoa);white-space:nowrap}
+.tabProj th:first-child,.tabProj td:first-child{text-align:left}.tabProj tr.atual td{background:#F4F2FB}.tabProj tr.passado td{color:var(--grafite)}
+.simul{margin-top:12px;border-top:1px solid var(--nevoa);padding-top:10px}.simul summary{cursor:pointer;font-weight:600;color:var(--indigo)}
+.testePix{margin-top:18px;border-top:1px solid var(--nevoa);padding-top:14px}.testePix textarea{width:100%;font:12px monospace;margin:8px 0}
+.qrPix{display:flex;justify-content:center;margin:8px 0}.qrPix img,.qrPix canvas{border:8px solid #fff;border-radius:8px}
+
+/* ===== v12 · visual de plataforma (computador) ===== */
+body{background:#F3F1EA}
+main{background:radial-gradient(1100px 360px at 75% -140px,rgba(91,79,196,.10),transparent 70%),radial-gradient(800px 280px at 0 0,rgba(246,178,27,.07),transparent 60%)}
+#lado{background:linear-gradient(180deg,#231D4F 0%,#1A1540 100%);box-shadow:4px 0 24px rgba(35,29,79,.12)}
+#lado nav button{padding:10px 12px;border-radius:12px;transition:background .15s}
+#lado nav button.on{box-shadow:0 6px 18px rgba(246,178,27,.25)}
+#buscaBtn{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 6px;padding:9px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#CFCBE6;cursor:pointer;font-size:13px}
+#buscaBtn:hover{background:rgba(255,255,255,.1);color:#fff}
+#buscaBtn svg{width:16px;height:16px;flex:none}#buscaBtn span{flex:1;text-align:left}
+kbd{font:700 10px Montserrat,Arial;background:rgba(255,255,255,.12);border-radius:6px;padding:2px 6px;color:inherit}
+.topo h1{font-size:28px;font-weight:800}
+.cartao{border-radius:18px;box-shadow:0 1px 2px rgba(35,29,79,.04),0 10px 30px rgba(35,29,79,.06);border:1px solid rgba(35,29,79,.05)}
+.num{border-radius:18px;background:linear-gradient(135deg,#231D4F 0%,#3A3470 100%);box-shadow:0 10px 24px rgba(35,29,79,.16);transition:transform .12s,box-shadow .12s}
+.num:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(35,29,79,.22);background:linear-gradient(135deg,#2A2360 0%,#433C80 100%)}
+.num.claro{background:#fff;border:1px solid rgba(35,29,79,.06);box-shadow:0 1px 2px rgba(35,29,79,.04),0 8px 22px rgba(35,29,79,.06)}
+.num.claro:hover{background:#fff}
+.btn{transition:filter .12s,transform .05s}.btn:active{transform:translateY(1px)}
+a.lk{text-decoration:none;border-bottom:1.5px solid transparent}a.lk:hover{border-bottom-color:var(--ambar)}
+/* ficha do aluno */
+.ficha-topo{display:flex;gap:14px;align-items:center;margin:4px 0 12px}
+.ficha-topo h3{font-size:20px}.ficha-topo small{color:var(--grafite)}
+.ficha-av{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#231D4F,#3A3470);color:var(--ambar);display:grid;place-items:center;font:800 20px Montserrat}
+.ficha-acoes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.ficha-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.ficha-nums div{background:#fff;border-radius:14px;padding:10px;border:1px solid rgba(35,29,79,.06)}
+.ficha-nums b{display:block;font:800 18px Montserrat;line-height:1.2}.ficha-nums b.erro{color:var(--erro);font-size:14px}.ficha-nums span{font-size:11px;color:var(--grafite)}
+#painelLado .cartao{margin-bottom:12px}
+/* busca rápida */
+#busca{position:fixed;inset:0;z-index:95;background:rgba(26,21,64,.5);backdrop-filter:blur(3px);display:flex;justify-content:center;align-items:flex-start;padding:12vh 16px 16px}
+#busca .bx{width:min(640px,100%);background:#fff;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.3);overflow:hidden}
+.bx-in{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--nevoa)}
+.bx-in svg{width:20px;height:20px;color:var(--grafite);flex:none}
+.bx-in input{flex:1;border:0;outline:none;font-size:16px;background:none;padding:4px 0}
+.bx-in kbd{background:var(--nevoa);color:var(--grafite)}
+#bRes{max-height:52vh;overflow:auto;padding:6px}
+.bx-dica{color:var(--grafite);font-size:13px;padding:14px 12px;margin:0}
+.bx-it{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:10px 12px;border-radius:12px;cursor:pointer;text-align:left}
+.bx-it.on{background:#F1EFFB}
+.bx-ic{width:34px;height:34px;border-radius:10px;background:var(--papel);display:grid;place-items:center;flex:none}
+.bx-tx{flex:1;min-width:0;display:flex;flex-direction:column}.bx-tx b{font-family:Montserrat;font-size:14px}.bx-tx small{color:var(--grafite);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:860px){ .ficha-nums{grid-template-columns:1fr 1fr} }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="dedos" viewBox="0 0 160 140">
+    <rect x="14" y="40" width="24" height="112" rx="12" transform="rotate(-8 26 152)"/>
+    <rect x="54" y="8" width="24" height="136" rx="12" transform="rotate(-3 66 144)"/>
+    <rect x="94" y="8" width="24" height="136" rx="12" transform="rotate(3 106 144)"/>
+    <rect x="134" y="32" width="24" height="112" rx="12" transform="rotate(8 146 144)"/>
+  </symbol>
+</svg>
+
+<!-- ================= LOGIN ================= -->
+<section id="login" class="hide">
+  <div class="lado">
+    <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 638.99 221.97" width="638.99" height="221.97"><g transform="translate(23.67,23.67)"><path transform="translate(0.00,0.00) scale(1.17) translate(-7.04,-6.91)" fill="#F6B21B" d="M 47.07 11 L 56.16 77.74 L 41.11 79.76 L 32.02 13.02 Z M 79.32 6.91 L 80.11 76.76
+L 64.94 76.88 L 64.16 7.03 Z M 114.84 13.98 L 105.49 80.46 L 90.45 78.38 L 99.79 11.9 Z M 21.97 46.1 C 23.11 52.22 24 58.49 24.93 65.01 C 28.32 88.81 32.23 116.24 46.3 130.72 C 54.88 139.55 65.39 142.13 74.7 140.82
+C 79.4 140.16 83.78 138.52 87.45 136.21 C 90.94 134.02 93.73 131.25 95.45 128.18 C 97.52 124.51 97.94 120.29 95.88 116.18 C 90.77 105.95 67.29 107.3 57.63 107.86 C 55.7 107.98 54.18 108.06 53.45 108.06 L 53.45 92.84 C 54.39 92.84 55.45 92.78 56.8 92.7
+C 69.34 91.97 99.84 90.21 109.44 109.39 C 114 118.52 113.15 127.71 108.71 135.62 C 105.76 140.89 101.16 145.53 95.54 149.06 C 90.1 152.48 83.65 154.89 76.79 155.86 C 63.15 157.79 47.82 154.07 35.41 141.3 C 17.88 123.26 13.59 93.21 9.88 67.15
+C 8.94 60.54 8.03 54.19 7.04 48.83 Z
+M 21.97 46.1 "></path><g transform="translate(142.13,68.60)"><path transform="translate(0.00,0.00)" fill="#F6F3EC" d="M7.14 0.0V-68.6H60.48V-54.01H25.61V-14.59H61.79V0.0ZM24.3 -27.8V-41.82H56.39V-27.8Z M72.02 0.0
+V-68.6H87.41L125.74 -22.15H118.43V-68.6H136.78V0.0H121.38L83.06 -46.45H90.36
+V0.0Z M184.18 1.31Q175.99 1.31 169.09 -1.28Q162.2 -3.88 157.12 -8.66Q152.05 -13.45 149.24 -19.96Q146.44 -26.47 146.44 -34.3Q146.44 -42.13 149.24 -48.64Q152.05 -55.15 157.17 -59.94Q162.29 -64.72 169.25 -67.32Q176.21 -69.91 184.56 -69.91Q194.1 -69.91 201.67 -66.74Q209.24 -63.56 214.29 -57.55L202.35 -46.72Q198.79 -50.59 194.64 -52.5Q190.49 -54.41 185.48 -54.41Q180.97 -54.41 177.25 -52.99Q173.53 -51.56 170.87 -48.89Q168.21 -46.22 166.76 -42.54Q165.32 -38.86 165.32 -34.3Q165.32 -29.9 166.76 -26.19Q168.21 -22.48 170.87 -19.79Q173.53 -17.11 177.17 -15.65Q180.81 -14.19 185.26 -14.19Q189.69 -14.19 193.84 -15.63Q198 -17.08 202.25 -20.57L212.77 -7.41Q206.89 -3.16 199.25 -0.92Q191.62 1.31 184.18 1.31ZM212.77 -7.41 196.11 -9.8
+V-35.69H212.77Z M224.6 0.0V-68.6H243.32V-14.9H276.35V0.0Z M283.3 0.0V-68.6H302.02
+V0.0Z M339.08 1.31Q330.71 1.31 322.97 -0.79Q315.22 -2.89 310.39 -6.25L316.57 -20.14Q321.15 -17.12 327.19 -15.22Q333.24 -13.32 339.21 -13.32Q343.41 -13.32 345.92 -14.07Q348.42 -14.82 349.59 -16.16Q350.77 -17.5 350.77 -19.25Q350.77 -21.66 348.64 -23.08Q346.51 -24.5 343.03 -25.42Q339.56 -26.33 335.4 -27.22Q331.24 -28.11 327.04 -29.46Q322.85 -30.81 319.38 -33.01Q315.91 -35.21 313.78 -38.82Q311.65 -42.42 311.65 -47.91Q311.65 -53.95 314.97 -58.94Q318.29 -63.93 324.98 -66.92Q331.67 -69.91 341.75 -69.91Q348.38 -69.91 354.86 -68.41Q361.33 -66.9 366.36 -63.9L360.63 -50.04Q355.75 -52.69 350.94 -53.98Q346.14 -55.28 341.59 -55.28Q337.46 -55.28 334.92 -54.4Q332.39 -53.52 331.26 -52.07Q330.14 -50.62 330.14 -48.83Q330.14 -46.49 332.27 -45.1Q334.4 -43.71 337.87 -42.84Q341.35 -41.97 345.54 -41.1Q349.73 -40.22 353.89 -38.89Q358.06 -37.55 361.53 -35.37Q365 -33.19 367.13 -29.62Q369.26 -26.05 369.26 -20.66Q369.26 -14.71 365.92 -9.72Q362.58 -4.73 355.9 -1.71Q349.22 1.31 339.08 1.31Z M423.63 0.0
+V-68.6H442.34V0.0ZM377.58 0.0V-68.6H396.3V0.0ZM394.95 -27.02V-42.6H424.94V-27.02Z"></path></g><g transform="translate(142.13,174.63)"><path transform="translate(0.00,0.00)" fill="#F6B21B" d="M3.58 -17.57
+V-33.59L44.39 -90.03H69.86L30.18 -33.59L18.46 -37.12H88.88V-17.57ZM51.4 0.0V-17.57L52.11 -37.12V-52.73H75.26
+V0.0Z"></path><path transform="translate(87.85,0.00)" fill="#F6F3EC" d="M40.52 1.73Q29.54 1.73 19.37 -1.04Q9.2 -3.8 2.86 -8.2L10.97 -26.43Q16.98 -22.46 24.91 -19.98Q32.84 -17.49 40.68 -17.49Q46.2 -17.49 49.49 -18.47Q52.78 -19.45 54.32 -21.21Q55.85 -22.97 55.85 -25.27Q55.85 -28.42 53.06 -30.29Q50.26 -32.16 45.7 -33.36Q41.15 -34.56 35.69 -35.72Q30.22 -36.89 24.72 -38.67Q19.21 -40.44 14.66 -43.33Q10.1 -46.22 7.31 -50.95Q4.51 -55.67 4.51 -62.88Q4.51 -70.81 8.87 -77.36Q13.24 -83.91 22.01 -87.83Q30.79 -91.76 44.02 -91.76Q52.73 -91.76 61.22 -89.78Q69.72 -87.81 76.32 -83.87L68.8 -65.67Q62.39 -69.16 56.08 -70.85Q49.77 -72.55 43.81 -72.55Q38.39 -72.55 35.06 -71.4Q31.73 -70.24 30.26 -68.34Q28.78 -66.44 28.78 -64.09Q28.78 -61.01 31.58 -59.19Q34.38 -57.36 38.93 -56.23Q43.49 -55.09 48.99 -53.94Q54.5 -52.79 59.96 -51.04Q65.42 -49.29 69.98 -46.42Q74.53 -43.56 77.33 -38.87Q80.13 -34.18 80.13 -27.11Q80.13 -19.31 75.74 -12.76Q71.35 -6.21 62.59 -2.24Q53.83 1.73 40.52 1.73Z M132.23 1.73Q112.48 1.73 101.37 -9.13Q90.27 -19.99 90.27 -39.99
+V-90.03H114.84V-40.75Q114.84 -28.94 119.52 -23.78Q124.2 -18.62 132.44 -18.62Q140.77 -18.62 145.41 -23.78Q150.05 -28.94 150.05 -40.75V-90.03
+H174.2V-39.99Q174.2 -19.99 163.09 -9.13Q151.99 1.73 132.23 1.73Z M190.85 0.0V-90.03
+H230.68Q250.25 -90.03 260.82 -81.16Q271.39 -72.29 271.39 -56.88Q271.39 -46.7 266.53 -39.35Q261.68 -31.99 252.75 -28.07Q243.81 -24.16 231.49 -24.16
+H204.48L215.42 -34.54V0.0ZM246.83 0.0 224.43 -32.75H250.55L273.17 0.0ZM215.42 -31.86 204.48 -43.21
+H230.09Q238.38 -43.21 242.5 -46.84Q246.61 -50.48 246.61 -56.88Q246.61 -63.34 242.5 -66.95Q238.38 -70.56 230.09 -70.56
+H204.48L215.42 -81.95Z M284.62 0.0V-90.03H354.62V-70.89H308.86V-19.15H356.34V0.0ZM307.13 -36.48V-54.88H349.25V-36.48Z"></path></g></g></svg></div>
+    <div>
+      <div class="tag">PAINEL DA ESCOLA</div>
+      <h1 style="margin-top:10px">Tudo da escola <em>num lugar só.</em></h1>
+      <p>Alunos, contratos, planos de aula, agenda, homework e financeiro. Sem abrir a planilha.</p>
+    </div>
+    <svg class="dedos"><use href="#dedos"/></svg>
+  </div>
+  <form id="fLogin" autocomplete="on">
+    <h2>Entrar</h2>
+    <p class="dica">Só para a coordenação da escola.</p>
+    <label class="rot" for="lEmail">E-mail</label>
+    <input id="lEmail" type="email" autocomplete="username" required>
+    <label class="rot" for="lSenha">Senha do painel</label>
+    <input id="lSenha" type="password" autocomplete="current-password" required>
+    <label class="manter"><input id="lManter" type="checkbox" checked> Manter conectado neste computador (7 dias)</label>
+    <div class="erro-msg" id="lErro"></div>
+    <button class="btn ambar bloco" id="lBtn" type="submit">Entrar</button>
+    <p class="dica hide" id="lBloq" style="margin-top:12px">Seu navegador está bloqueando o armazenamento deste site, então o login não fica salvo entre as abas. Para liberar no Chrome: Configurações › Privacidade e segurança › Cookies de terceiros › Sites permitidos a usar cookies de terceiros › Adicionar: <b>[*.]googleusercontent.com</b></p>
+  </form>
+</section>
+
+<!-- ================= APP ================= -->
+<div id="app" class="hide">
+  <aside id="lado">
+    <div class="logo" id="logoLado"><!-- logo copiado do login (v7) --></div>
+    <button id="buscaBtn" onclick="abrirBusca()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar</span><kbd>Ctrl K</kbd></button>
+    <nav id="nav"></nav>
+    <div class="pe"><div id="quem"></div><button class="btn sec peq" onclick="sair()">Sair</button></div>
+  </aside>
+  <main>
+    <div class="topo">
+      <button class="btn sec peq" id="menuBtn" onclick="$('lado').classList.toggle('aberto')">☰ Menu</button>
+      <div><h1 id="tTitulo">Início</h1><div class="sub" id="tSub"></div></div>
+      <div class="acoes" id="tAcoes"></div>
+    </div>
+    <div id="tela"></div>
+  </main>
+</div>
+
+<div id="fundo" class="hide" onclick="if(event.target===this)fecharLado()"><div id="painelLado"></div></div>
+<div id="busca" class="hide" onclick="if(event.target===this)fecharBusca()"><div class="bx"><div class="bx-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="bQ" placeholder="Buscar aluno, turma, plano ou material…" autocomplete="off" oninput="buscarDigitado()" onkeydown="teclaBusca(event)"><kbd>Esc</kbd></div><div id="bRes"><p class="bx-dica">Digite pelo menos 2 letras. Dica: abra esta busca de qualquer tela com <b>Ctrl K</b> ou <b>/</b>.</p></div></div></div>
+<div id="ferr" class="hide"><div class="barraF"><button onclick="voltarDaFerramenta()">‹ Voltar ao painel</button><b id="ferrT"></b></div><div class="carregando" id="ferrC"><span><span class="girando"></span> Abrindo…</span></div><iframe id="ferrI" title="Ferramenta"></iframe></div>
+<div id="toast"></div>
+
+<script>
+// o logo da barra lateral é uma cópia do logo do login (página 12 KB mais leve)
+(function(){ var o = document.querySelector('#login .logo svg'), d = document.getElementById('logoLado'); if (o && d) d.innerHTML = o.outerHTML; })();
+/* ================= Servidor ================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* O Chrome com "bloquear cookies de terceiros" proíbe sessionStorage aqui: guarda na memória nesse caso. */
+const ARM = (() => { const mem = {}; let ss = null; try { ss = window.sessionStorage; ss.getItem('x'); } catch (e) { ss = null; }
+  return { get: k => { try { return ss ? ss.getItem(k) : (k in mem ? mem[k] : null); } catch (e) { return mem[k] || null; } },
+           set: (k, v) => { mem[k] = v; try { ss && ss.setItem(k, v); } catch (e) {} },
+           del: k => { delete mem[k]; try { ss && ss.removeItem(k); } catch (e) {} } }; })();
+// v9: login salvo no computador (vale para todas as abas). Se o navegador bloquear, fica só nesta aba.
+const LS = (() => { try { const l = window.localStorage; l.getItem('x'); return l; } catch (e) { return null; } })();
+const LOGIN = {
+  get: () => { try { return (LS && LS.getItem('painel_token')) || ARM.get('painel_token'); } catch (e) { return ARM.get('painel_token'); } },
+  set: (t, manter) => { LOGIN.del(); if (manter && LS) { try { LS.setItem('painel_token', t); return; } catch (e) {} } ARM.set('painel_token', t); },
+  del: () => { ARM.del('painel_token'); try { LS && LS.removeItem('painel_token'); } catch (e) {} }
+};
+let TOKEN = LOGIN.get();
+const S = { tela: 'inicio', cache: {} };
+/* v13: lembrar a aba aberta (F5 / atualizar volta para ela). Usa o endereço da página (#aba) e o armazenamento do navegador. */
+const ABA_URL = (() => {
+  let params = null;
+  const gs = () => window.google && google.script && google.script.history && google.script.url;
+  return {
+    ler(cb){
+      try { if (gs()) return google.script.url.getLocation(l => { params = (l && l.parameter) || {}; cb(String((l && l.hash) || '')); }); } catch (e) {}
+      cb(String(location.hash || '').replace(/^#/, ''));
+    },
+    gravar(a){
+      try { if (gs()) { if (params) google.script.history.replace(null, params, a); return; } } catch (e) {}
+      try { history.replaceState(null, '', '#' + a); } catch (e) {}
+    }
+  };
+})();
+
+
+const NO_GOOGLE = !(window.google && google.script && google.script.run);
+function chamar(fn, args){
+  if (NO_GOOGLE && window.E4S_API) return chamarWeb(fn, args);
+  return new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...args));
+}
+/* v13: painel aberto pelo GitHub (abre na hora) — fala com o Apps Script pela internet. */
+function chamarWeb(fn, args, tentativa){
+  return fetch(window.E4S_API, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) })
+    .then(r => r.text())
+    .then(t => { let j; try { j = JSON.parse(t); } catch (e) { throw new Error('O servidor da escola não respondeu direito. Tente de novo em instantes.'); }
+      if (!j.ok) throw new Error(j.erro || 'Erro no servidor.'); return j.v; })
+    .catch(e => {
+      const rede = e instanceof TypeError;
+      if (rede && !tentativa) return new Promise(r => setTimeout(r, 800)).then(() => chamarWeb(fn, args, 1));
+      throw rede ? new Error('Sem conexão com a internet agora.') : e;
+    });
+}
+/* v8: telas abrem na hora com o que já foi carregado e atualizam em segundo plano. */
+const LEITURAS = ['painelInicio', 'painelAgenda', 'painelPlanejamento', 'painelAlunos', 'painelFinanceiro', 'painelIA'];
+const MEMO = {};
+LEITURAS.forEach(fn => { const j = ARM.get('memo_' + fn); if (j) { try { MEMO[fn] = { d: JSON.parse(j), j: j }; } catch (e) {} } });
+function guardarMemo(fn, d){ const j = JSON.stringify(d); MEMO[fn] = { d: d, j: j }; try { ARM.set('memo_' + fn, j); } catch (e) {} return j; }
+function limparMemo(){ Object.keys(MEMO).forEach(k => { delete MEMO[k]; ARM.del('memo_' + k); }); }
+/** Como api(), mas chama a função de desenho duas vezes se precisar: já com o que tinha e de novo se o servidor trouxer algo diferente. */
+function apiR(fn){
+  const cb = {}, tela = S.tela, tinha = MEMO[fn];
+  const r = { then(f){ cb.ok = f; return r; }, catch(f){ cb.no = f; return r; } };
+  const vale = () => S.tela === tela;
+  if (tinha) setTimeout(() => { if (vale() && cb.ok) cb.ok(tinha.d); }, 0);
+  api(fn).then(d => { const j = guardarMemo(fn, d); if (vale() && cb.ok && (!tinha || tinha.j !== j)) cb.ok(d); })
+    .catch(e => { if (!tinha && vale() && cb.no) cb.no(e); });
+  return r;
+}
+/** Enquanto você olha o Início, já busca as outras telas (trocar de aba fica instantâneo). */
+function preCarregar(){
+  ['painelAgenda', 'painelAlunos', 'painelFinanceiro', 'painelPlanejamento'].forEach((fn, i) =>
+    setTimeout(() => { if (!MEMO[fn]) api(fn).then(d => guardarMemo(fn, d)).catch(() => {}); }, 300 + i * 150));
+}
+function api(fn, ...args){
+  const leitura = LEITURAS.indexOf(fn) >= 0 || fn === 'painelLinks' || fn === 'painelTabela';
+  return chamar('painelChamar', [TOKEN, fn, args]).then(r => { if (!leitura) limparMemo(); return r; }).catch(e => {
+    const m = String(e && e.message || e);
+    if (/SESSAO_EXPIRADA/.test(m)) { pedirLogin('Sua sessão terminou. Entre de novo.'); throw new Error('Entre de novo para continuar.'); }
+    throw new Error(m.replace(/^(Error|Exception):\s*/, ''));
+  });
+}
+/* As ferramentas (planejador, cadastro, matrícula) chamam por aqui. */
+window.painelRun = (fn, args) => api(fn, ...(args || []));
+
+function toast(m, ruim){ const t = $('toast'); t.textContent = m; t.classList.toggle('ruim', !!ruim); t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), ruim ? 5000 : 2600); }
+function falhou(e){ toast(String(e && e.message || e), true); }
+const carga = () => '<div class="carga"><span class="girando"><\/span> Carregando…<\/div>';
+
+/* ================= Login ================= */
+function pedirLogin(m){
+  TOKEN = null; LOGIN.del(); limparMemo();
+  if (!LS) $('lBloq').classList.remove('hide');
+  $('login').classList.remove('hide'); $('lErro').textContent = m || ''; $('lBtn').disabled = false;
+}
+$('fLogin').addEventListener('submit', ev => {
+  ev.preventDefault();
+  $('lBtn').disabled = true; $('lErro').textContent = '';
+  const manter = $('lManter').checked;
+  chamar('entrarPainel', [$('lEmail').value, $('lSenha').value, manter]).then(r => {
+    TOKEN = r.token; LOGIN.set(TOKEN, manter); ARM.set('painel_email', r.email);
+    $('lSenha').value = ''; $('login').classList.add('hide'); iniciar();
+  }).catch(e => { $('lErro').textContent = String(e.message || e).replace(/^(Error|Exception):\s*/, ''); $('lBtn').disabled = false; });
+});
+function sair(){ chamar('sairPainel', [TOKEN]).catch(() => {}); $('app').classList.add('hide'); pedirLogin(''); }
+
+/* ================= Navegação ================= */
+const IC = {
+  inicio: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  agenda: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  planejar: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
+  homework: '<path d="M5 4h11l3 3v13H5z"/><path d="M9 12l2 2 4-4"/>',
+  alunos: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 6 5"/>',
+  contratos: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 13h7M9 17h4"/><path d="M14 3v5h5"/>',
+  professores: '<circle cx="12" cy="7" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/><path d="M15 15l2 2 3-3"/>',
+  financeiro: '<rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M2.5 10h19"/><circle cx="16.5" cy="14.5" r="1.5"/>',
+  conteudos: '<path d="M4 5h6l2 2h8v12H4z"/>',
+  turmas: '<circle cx="7" cy="9" r="2.5"/><circle cx="17" cy="9" r="2.5"/><circle cx="12" cy="7" r="2.5"/><path d="M3 19a4 4 0 0 1 8 0M13 19a4 4 0 0 1 8 0"/>',
+  ia: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/>',
+  config: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'
+};
+const MENU = [
+  ['Dia a dia', [['inicio','Início'],['agenda','Agenda'],['planejar','Planejar aulas'],['homework','Homework']]],
+  ['Pessoas', [['alunos','Alunos'],['contratos','Contratos'],['professores','Professores']]],
+  ['Escola', [['financeiro','Financeiro'],['ia','Anna'],['conteudos','Conteúdos'],['turmas','Turmas']]],
+  ['Sistema', [['config','Configurações']]]
+];
+function desenharMenu(){
+  const n = S.badges || {};
+  $('nav').innerHTML = MENU.map(([g, itens]) => `<div class="grupo">${g}<\/div>` + itens.map(([k, t]) =>
+    `<button class="${S.tela === k ? 'on' : ''}" onclick="ir('${k}')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[k]}<\/svg>${t}${n[k] ? `<span class="n">${n[k]}<\/span>` : ''}<\/button>`).join('')).join('');
+}
+function topo(titulo, sub, acoes){ $('tTitulo').textContent = titulo; $('tSub').innerHTML = sub || ''; $('tAcoes').innerHTML = acoes || ''; }
+function ir(t){
+  if (!MENU.flatMap(g => g[1]).some(x => x[0] === t)) t = 'inicio';
+  S.tela = t; ARM.set('painel_tela', t); ABA_URL.gravar(t); $('lado').classList.remove('aberto'); desenharMenu();
+  $('tela').innerHTML = carga(); topo(MENU.flatMap(g => g[1]).find(x => x[0] === t)[1], '', '');
+  ({ inicio: telaInicio, agenda: telaAgenda, planejar: telaPlanejar, homework: telaHomework, alunos: telaAlunos, contratos: telaContratos,
+     professores: telaProfessores, financeiro: telaFinanceiro, ia: telaIA, conteudos: telaConteudos, turmas: telaTurmas, config: telaConfig })[t]();
+  window.scrollTo(0, 0);
+}
+function iniciar(){
+  $('app').classList.remove('hide');
+  $('quem').textContent = ARM.get('painel_email') || '';
+  ABA_URL.ler(h => ir(h || ARM.get('painel_tela') || S.tela || 'inicio'));
+}
+
+/* ================= Formatos ================= */
+const MES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const SEM = ['dom','seg','ter','qua','qui','sex','sáb'];
+const dt = s => { const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; };
+const br = s => { const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? m[3] + '/' + m[2] + '/' + m[1] : (s || ''); };
+const pl = (n, um, varios) => n + ' ' + (Number(n) === 1 ? um : varios);
+const reais = v => 'R$ ' + Number(v || 0).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const hojeIso = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const diasAtras = n => { const d = new Date(Date.now() - n * 864e5); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+function blocoData(iso){ const d = dt(iso); if (!d) return '<div class="data"><b>–<\/b><\/div>'; return `<div class="data ${iso === hojeIso() ? 'hoje' : ''}"><span>${SEM[d.getDay()]}<\/span><b>${d.getDate()}<\/b><span>${MES[d.getMonth()]}<\/span><\/div>`; }
+function zap(numero, texto){ const n = String(numero || '').replace(/\D/g, ''); return 'https://wa.me/' + (n.length >= 10 && n.length <= 11 ? '55' + n : n) + '?text=' + encodeURIComponent(texto || ''); }
+function copiar(t){ const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); toast('Copiado.'); } catch (e) {} a.remove(); }
+
+/* ================= Painel lateral (formulários) ================= */
+function abrirLado(html){ $('painelLado').innerHTML = html; $('fundo').classList.remove('hide'); }
+function fecharLado(){ $('fundo').classList.add('hide'); $('painelLado').innerHTML = ''; }
+function confirmar(titulo, texto, botao, cb, perigo){
+  abrirLado(`<div class="cab"><h2>${esc(titulo)}<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div><p>${texto}<\/p>
+    <div class="rodape"><button class="btn ${perigo ? 'perigo' : 'ambar'}" id="cOk">${esc(botao)}<\/button><button class="btn sec" onclick="fecharLado()">Voltar<\/button><\/div>`);
+  $('cOk').onclick = () => { $('cOk').disabled = true; cb(); };
+}
+
+/* ================= Ferramentas (abrem por cima) ================= */
+const SHIM = '<scr' + `ipt>(function(){var P=window.parent;function mk(ok,no){return new Proxy({},{get:function(t,k){
+if(k==='withSuccessHandler')return function(f){return mk(f,no)};if(k==='withFailureHandler')return function(f){return mk(ok,f)};if(k==='withUserObject')return function(){return mk(ok,no)};
+return function(){var a=[].slice.call(arguments);P.painelRun(k,a).then(function(r){if(/^(salvar|publicar|ativar)/i.test(k))window.__sujo=false;ok&&ok(r)},function(e){no&&no(e)})}}})}
+window.__sujo=false;['input','change'].forEach(function(t){document.addEventListener(t,function(){window.__sujo=true},true)});
+window.google={script:{run:mk(null,null),host:{close:function(){P.fecharFerramenta()},setHeight:function(){},setWidth:function(){},editor:{}}}};})();<\/script>`;
+let aoFecharF = null;
+function abrirFerramenta(nome, titulo, vars, aoFechar){
+  aoFecharF = aoFechar || null;
+  $('ferrT').textContent = titulo; $('ferr').classList.remove('hide'); $('ferrC').classList.remove('hide'); $('ferrI').srcdoc = '';
+  api('painelTela', nome).then(html => {
+    const pre = '<scr' + 'ipt>' + Object.keys(vars || {}).map(k => 'window.' + k + '=' + JSON.stringify(vars[k]).replace(/[<]/g, '\\u003c') + ';').join('') + '<\/script>' + SHIM +
+      '<style>body{padding-top:0}<\/style>';
+    $('ferrI').srcdoc = html.replace(/<head>/i, '<head>' + pre);
+    $('ferrI').onload = () => $('ferrC').classList.add('hide');
+  }).catch(e => { fecharFerramenta(true); falhou(e); });
+}
+function alteracoesNaFerramenta(){
+  if ($('ferr').classList.contains('hide')) return false;
+  try { const w = $('ferrI').contentWindow; return !!(w && (typeof w.temAlteracoes === 'function' ? w.temAlteracoes() : w.__sujo)); } catch (e) { return false; }
+}
+function voltarDaFerramenta(){
+  if (!alteracoesNaFerramenta()) return fecharFerramenta();
+  confirmar('Sair sem salvar?', 'Você digitou coisas que ainda não foram salvas. Se sair agora, elas se perdem.', 'Sair sem salvar', () => { fecharLado(); fecharFerramenta(); }, true);
+  document.querySelector('#painelLado .rodape .btn.sec').textContent = 'Continuar editando';
+}
+window.addEventListener('beforeunload', ev => { if (alteracoesNaFerramenta()) { ev.preventDefault(); ev.returnValue = ''; } });
+function fecharFerramenta(semAtualizar){
+  $('ferr').classList.add('hide'); $('ferrI').srcdoc = '';
+  const f = aoFecharF; aoFecharF = null;
+  if (!semAtualizar && f) f();
+}
+function cadastrarAluno(){ abrirFerramenta('CadastroAluno', 'Cadastrar aluno', { MODO_EDITAR: false }, () => { if (S.tela === 'alunos' || S.tela === 'inicio') ir(S.tela); }); }
+function editarAluno(id){ abrirFerramenta('CadastroAluno', 'Editar aluno', { MODO_EDITAR: true, ALUNO_INICIAL: id }, () => { if (S.tela === 'alunos') ir('alunos'); }); }
+function planejar(pf){ abrirFerramenta('PlanejarAula', 'Planejar aula', { PREFILL_PLANO: pf || null, EMBUTIDO: true }, () => { if (['planejar','inicio','agenda'].includes(S.tela)) ir(S.tela); }); }
+function novaMatricula(){ abrirFerramenta('NovaMatricula', 'Nova matrícula', {}, () => { if (S.tela === 'contratos' || S.tela === 'inicio') ir(S.tela); }); }
+
+/* ================= INÍCIO ================= */
+function telaInicio(){
+  const h = new Date().getHours();
+  topo((h < 12 ? 'Bom dia!' : h < 18 ? 'Boa tarde!' : 'Boa noite!'), new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }),
+    `<button class="btn ambar" onclick="cadastrarAluno()">+ Cadastrar aluno<\/button><button class="btn" onclick="novaMatricula()">+ Nova matrícula<\/button><button class="btn sec" onclick="planejar()">Planejar aula<\/button>`);
+  apiR('painelInicio').then(d => { preCarregar();
+    const n = d.numeros, t = d.tarefas;
+    if (d.versao) $('quem').textContent = (ARM.get('painel_email') || '') + ' · ' + d.versao;
+    S.badges = { planejar: n.planejar || 0, homework: n.corrigir || 0, financeiro: (n.comprovantes || 0) + (n.vencidas || 0), contratos: d.contratos ? d.contratos.ativar + (d.contratos.completar || 0) : 0 };
+    desenharMenu();
+    const cartao = (v, txt, dest, cls) => `<button class="num ${cls || ''}" onclick="ir('${dest}')"><b>${v}<\/b><span>${txt}<\/span><\/button>`;
+    $('tela').innerHTML = `<div id="inicio">
+      <div class="grade g4">
+        ${cartao(n.aulasHoje, n.aulasHoje === 1 ? 'aula hoje' : 'aulas hoje', 'agenda')}
+        ${cartao(n.planejar, 'aulas para planejar', 'planejar', n.planejar ? 'alerta' : '')}
+        ${cartao(n.corrigir, 'homework para corrigir', 'homework')}
+        ${cartao(n.vencidas ? reais(n.valorVencido) : '0', n.vencidas ? pl(n.vencidas, 'mensalidade vencida', 'mensalidades vencidas') : 'mensalidades vencidas', 'financeiro', n.vencidas ? 'alerta' : '')}
+      <\/div>
+      <div class="grade g4" style="margin-top:14px">
+        ${cartao(n.alunos, 'alunos ativos', 'alunos', 'claro')}
+        ${cartao(n.aulasSemana, 'aulas nos próximos 7 dias', 'agenda', 'claro')}
+        ${cartao(n.comprovantes, 'comprovantes para conferir', 'financeiro', 'claro' + (n.comprovantes ? ' alerta' : ''))}
+        ${d.contratos && d.contratos.completar ? cartao(d.contratos.completar, d.contratos.completar === 1 ? 'cadastro online para completar' : 'cadastros online para completar', 'contratos', 'claro alerta') : ''}
+        ${d.contratos ? cartao(d.contratos.ativar ? d.contratos.ativar : d.contratos.aguardando, (d.contratos.ativar ? d.contratos.ativar : d.contratos.aguardando) === 1 ? (d.contratos.ativar ? 'contrato assinado para ativar' : 'contrato esperando assinatura') : (d.contratos.ativar ? 'contratos assinados para ativar' : 'contratos esperando assinatura'), 'contratos', 'claro' + (d.contratos.ativar ? ' alerta' : ''))
+          : cartao('—', 'ligar os contratos', 'contratos', 'claro')}
+      <\/div>
+      ${d.verif && d.verif.erros ? `<div class="nota" style="margin-top:14px;cursor:pointer" onclick="ir('config')"><b>${pl(d.verif.erros, 'problema', 'problemas')} na planilha.<\/b> Veja em Configurações › Verificar tudo.<\/div>` : ''}
+      <div class="grade g2 agora" style="margin-top:14px">
+        <div class="cartao"><h3>Próximas aulas<span class="extra">7 dias<\/span><\/h3><div class="lista">${d.proximas.length ? d.proximas.map(a => `
+          <div class="item">${blocoData(a.data)}<div class="tx"><b>${esc(a.hora)} · ${esc(a.para)}<\/b><small>${esc(a.tema || 'Sem tema')}<\/small><\/div>
+          <div class="ac">${a.plano ? `<span class="chip ${a.plano === 'Publicado' ? 'ok' : 'alerta'}">${esc(a.plano)}<\/span><button class="btn sec peq" onclick='planejar(${JSON.stringify({ planoId: a.planoId })})'>Abrir plano<\/button>`
+            : `<button class="btn peq" onclick='planejar(${JSON.stringify({ para: a.para, data: a.data, hora: a.hora })})'>Planejar<\/button>`}<\/div><\/div>`).join('') : '<div class="vazio">Nenhuma aula na agenda nos próximos 7 dias.<\/div>'}<\/div><\/div>
+        <div class="cartao"><h3>Suas tarefas<\/h3>
+          <div class="lista" id="minhas">${desenharMinhas(t.minhas)}<\/div>
+          <div style="display:flex;gap:6px;margin-top:10px"><input id="nTarefa" placeholder="Nova tarefa (ex.: preparar prova do Teens B1)"><input id="nPrazo" type="date" style="width:150px"><button class="btn peq" onclick="novaTarefa()">+<\/button><\/div>
+        <\/div>
+      <\/div>
+      <\/div>`;
+  }).catch(e => { $('tela').innerHTML = `<div class="cartao">${esc(e.message)}<\/div>`; });
+}
+function desenharMinhas(m){
+  return m.length ? m.map(x => `<div class="item"><input type="checkbox" style="width:auto" onchange="feito(${x.linha})"><div class="tx"><b>${esc(x.tarefa)}<\/b><small>${x.prazo ? 'até ' + br(x.prazo) : ''}${x.para ? ' · ' + esc(x.para) : ''}<\/small><\/div><\/div>`).join('')
+    : '<div class="vazio">Nada pendente. Bom trabalho!<\/div>';
+}
+function novaTarefa(){ const t = $('nTarefa').value.trim(); if (!t) return; api('adicionarTarefa', t, '', $('nPrazo').value).then(r => { $('minhas').innerHTML = desenharMinhas(r.minhas); $('nTarefa').value = ''; $('nPrazo').value = ''; }).catch(falhou); }
+function feito(l){ api('concluirTarefa', l).then(r => { $('minhas').innerHTML = desenharMinhas(r.minhas); toast('Tarefa concluída.'); }).catch(falhou); }
+
+/* ================= TABELA GENÉRICA ================= */
+const T = {};   // estado de cada tabela aberta
+function tabela(nome, alvo, op){
+  op = op || {};
+  T[nome] = { alvo: alvo, op: op, busca: '', filtro: op.filtroPadrao || '' };
+  $(alvo).innerHTML = carga();
+  return api('painelTabela', nome).then(d => { T[nome].d = d; desenharTabela(nome); return d; }).catch(e => { $(alvo).innerHTML = `<div class="cartao">${esc(e.message)}<\/div>`; });
+}
+function fmtCelula(c, v, d){
+  if (v === '' || v == null) return '<span style="color:#bbb">—<\/span>';
+  if (c.tipo === 'data') return br(v);
+  if (c.tipo === 'dinheiro') return reais(v);
+  if (c.tipo === 'link') return `<a href="${esc(v)}" target="_blank" onclick="event.stopPropagation()">abrir ↗<\/a>`;
+  if (c.tipo === 'simnao') return `<span class="chip ${/^s/i.test(v) ? 'ok' : ''}">${esc(v)}<\/span>`;
+  if (c.nome === 'Status') return `<span class="chip ${/pago|corrigido|publicado/i.test(v) ? 'ok' : /análise|entregue|rascunho/i.test(v) ? 'alerta' : /refazer|cancel/i.test(v) ? 'erro' : ''}">${esc(v)}<\/span>`;
+  if (c.tipo === 'sugestao' && d && d.sugestoes.rotulos[v]) return esc(v) + ' <small style="color:var(--grafite)">' + esc(d.sugestoes.rotulos[v]) + '<\/small>';
+  const s = String(v); return esc(s.length > 90 ? s.slice(0, 90) + '…' : s);
+}
+function desenharTabela(nome){
+  const t = T[nome], d = t.d, op = t.op;
+  const cols = (op.cols ? op.cols.map(n => d.colunas.find(c => c.nome === n)).filter(Boolean) : d.colunas.filter(c => c.tipo !== 'longo' && c.tipo !== 'senha').slice(0, 6));
+  let linhas = d.linhas;
+  if (t.filtro && op.filtros) { const f = op.filtros.find(x => x[0] === t.filtro); if (f) linhas = linhas.filter(f[2]); }
+  if (t.busca) { const b = t.busca.toLowerCase(); linhas = linhas.filter(l => Object.values(l.v).some(v => String(v).toLowerCase().includes(b))); }
+  const filtros = op.filtros ? `<div class="filtros">${op.filtros.map(f => `<button class="${t.filtro === f[0] ? 'on' : ''}" onclick="T['${nome}'].filtro='${f[0]}';desenharTabela('${nome}')">${f[1]}<\/button>`).join('')}<\/div>` : '';
+  $(t.alvo).innerHTML = `
+    <div class="barra"><input type="search" placeholder="Buscar…" value="${esc(t.busca)}" oninput="T['${nome}'].busca=this.value;desenharTabela('${nome}');this.focus()" id="busca_${nome}">${filtros}
+      ${d.semNovo ? '' : `<button class="btn ambar" onclick="editarLinha('${nome}',null)">+ ${esc(op.novo || 'Adicionar')}<\/button>`}<\/div>
+    ${op.nota ? `<div class="nota">${op.nota}<\/div>` : ''}
+    <div class="rolar"><table class="tab"><thead><tr>${cols.map((c, i) => `<th class="${i > 2 ? 'opc' : ''}">${esc(c.nome)}<\/th>`).join('')}<th class="opc"><\/th><\/tr><\/thead><tbody>
+    ${linhas.length ? linhas.map(l => `<tr onclick="editarLinha('${nome}',${l._l})">${cols.map((c, i) => `<td class="${i > 2 ? 'opc' : ''}">${fmtCelula(c, l.v[c.nome], d)}<\/td>`).join('')}
+      <td class="opc">${l.origem ? `<span class="chip ${l.origem === 'Classroom' ? 'indigo' : 'ambar'}">${esc(l.origem)}<\/span>` : ''}<\/td><\/tr>`).join('')
+      : `<tr><td colspan="${cols.length + 1}" class="vazio">Nada por aqui${t.busca ? ' com essa busca' : ''}.<\/td><\/tr>`}
+    <\/tbody><\/table><\/div>
+    <div style="color:var(--grafite);font-size:12px;margin-top:8px">${linhas.length} de ${pl(d.linhas.length, 'linha', 'linhas')}<\/div>`;
+  const b = $('busca_' + nome); if (b && t.busca) { b.setSelectionRange(b.value.length, b.value.length); }
+}
+function campo(c, v, d){
+  const id = 'f_' + c.i, dis = c.trava ? 'disabled' : '';
+  const rot = `<label class="rot" for="${id}">${esc(c.nome)}${c.tipo === 'senha' ? ' <em>(deixe vazio para manter)<\/em>' : ''}<\/label>`;
+  if (c.tipo === 'longo') return rot + `<textarea id="${id}" ${dis}>${esc(v)}<\/textarea>`;
+  if (c.tipo === 'data') return rot + `<input id="${id}" type="date" value="${esc(v)}" ${dis}>`;
+  if (c.tipo === 'hora') return rot + `<input id="${id}" type="time" value="${esc(v)}" ${dis}>`;
+  if (c.tipo === 'dinheiro') return rot + `<input id="${id}" inputmode="decimal" value="${v === '' ? '' : esc(String(v).replace('.', ','))}" ${dis}>`;
+  if (c.tipo === 'simnao') return rot + `<select id="${id}" ${dis}><option ${/^s/i.test(v) || v === '' ? 'selected' : ''}>Sim<\/option><option ${/^n/i.test(v) ? 'selected' : ''}>Não<\/option><\/select>`;
+  if (c.tipo === 'lista') { const op = c.opcoes.slice(); if (v && !op.includes(v)) op.unshift(v); return rot + `<select id="${id}" ${dis}>${op.map(o => `<option ${o === v ? 'selected' : ''}>${esc(o)}<\/option>`).join('')}<\/select>`; }
+  if (c.tipo === 'senha') return rot + `<input id="${id}" type="password" autocomplete="new-password" placeholder="${v ? '••••' : 'Crie um código'}">`;
+  if (c.tipo === 'link') return rot + `<input id="${id}" type="url" placeholder="https://…" value="${esc(v)}" ${dis}>`;
+  if (c.tipo === 'sugestao') {
+    const lista = c.nome === 'Professor' ? d.sugestoes.professores : d.sugestoes.para;
+    return rot + `<input id="${id}" list="dl_${c.i}" value="${esc(v)}" ${dis}><datalist id="dl_${c.i}">${lista.map(x => `<option value="${esc(x)}">${esc(d.sugestoes.rotulos[x] || '')}<\/option>`).join('')}<\/datalist>` +
+      (c.nome === 'Para' ? '<div style="font-size:12px;color:var(--grafite);margin-top:3px">"Todos", o nome da turma ou o ID do aluno. Pode juntar com vírgula.<\/div>' : '');
+  }
+  return rot + `<input id="${id}" value="${esc(v)}" ${dis}>`;
+}
+function editarLinha(nome, l){
+  const t = T[nome], d = t.d;
+  const linha = l ? d.linhas.find(x => x._l === l) : null;
+  const v = linha ? linha.v : Object.assign({}, t.op.padrao || {});
+  const so = d.semNovo && d.semExcluir && d.colunas.every(c => c.trava);
+  const origem = linha && linha.origem;
+  abrirLado(`<div class="cab"><h2>${linha ? 'Editar' : (t.op.novo || 'Adicionar')}<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+    ${origem === 'Classroom' ? '<div class="nota">Esta linha vem do Google Classroom. Mude lá: aqui ela é substituída na próxima sincronização.<\/div>' : ''}
+    ${origem === 'Planejador' ? '<div class="nota">Esta linha foi publicada pelo planejador. O melhor é mudar pelo plano da aula (Planejar aulas).<\/div>' : ''}
+    ${t.op.notaForm ? `<div class="nota">${t.op.notaForm}<\/div>` : ''}
+    ${d.colunas.map(c => campo(c, v[c.nome] == null ? '' : v[c.nome], d)).join('')}
+    <div class="erro-msg" id="fErro"><\/div>
+    <div class="rodape">${so ? '' : `<button class="btn ambar" id="fSalvar" onclick="salvarLinha('${nome}',${l || 0})">Salvar<\/button>`}
+      <button class="btn sec" onclick="fecharLado()">Cancelar<\/button>
+      ${linha && !d.semExcluir ? `<button class="btn perigo" style="margin-left:auto" onclick="excluirLinha('${nome}',${l})">Excluir<\/button>` : ''}<\/div>`);
+}
+function salvarLinha(nome, l){
+  const t = T[nome], d = t.d, linha = l ? d.linhas.find(x => x._l === l) : null;
+  const dados = {};
+  d.colunas.forEach(c => { if (c.trava) return; const el = $('f_' + c.i); if (el) dados[c.nome] = el.value; });
+  $('fSalvar').disabled = true; $('fErro').textContent = '';
+  api('painelSalvarLinha', nome, l || null, linha ? linha._m : '', dados).then(nd => { t.d = nd; desenharTabela(nome); fecharLado(); toast('Salvo.'); if (t.op.aoSalvar) t.op.aoSalvar(); })
+    .catch(e => { $('fErro').textContent = e.message; $('fSalvar').disabled = false; });
+}
+function excluirLinha(nome, l){
+  const t = T[nome], linha = t.d.linhas.find(x => x._l === l);
+  confirmar('Excluir esta linha?', 'Ela sai da planilha. Não dá para desfazer por aqui.', 'Excluir', () => {
+    api('painelExcluirLinha', nome, l, linha._m).then(nd => { t.d = nd; desenharTabela(nome); fecharLado(); toast('Excluído.'); if (t.op.aoSalvar) t.op.aoSalvar(); }).catch(e => { fecharLado(); falhou(e); });
+  }, true);
+}
+
+/* ================= AGENDA ================= */
+function telaAgenda(){
+  topo('Agenda', 'As aulas de todos os alunos e turmas. O planejador e o portal usam esta agenda.',
+    `<button class="btn ambar" onclick="novaAula()">+ Nova aula<\/button><button class="btn sec" onclick="S.agTab=!S.agTab;telaAgenda()">${S.agTab ? 'Ver lista' : 'Tabela completa'}<\/button>`);
+  const hoje = hojeIso();
+  const opT = { cols: ['Data', 'Hora', 'Para', 'Tema'], novo: 'Nova aula', filtroPadrao: 'prox', padrao: { Data: hoje }, aoSalvar: () => { if (!S.agTab) telaAgenda(); },
+    filtros: [['prox', 'Próximas', l => (l.v.Data || '') >= hoje], ['pass', 'Já dadas', l => (l.v.Data || '') < hoje], ['todas', 'Todas', () => true]] };
+  if (S.agTab) { $('tela').innerHTML = '<div id="tAg"><\/div>'; tabela('agenda', 'tAg', opT); return; }
+  $('tela').innerHTML = `<div id="agR"><\/div><div id="agL">${carga()}<\/div><div id="tAgH" class="hide"><\/div>`;
+  api('painelAReagendar').then(desenharReagendar).catch(() => {});
+  S.fAg = S.fAg || 'prox'; S.bAg = S.bAg || '';
+  tabela('agenda', 'tAgH', opT);
+  apiR('painelAgenda').then(d => { S.ag = d; desenharAgenda(); }).catch(e => { $('agL').innerHTML = `<div class="cartao">${esc(e.message)}<\/div>`; });
+}
+function desenharAgenda(){
+  const d = S.ag, hoje = d.hoje || hojeIso();
+  let l = d.aulas;
+  if (S.fAg === 'prox') l = l.filter(a => a.data >= hoje); else if (S.fAg === 'pass') l = l.filter(a => a.data < hoje).reverse();
+  if (S.bAg) { const b = S.bAg.toLowerCase(); l = l.filter(a => (a.para + ' ' + a.tema + ' ' + br(a.data)).toLowerCase().includes(b)); }
+  const f = [['prox', 'Próximas'], ['pass', 'Já dadas'], ['todas', 'Todas']];
+  const semPlano = d.aulas.filter(a => a.data >= hoje && !a.plano).length;
+  $('agL').innerHTML = `<div class="barra"><input type="search" id="bAg" placeholder="Buscar aluno, turma ou tema…" value="${esc(S.bAg)}" oninput="S.bAg=this.value;desenharAgenda();$('bAg').focus()">
+    <div class="filtros">${f.map(x => `<button class="${S.fAg === x[0] ? 'on' : ''}" onclick="S.fAg='${x[0]}';desenharAgenda()">${x[1]}<\/button>`).join('')}<\/div><\/div>
+    ${S.fAg !== 'pass' && semPlano ? `<div class="nota">${pl(semPlano, 'aula sem plano', 'aulas sem plano')} nas próximas datas.<\/div>` : ''}
+    <div class="cartao"><div class="lista">${l.length ? l.map(a => {
+      const i = d.aulas.indexOf(a), futura = a.data >= hoje;
+      const chip = a.plano ? `<span class="chip ${a.plano === 'Publicado' ? 'ok' : 'alerta'}">${a.plano === 'Publicado' ? 'Plano publicado' : 'Plano em rascunho'}<\/span>` : (futura ? '<span class="chip erro">Sem plano<\/span>' : '');
+      return `<div class="item">${blocoData(a.data)}<div class="tx"><b>${esc(a.hora || '--:--')} · ${esc(a.para)}<\/b><small>${esc(a.tema || 'Sem tema')}<\/small><\/div>
+        <div class="ac">${chip}
+          ${a.link && a.data === hoje ? `<a class="btn verde peq" target="_blank" href="${esc(a.link)}">Entrar na aula<\/a>` : ''}
+          ${a.planoId ? `<button class="btn sec peq" onclick='planejar(${JSON.stringify({ planoId: a.planoId })})'>Abrir plano<\/button>`
+            : `<button class="btn peq" onclick='planejar(${JSON.stringify({ para: a.para, data: a.data, hora: a.hora })})'>Planejar<\/button>`}
+          ${futura ? `<button class="btn sec peq" onclick="remarcar(${i})">Remarcar<\/button><button class="btn perigo peq" onclick="cancelarAula(${i})">Cancelar<\/button>` : ''}
+          <button class="btn sec peq" onclick="editarAula(${i})" title="Editar tema, hora e link">Editar<\/button><\/div><\/div>`;
+    }).join('') : '<div class="vazio">Nenhuma aula com esse filtro.<\/div>'}<\/div><\/div>
+    <div style="color:var(--grafite);font-size:12px;margin-top:8px">${pl(l.length, 'aula', 'aulas')}<\/div>`;
+  const b = $('bAg'); if (b && S.bAg) b.setSelectionRange(b.value.length, b.value.length);
+}
+/* v13 · aulas canceladas pelo aluno com 24h+ de antecedência */
+function desenharReagendar(l){
+  S.reag = l || []; const el = $('agR'); if (!el) return;
+  el.innerHTML = S.reag.length ? `<div class="cartao" style="margin-bottom:14px;border-left:4px solid var(--ambar)"><h3>A reagendar <span class="extra">${pl(S.reag.length, 'aula cancelada pelo aluno', 'aulas canceladas pelos alunos')}<\/span><\/h3><div class="lista">${S.reag.map((c, i) => `
+    <div class="item">${blocoData(c.data)}<div class="tx"><b>${esc(c.hora || '')} · ${esc(c.aluno)}<\/b><small>${c.motivo ? 'Motivo: ' + esc(c.motivo) + ' · ' : ''}cancelada em ${esc(br(c.em))}<\/small><\/div>
+    <div class="ac"><button class="btn ambar peq" onclick="reagendar(${i})">Reagendar<\/button><button class="btn sec peq" onclick="encerrarReag(${i})">Sem reposição<\/button><\/div><\/div>`).join('')}<\/div><\/div>` : '';
+}
+function reagendar(i){
+  const c = S.reag[i];
+  abrirLado(`<div class="cab"><h2>Reagendar aula<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+    <p>${esc(c.aluno)} cancelou a aula de <b>${br(c.data)} às ${esc(c.hora)}<\/b>.<\/p>
+    <div class="nota">A reposição entra na Agenda e no Google Agenda (com convite para o aluno). Se havia plano, ele vai junto.<\/div>
+    <div class="grade g2"><div><label class="rot" for="rgData">Nova data<\/label><input id="rgData" type="date" min="${hojeIso()}"><\/div>
+    <div><label class="rot" for="rgHora">Horário<\/label><input id="rgHora" type="time" value="${esc(c.hora)}"><\/div><\/div>
+    <div class="erro-msg" id="fErro"><\/div>
+    <div class="rodape"><button class="btn ambar" id="fSalvar" onclick="confReagendar(${i})">Marcar reposição<\/button><button class="btn sec" onclick="fecharLado()">Voltar<\/button><\/div>`);
+}
+function confReagendar(i){
+  $('fSalvar').disabled = true; $('fErro').textContent = '';
+  api('painelReagendar', S.reag[i].linha, $('rgData').value, $('rgHora').value, false).then(r => { fecharLado(); toast(r.msg); telaAgenda(); })
+    .catch(e => { $('fErro').textContent = e.message; $('fSalvar').disabled = false; });
+}
+function encerrarReag(i){
+  const c = S.reag[i];
+  confirmar('Encerrar sem reposição?', c.aluno + ' · ' + br(c.data) + '. A aula sai da lista "A reagendar".', 'Encerrar', () =>
+    api('painelReagendar', c.linha, '', '', true).then(r => { toast(r.msg); desenharReagendar(r.lista); }).catch(falhou));
+}
+function novaAula(){
+  if (S.agTab) return editarLinha('agenda', null);
+  if (!T.agenda || !T.agenda.d) return toast('Carregando a agenda, tente de novo em 1 segundo.');
+  editarLinha('agenda', null);
+}
+function editarAula(i){
+  const a = S.ag.aulas[i];
+  if (!T.agenda || !T.agenda.d) return toast('Carregando, tente de novo em 1 segundo.');
+  editarLinha('agenda', a.linha);
+}
+function remarcar(i){
+  const a = S.ag.aulas[i];
+  abrirLado(`<div class="cab"><h2>Remarcar aula<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+    <p>${esc(a.para)} · hoje marcada para <b>${br(a.data)}${a.hora ? ' às ' + esc(a.hora) : ''}<\/b>.<\/p>
+    ${a.planoId ? '<div class="nota">O plano desta aula vai junto para a nova data. O aluno vê a mudança no portal.<\/div>' : ''}
+    <div class="grade g2"><div><label class="rot" for="rData">Nova data<\/label><input id="rData" type="date" value="${esc(a.data)}"><\/div>
+    <div><label class="rot" for="rHora">Horário<\/label><input id="rHora" type="time" value="${esc(a.hora)}"><\/div><\/div>
+    <div class="erro-msg" id="fErro"><\/div>
+    <div class="rodape"><button class="btn ambar" id="fSalvar" onclick="confRemarcar(${i})">Remarcar<\/button><button class="btn sec" onclick="fecharLado()">Voltar<\/button><\/div>`);
+}
+function confRemarcar(i){
+  const a = S.ag.aulas[i];
+  $('fSalvar').disabled = true; $('fErro').textContent = '';
+  api('painelRemarcar', a.linha, a.marca, $('rData').value, $('rHora').value).then(r => { fecharLado(); toast(r.msg); telaAgenda(); })
+    .catch(e => { $('fErro').textContent = e.message; $('fSalvar').disabled = false; });
+}
+function cancelarAula(i){
+  const a = S.ag.aulas[i];
+  confirmar('Cancelar a aula de ' + br(a.data) + '?', esc(a.para) + (a.hora ? ' às ' + esc(a.hora) : '') + '. ' + (a.planoId ? 'A aula sai da Agenda e o plano sai do portal do aluno (continua salvo, marcado como Cancelado).' : 'A aula sai da Agenda.'),
+    'Cancelar aula', () => {
+      // v8: some da lista na hora; se o servidor recusar, a Agenda recarrega e avisa
+      fecharLado(); S.ag.aulas = S.ag.aulas.filter(x => x !== a); desenharAgenda(); toast('Cancelando a aula…');
+      api('painelCancelarAula', a.linha, a.marca).then(r => { toast(r.msg); if (S.tela === 'agenda') telaAgenda(); })
+        .catch(e => { falhou(e); if (S.tela === 'agenda') telaAgenda(); });
+    }, true);
+  document.querySelector('#painelLado .rodape .btn.sec').textContent = 'Manter a aula';
+}
+
+/* ================= PLANEJAR ================= */
+function telaPlanejar(){
+  topo('Planejar aulas', 'Objetivos, framework, técnicas, materiais e homework. Ao publicar, vai para o portal do aluno.',
+    `<button class="btn ambar" onclick="planejar()">+ Novo plano<\/button><button class="btn sec" onclick="S.subPlan='biblioteca';telaPlanejar()">Biblioteca<\/button>`);
+  if (S.subPlan === 'biblioteca') {
+    S.subPlan = '';
+    topo('Biblioteca de planejamento', 'Frameworks, etapas, técnicas e verbos que aparecem no planejador.', `<button class="btn sec" onclick="ir('planejar')">‹ Planejar aulas<\/button>`);
+    $('tela').innerHTML = '<div id="tBib"><\/div>';
+    tabela('biblioteca', 'tBib', { cols: ['Tipo', 'Categoria', 'Nome', 'Ativo'], novo: 'Novo item',
+      filtros: [['', 'Tudo', () => true], ['fw', 'Frameworks', l => l.v.Tipo === 'Framework'], ['et', 'Etapas', l => l.v.Tipo === 'Etapa'], ['tc', 'Técnicas', l => l.v.Tipo === 'Técnica']] });
+    return;
+  }
+  apiR('painelPlanejamento').then(d => {
+    $('tela').innerHTML = `<div class="grade g2">
+      <div class="cartao"><h3>Aulas sem plano<span class="extra">${d.planejar.length}<\/span><\/h3><div class="lista">${d.planejar.length ? d.planejar.map(a => `
+        <div class="item">${blocoData(a.data)}<div class="tx"><b>${esc(a.hora)} · ${esc(a.para)}<\/b><small>${esc(a.status)}${a.tema ? ' · ' + esc(a.tema) : ''}<\/small><\/div>
+        <div class="ac"><button class="btn peq" onclick='planejar(${JSON.stringify(a.planoId ? { planoId: a.planoId } : { para: a.para, data: a.data, hora: a.hora })})'>Planejar<\/button><\/div><\/div>`).join('') : '<div class="vazio">Tudo planejado para os próximos dias.<\/div>'}<\/div><\/div>
+      <div class="cartao"><h3>Planos<\/h3><div class="lista">${d.planos.length ? d.planos.map(p => `
+        <div class="item">${blocoData(p.data)}<div class="tx"><b>${esc(p.tema || 'Sem tema')}<\/b><small>${esc(p.hora)} · ${esc(p.para)}<\/small><\/div>
+        <div class="ac"><span class="chip ${p.status === 'Publicado' ? 'ok' : 'alerta'}">${esc(p.status)}<\/span><button class="btn sec peq" onclick='planejar(${JSON.stringify({ planoId: p.id })})'>Abrir<\/button><\/div><\/div>`).join('') : '<div class="vazio">Nenhum plano ainda.<\/div>'}<\/div><\/div>
+      <\/div>
+      ${d.semAula.length ? `<div class="nota" style="margin-top:14px">${pl(d.semAula.length, 'plano publicado', 'planos publicados')} sem aula na Agenda: ${d.semAula.map(p => esc(p.para) + ' ' + br(p.data)).join(', ')}.<\/div>` : ''}`;
+  }).catch(e => { $('tela').innerHTML = `<div class="cartao">${esc(e.message)}<\/div>`; });
+}
+
+/* ================= HOMEWORK ================= */
+function telaHomework(){
+  topo('Homework', 'Correções e lições de casa publicadas.', '');
+  $('tela').innerHTML = `<div class="abas"><button id="abC" class="on" onclick="abaHw('c')">Para corrigir<\/button><button id="abH" onclick="abaHw('h')">Homework publicados<\/button><\/div><div id="hwC"><\/div>`;
+  abaHw('c');
+}
+function abaHw(a){
+  $('abC').classList.toggle('on', a === 'c'); $('abH').classList.toggle('on', a === 'h');
+  if (a === 'h') { tabela('homework', 'hwC', { cols: ['ID', 'Para', 'Título', 'Prazo', 'Ativo'], novo: 'Novo homework', padrao: { Ativo: 'Sim' } }); return; }
+  $('hwC').innerHTML = carga();
+  api('painelEntregas').then(d => {
+    S.entregas = d.lista;
+    const pend = d.lista.filter(x => x.status === 'Entregue');
+    $('hwC').innerHTML = `<div class="cartao"><div class="lista">${d.lista.length ? d.lista.map(e => `
+      <div class="item"><div class="tx"><b>${esc(e.aluno)} · ${esc(e.homework)}<\/b><small>Enviado ${br(e.data)}${e.nota ? ' · nota ' + esc(e.nota) : ''}${e.resposta ? ' · ' + esc(e.resposta.slice(0, 80)) : ''}<\/small><\/div>
+      <div class="ac"><span class="chip ${e.status === 'Corrigido' ? 'ok' : e.status === 'Refazer' ? 'erro' : 'alerta'}">${esc(e.status)}<\/span><button class="btn ${e.status === 'Entregue' ? '' : 'sec'} peq" onclick="corrigir(${e.linha})">${e.status === 'Entregue' ? 'Corrigir' : 'Ver'}<\/button><\/div><\/div>`).join('')
+      : '<div class="vazio">Nenhuma entrega ainda.<\/div>'}<\/div><\/div>`;
+    S.badges = Object.assign(S.badges || {}, { homework: pend.length }); desenharMenu();
+  }).catch(e => { $('hwC').innerHTML = `<div class="cartao">${esc(e.message)}<\/div>`; });
+}
+function corrigir(l){
+  const e = S.entregas.find(x => x.linha === l);
+  abrirLado(`<div class="cab"><h2>${esc(e.aluno)}<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+    <div style="color:var(--grafite)">${esc(e.homework)} · enviado ${br(e.data)}<\/div>
+    <div class="cartao" style="margin-top:12px;white-space:pre-wrap">${esc(e.resposta) || '<span style="color:#999">Sem resposta escrita.<\/span>'}<\/div>
+    ${e.arquivo ? `<p><a class="btn sec peq" target="_blank" href="${esc(e.arquivo)}">Abrir o arquivo enviado ↗<\/a><\/p>` : ''}
+    <label class="rot">Status<\/label><select id="cSt"><option ${e.status !== 'Refazer' ? 'selected' : ''}>Corrigido<\/option><option ${e.status === 'Refazer' ? 'selected' : ''}>Refazer<\/option><\/select>
+    <label class="rot">Nota <em>(opcional)<\/em><\/label><input id="cNota" value="${esc(e.nota)}">
+    <label class="rot">Feedback para o aluno<\/label><textarea id="cFb">${esc(e.feedback)}<\/textarea>
+    <div class="erro-msg" id="fErro"><\/div>
+    <div class="rodape"><button class="btn ambar" id="fSalvar" onclick="salvarCorrecao(${l})">Salvar correção<\/button><button class="btn sec" onclick="fecharLado()">Cancelar<\/button><\/div>`);
+}
+function salvarCorrecao(l){
+  $('fSalvar').disabled = true;
+  api('corrigirEntrega', l, { status: $('cSt').value, nota: $('cNota').value, feedback: $('cFb').value }).then(() => { fecharLado(); toast('Correção salva. O aluno vê no portal.'); abaHw('c'); })
+    .catch(e => { $('fErro').textContent = e.message; $('fSalvar').disabled = false; });
+}
+
+/* ================= ALUNOS ================= */
+function telaAlunos(){
+  topo('Alunos', 'Cadastro, turma, horário, professor e mensalidade.', `<button class="btn ambar" onclick="cadastrarAluno()">+ Cadastrar aluno<\/button><button class="btn sec" onclick="copiarLinkPortal()">Copiar link do portal<\/button>`);
+  S.bAl = '';
+  apiR('painelAlunos').then(d => { S.alunos = d.alunos; S.fAl = S.fAl || 'ativos'; desenharAlunos(); }).catch(e => { $('tela').innerHTML = `<div class="cartao">${esc(e.message)}<\/div>`; });
+}
+function desenharAlunos(){
+  let l = S.alunos;
+  if (S.fAl === 'ativos') l = l.filter(a => a.ativo); else if (S.fAl === 'inativos') l = l.filter(a => !a.ativo); else if (S.fAl === 'atraso') l = l.filter(a => a.atrasadas);
+  if (S.bAl) { const b = S.bAl.toLowerCase(); l = l.filter(a => (a.nome + ' ' + a.email + ' ' + a.turma + ' ' + a.id).toLowerCase().includes(b)); }
+  const f = [['ativos', 'Ativos'], ['atraso', 'Com atraso'], ['inativos', 'Desativados'], ['todos', 'Todos']];
+  $('tela').innerHTML = `<div class="barra"><input type="search" id="bAl" placeholder="Buscar por nome, e-mail, turma…" value="${esc(S.bAl)}" oninput="S.bAl=this.value;desenharAlunos();$('bAl').focus()">
+    <div class="filtros">${f.map(x => `<button class="${S.fAl === x[0] ? 'on' : ''}" onclick="S.fAl='${x[0]}';desenharAlunos()">${x[1]}<\/button>`).join('')}<\/div><\/div>
+    <div class="cartao"><div class="lista">${l.length ? l.map(a => `
+      <div class="item"><div class="data" style="background:${a.ativo ? 'var(--indigo)' : 'var(--nevoa)'};color:${a.ativo ? 'var(--ambar)' : 'var(--grafite)'}"><b style="font-size:14px">${esc(a.nome.split(' ').map(x => x[0]).slice(0, 2).join(''))}<\/b><\/div>
+      <div class="tx"><b><a href="#" class="lk" onclick="abrirFicha('${esc(a.id)}');return false">${esc(a.nome)}<\/a> <small style="display:inline;color:var(--grafite)">· ${esc(a.id)}<\/small><\/b>
+        <small>${a.particular ? 'Particular' : esc(a.turma)}${a.horario ? ' · ' + esc(a.horario) : ''}${a.professor ? ' · ' + esc(a.professor) : ''}${a.mensalidade ? ' · ' + reais(a.mensalidade) + ' (dia ' + esc(a.vencimento) + ')' : ''}<\/small><\/div>
+      <div class="ac">${!a.ativo ? '<span class="chip">Desativado<\/span>' : ''}${a.atrasadas ? `<span class="chip erro">${a.atrasadas} em atraso<\/span>` : ''}${a.analise ? '<span class="chip alerta">comprovante<\/span>' : ''}
+        ${a.whatsapp ? `<a class="btn sec peq" target="_blank" href="${zap(a.whatsapp, 'Olá, ' + a.nome.split(' ')[0] + '!')}">WhatsApp<\/a>` : ''}
+        ${a.ativo ? `<button class="btn sec peq" onclick="novoCodigo('${esc(a.id)}')" title="Gera um código de acesso novo e prepara a mensagem">Novo código<\/button>` : ''}
+        <button class="btn sec peq" onclick="abrirFicha('${esc(a.id)}')">Ficha<\/button><button class="btn peq" onclick="editarAluno('${esc(a.id)}')">Editar<\/button><\/div><\/div>`).join('') : '<div class="vazio">Nenhum aluno com esse filtro.<\/div>'}<\/div><\/div>
+    <div style="color:var(--grafite);font-size:12px;margin-top:8px">${pl(l.length, 'aluno', 'alunos')}<\/div>`;
+  const b = $('bAl'); if (b && S.bAl) b.setSelectionRange(b.value.length, b.value.length);
+}
+
+/* ================= v12 · FICHA DO ALUNO ================= */
+function abrirFicha(id){
+  abrirLado(`<div class="cab"><h2>Ficha do aluno<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>${carga()}`);
+  api('painelFichaAluno', id).then(f => {
+    const ST = { 'Pago': 'ok', 'Vencida': 'erro', 'Em análise': 'alerta', 'Publicado': 'ok', 'Rascunho': 'alerta', 'Sem plano': 'erro', 'Corrigido': 'ok', 'Refazer': 'alerta' };
+    const ini = f.nome.split(' ').map(x => x[0]).slice(0, 2).join('');
+    abrirLado(`<div class="cab"><h2>Ficha do aluno<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+      <div class="ficha-topo"><div class="ficha-av">${esc(ini)}<\/div><div><h3>${esc(f.nome)}<\/h3><small>${esc(f.id)} · ${esc(f.turma)}${f.nivel ? ' · ' + esc(f.nivel) : ''}${f.ativo ? '' : ' · desativado'}<\/small><\/div><\/div>
+      <div class="ficha-acoes">${f.whatsapp ? `<a class="btn sec peq" target="_blank" href="${zap(f.whatsapp, 'Olá, ' + f.nome.split(' ')[0] + '!')}">WhatsApp<\/a>` : ''}
+        ${f.link ? `<a class="btn sec peq" target="_blank" href="${esc(f.link)}">Sala da aula<\/a>` : ''}
+        <button class="btn sec peq" onclick="fecharLado();editarAluno('${esc(f.id)}')">Editar<\/button>
+        <button class="btn peq" onclick="fecharLado();planejar({para:'${esc(f.turma && f.horario ? f.turma : f.id)}'})">Planejar aula<\/button><\/div>
+      <div class="ficha-nums"><div><b>${f.aulas.length}<\/b><span>aulas nas próximas 4 semanas<\/span><\/div><div><b>${f.corrigir}<\/b><span>homework para corrigir<\/span><\/div>
+        <div><b class="${f.emAtraso ? 'erro' : ''}">${f.emAtraso ? reais(f.emAtraso) : 'Em dia'}<\/b><span>mensalidade${f.mensalidade ? ' · ' + reais(f.mensalidade) : ''}<\/span><\/div><div><b>${f.resumos}<\/b><span>resumos da Anna${f.autorizaIA ? '' : ' · sem autorização'}<\/span><\/div><\/div>
+      <div class="cartao"><h3>Aulas e planos <span class="extra">${esc(f.horario || '')}${f.professor ? ' · ' + esc(f.professor) : ''}<\/span><\/h3><div class="lista">${f.aulas.length ? f.aulas.map(a => `<div class="item">${blocoData(a.data)}<div class="tx"><b>${esc(a.hora)} · ${esc(a.tema || 'Sem tema')}<\/b><\/div><div class="ac"><span class="chip ${ST[a.status] || ''}">${esc(a.status)}<\/span><button class="btn sec peq" onclick="fecharLado();planejar(${esc(JSON.stringify(a.planoId ? { planoId: a.planoId } : { para: f.id, data: a.data, hora: a.hora }))})">${a.planoId ? 'Abrir' : 'Planejar'}<\/button><\/div><\/div>`).join('') : '<div class="vazio">Nenhuma aula nas próximas 4 semanas.<\/div>'}<\/div><\/div>
+      <div class="cartao"><h3>Homework <span class="extra">${pl(f.nEntregas, 'entrega', 'entregas')}<\/span><\/h3><div class="lista">${f.entregas.length ? f.entregas.map(e => `<div class="item"><div class="tx"><b>${esc(e.titulo)}<\/b><small>${e.enviado ? 'enviado ' + esc(br(e.enviado)) : ''}<\/small><\/div><div class="ac"><span class="chip ${ST[e.status] || ''}">${esc(e.status)}<\/span><\/div><\/div>`).join('') : '<div class="vazio">Nenhuma entrega ainda.<\/div>'}<\/div><\/div>
+      <div class="cartao"><h3>Mensalidades<\/h3><div class="lista">${f.pagamentos.length ? f.pagamentos.map(p => `<div class="item"><div class="tx"><b>${esc(p.ref)} · ${reais(p.valor)}<\/b><small>vence ${esc(br(p.venc))}${p.pagoEm ? ' · pago ' + esc(br(p.pagoEm)) : ''}<\/small><\/div><div class="ac"><span class="chip ${ST[p.status] || ''}">${esc(p.status)}<\/span><\/div><\/div>`).join('') : '<div class="vazio">Nenhuma mensalidade lançada.<\/div>'}<\/div><\/div>
+      <p style="font-size:12px;color:var(--grafite)">${esc(f.email)}${f.whatsapp ? ' · ' + esc(f.whatsapp) : ''}<\/p>`);
+  }).catch(e => abrirLado(`<div class="cab"><h2>Ficha do aluno<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div><div class="cartao">${esc(e.message)}<\/div>`));
+}
+
+/* ================= v12 · BUSCA RÁPIDA (Ctrl K) ================= */
+let BUSCA_T = null, BUSCA_R = [], BUSCA_I = 0;
+function abrirBusca(){ $('busca').classList.remove('hide'); $('bQ').value = ''; $('bRes').innerHTML = '<p class="bx-dica">Digite pelo menos 2 letras. Dica: abra esta busca de qualquer tela com <b>Ctrl K<\/b> ou <b>/<\/b>.<\/p>'; setTimeout(() => $('bQ').focus(), 30); }
+function fecharBusca(){ $('busca').classList.add('hide'); }
+function buscarDigitado(){
+  clearTimeout(BUSCA_T); const q = $('bQ').value.trim();
+  if (q.length < 2) { $('bRes').innerHTML = '<p class="bx-dica">Digite pelo menos 2 letras.<\/p>'; BUSCA_R = []; return; }
+  BUSCA_T = setTimeout(() => api('painelBuscar', q).then(r => { if ($('bQ').value.trim() !== q) return; BUSCA_R = r; BUSCA_I = 0; desenharBusca(); }).catch(() => {}), 220);
+}
+function desenharBusca(){
+  const ICB = { Aluno: '👤', Turma: '👥', Plano: '📝', Material: '📄' };
+  $('bRes').innerHTML = BUSCA_R.length ? BUSCA_R.map((r, i) => `<button class="bx-it ${i === BUSCA_I ? 'on' : ''}" onmouseenter="BUSCA_I=${i};desenharBusca()" onclick="abrirResultado(${i})"><span class="bx-ic">${ICB[r.tipo] || '•'}<\/span><span class="bx-tx"><b>${esc(r.titulo)}<\/b><small>${esc(r.sub || '')}<\/small><\/span><span class="chip">${esc(r.tipo)}<\/span><\/button>`).join('')
+    : '<p class="bx-dica">Nada encontrado.<\/p>';
+}
+function teclaBusca(ev){
+  if (ev.key === 'Escape') return fecharBusca();
+  if (!BUSCA_R.length) return;
+  if (ev.key === 'ArrowDown') { BUSCA_I = Math.min(BUSCA_R.length - 1, BUSCA_I + 1); desenharBusca(); ev.preventDefault(); }
+  if (ev.key === 'ArrowUp') { BUSCA_I = Math.max(0, BUSCA_I - 1); desenharBusca(); ev.preventDefault(); }
+  if (ev.key === 'Enter') { abrirResultado(BUSCA_I); ev.preventDefault(); }
+}
+function abrirResultado(i){
+  const r = BUSCA_R[i]; if (!r) return; fecharBusca();
+  if (r.tipo === 'Aluno') abrirFicha(r.id);
+  else if (r.tipo === 'Turma') ir('turmas');
+  else if (r.tipo === 'Plano') planejar({ planoId: r.id });
+  else if (r.tipo === 'Material' && r.link) window.open(r.link, '_blank', 'noopener');
+}
+document.addEventListener('keydown', ev => {
+  if ($('app').classList.contains('hide')) return;
+  const digitando = /^(INPUT|TEXTAREA|SELECT)$/.test((ev.target || {}).tagName || '') || (ev.target && ev.target.isContentEditable);
+  if ((ev.ctrlKey || ev.metaKey) && (ev.key === 'k' || ev.key === 'K')) { ev.preventDefault(); abrirBusca(); }
+  else if (ev.key === '/' && !digitando && $('busca').classList.contains('hide')) { ev.preventDefault(); abrirBusca(); }
+  else if (ev.key === 'Escape' && !$('busca').classList.contains('hide')) fecharBusca();
+});
+
+function copiarLinkPortal(){ api('painelLinks').then(l => copiar(l.portal)).catch(falhou); }
+function novoCodigo(id){
+  const a = S.alunos.find(x => x.id === id);
+  confirmar('Gerar novo código para ' + a.nome.split(' ')[0] + '?', 'O código antigo deixa de funcionar. Depois eu mostro o novo código e a mensagem pronta para enviar.', 'Gerar novo código', () => {
+    api('painelNovoCodigo', id).then(r => {
+      abrirLado(`<div class="cab"><h2>Novo código de ${esc(a.nome.split(' ')[0])}<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+        <p>Envie para o aluno. Este código só aparece agora: depois fica protegido.<\/p><div class="codigo">${esc(r.codigo)}<\/div>
+        <label class="rot">Mensagem<\/label><textarea id="nMsg" style="min-height:150px">${esc(r.mensagem)}<\/textarea>
+        <div class="rodape">${r.whatsapp ? `<a class="btn verde" target="_blank" href="${esc(r.whatsapp)}">Enviar no WhatsApp<\/a>` : ''}<button class="btn sec" onclick="copiar($('nMsg').value)">Copiar mensagem<\/button><button class="btn sec" onclick="fecharLado()">Fechar<\/button><\/div>`);
+    }).catch(e => { fecharLado(); falhou(e); });
+  });
+}
+
+/* ================= CONTRATOS ================= */
+function telaContratos(){
+  topo('Contratos', 'Matrícula, assinatura e ativação do aluno no portal.', `<button class="btn sec" onclick="linkCadastro()" title="Para matrícula pelo WhatsApp: o aluno preenche os dados e você completa o resto">Enviar link de cadastro<\/button><button class="btn ambar" onclick="novaMatricula()">+ Nova matrícula<\/button>`);
+  api('painelContratos').then(d => {
+    if (!d.configurado) {
+      $('tAcoes').innerHTML = '';
+      $('tela').innerHTML = `<div class="cartao" style="max-width:620px"><h3>Ligar o gerador de contratos<\/h3>
+        <p>Cole o link da planilha <b>English4Sure - Matrículas<\/b> (abra a planilha e copie o endereço do navegador). Os contratos continuam nela, e a página de assinatura do aluno continua a mesma.<\/p>
+        ${d.erro ? `<div class="nota">${esc(d.erro)}<\/div>` : ''}
+        <input id="lkM" placeholder="https://docs.google.com/spreadsheets/d/…"><div class="erro-msg" id="fErro"><\/div>
+        <button class="btn ambar" id="bLk" onclick="ligarContratos()">Ligar<\/button><\/div>`;
+      return;
+    }
+    S.contratos = d.lista;
+    const ag = d.lista.filter(x => x.status === 'Aguardando assinatura'), at = d.lista.filter(x => x.podeAtivar);
+    S.pre = d.pre || []; const comp = S.pre.filter(x => x.status === 'Dados recebidos');
+    S.badges = Object.assign(S.badges || {}, { contratos: at.length + comp.length }); desenharMenu();
+    const cor = s => s === 'Assinado' ? 'ok' : s === 'Cancelado' ? 'erro' : 'alerta';
+    $('tela').innerHTML = `
+      ${!d.formulario ? '<div class="nota">Na planilha de Matrículas, aba Config, falta o <b>formulario_url<\/b> (o link do app de assinatura). Sem ele não sai o link para o aluno assinar.<\/div>' : ''}
+      <div class="grade g3"><button class="num" onclick="S.fCt='ativar';desenharContratos()"><b>${at.length}<\/b><span>${at.length === 1 ? 'assinado para ativar' : 'assinados para ativar'} no portal<\/span><\/button>
+        <button class="num claro" onclick="S.fCt='ag';desenharContratos()"><b>${ag.length}<\/b><span>esperando assinatura<\/span><\/button>
+        <button class="num claro" onclick="S.fCt='';desenharContratos()"><b>${d.lista.length}<\/b><span>contratos no total<\/span><\/button><\/div>
+      <div id="lPre" style="margin-top:14px"><\/div>
+      <div id="lCt" style="margin-top:14px"><\/div>
+      <p style="font-size:12px;color:var(--grafite)">Os dados ficam na <a href="${esc(d.planilha)}" target="_blank">planilha de Matrículas<\/a>. O PDF assinado vai para o seu Drive e para o e-mail do aluno.<\/p>`;
+    S.cor = cor; desenharPre(); desenharContratos();
+  }).catch(e => { $('tela').innerHTML = `<div class="cartao">${esc(e.message)}<\/div>`; });
+}
+function desenharContratos(){
+  let l = S.contratos;
+  if (S.fCt === 'ativar') l = l.filter(x => x.podeAtivar); else if (S.fCt === 'ag') l = l.filter(x => x.status === 'Aguardando assinatura');
+  $('lCt').innerHTML = `<div class="cartao"><div class="lista">${l.length ? l.map(c => `
+    <div class="item"><div class="tx"><b>${esc(c.aluno)}${c.menor ? ' <small style="display:inline;color:var(--grafite)">· resp. ' + esc(c.contratante) + '<\/small>' : ''}<\/b>
+      <small>${esc(c.codigo)} · ${reais(c.mensalidade)} × ${c.parcelas} · ${br(c.inicio)} a ${br(c.fim)}${c.dias ? ' · ' + esc(c.dias) : ''}<\/small><\/div>
+    <div class="ac"><span class="chip ${S.cor(c.status)}">${esc(c.status)}<\/span>${c.alunoPortal ? `<span class="chip indigo">no portal · ${esc(c.alunoPortal)}<\/span>` : ''}
+      ${c.link ? `<a class="btn verde peq" target="_blank" href="${zap(c.whatsapp, 'Olá, ' + c.contratante.split(' ')[0] + '! Aqui está o contrato da English 4Sure. É só abrir, ler e assinar na tela: ' + c.link)}">WhatsApp<\/a>
+        <button class="btn sec peq" onclick="copiar('${esc(c.link)}')">Copiar link<\/button><button class="btn perigo peq" onclick="cancelarCt('${esc(c.codigo)}')">Cancelar<\/button>` : ''}
+      ${c.pdf ? `<a class="btn sec peq" target="_blank" href="${esc(c.pdf)}">PDF<\/a>` : ''}
+      ${c.podeAtivar ? (c.jaCadastrado ? `<button class="btn ambar peq" title="Já existe no portal (${esc(c.jaCadastrado.motivo)})" onclick="ativarCt('${esc(c.codigo)}')">Vincular a ${esc(c.jaCadastrado.nome.split(' ')[0])} (${esc(c.jaCadastrado.id)})<\/button>`
+        : `<button class="btn ambar peq" onclick="ativarCt('${esc(c.codigo)}')">Ativar no portal<\/button>`) : ''}<\/div><\/div>`).join('') : '<div class="vazio">Nenhum contrato aqui.<\/div>'}<\/div><\/div>`;
+}
+/* ---------- v12: cadastro online (matrícula pelo WhatsApp) ---------- */
+function desenharPre(){
+  const el = $('lPre'); if (!el) return;
+  const l = (S.pre || []).filter(x => x.status !== 'Concluído' || x.recebido >= diasAtras(7));
+  if (!l.length) { el.innerHTML = ''; return; }
+  const cor = s => s === 'Dados recebidos' ? 'alerta' : s === 'Concluído' ? 'ok' : s === 'Vencido' ? 'erro' : 'indigo';
+  el.innerHTML = `<div class="cartao"><h3 style="margin-top:0">Cadastros online<\/h3><div class="lista">${l.map(p => `
+    <div class="item"><div class="tx"><b>${esc(p.aluno || p.convite)}${p.menor ? ' <small style="display:inline;color:var(--grafite)">· resp. ' + esc(p.contratante) + '<\/small>' : ''}<\/b>
+      <small>${p.recebido ? 'Dados enviados em ' + br(p.recebido) : 'Link enviado em ' + br(p.criado)}${p.matricula ? ' · contrato ' + esc(p.matricula) : ''}<\/small><\/div>
+    <div class="ac"><span class="chip ${cor(p.status)}">${esc(p.status)}<\/span>
+      ${p.status === 'Dados recebidos' ? `<button class="btn ambar peq" onclick="completarPre('${esc(p.token)}')">Completar matrícula<\/button>` : ''}
+      ${p.status === 'Aguardando o aluno' || p.status === 'Vencido' ? `<button class="btn sec peq" onclick="reenviarPre('${esc(p.token)}')">${p.status === 'Vencido' ? 'Renovar link' : 'Reenviar link'}<\/button>` : ''}
+      ${p.status !== 'Concluído' ? `<button class="btn perigo peq" title="Cancelar" onclick="cancelarPre('${esc(p.token)}')">×<\/button>` : ''}<\/div><\/div>`).join('')}<\/div><\/div>`;
+}
+function linkCadastro(){
+  abrirLado(`<div class="cab"><h2>Enviar link de cadastro<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+    <p>Para matrícula pelo WhatsApp: o aluno (ou o responsável, se for menor) preenche os dados pessoais e o endereço. Você recebe um aviso, completa aulas, horário e valores e envia o contrato.<\/p>
+    <label class="rot" for="pcNome">Nome do aluno<\/label><input id="pcNome" placeholder="Ex.: Ana Souza">
+    <label class="rot" for="pcZap">WhatsApp de quem vai preencher <small>(opcional)<\/small><\/label><input id="pcZap" inputmode="tel" placeholder="(16) 99999-9999">
+    <div class="erro-msg" id="fErro"><\/div>
+    <div class="rodape"><button class="btn ambar" id="fSalvar" onclick="gerarLinkCadastro()">Gerar link<\/button><button class="btn sec" onclick="fecharLado()">Cancelar<\/button><\/div>`);
+  setTimeout(() => $('pcNome') && $('pcNome').focus(), 50);
+}
+function mostrarLinkPre(r, titulo){
+  abrirLado(`<div class="cab"><h2>${esc(titulo)}<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+    <p>Mande esta mensagem. O link vale 30 dias, e o aluno pode corrigir os dados até você completar a matrícula.<\/p>
+    <textarea readonly id="msgPre" rows="6">${esc(r.mensagem)}<\/textarea>
+    <div class="rodape"><a class="btn verde" target="_blank" href="${esc(r.whatsapp)}">Enviar no WhatsApp<\/a><button class="btn sec" onclick="copiar($('msgPre').value)">Copiar mensagem<\/button><\/div>
+    <div class="rodape"><button class="btn" onclick="fecharLado();telaContratos()">Pronto<\/button><\/div>`);
+}
+function gerarLinkCadastro(){
+  $('fSalvar').disabled = true;
+  api('painelPreCadastroNovo', $('pcNome').value, $('pcZap').value).then(r => mostrarLinkPre(r, 'Link pronto'))
+    .catch(e => { $('fErro').textContent = e.message; $('fSalvar').disabled = false; });
+}
+function reenviarPre(t){ api('painelPreCadastroLink', t).then(r => mostrarLinkPre(r, 'Reenviar link')).catch(falhou); }
+function cancelarPre(t){ confirmar('Cancelar este cadastro?', 'O link deixa de funcionar. Os dados que o aluno já enviou ficam guardados na planilha de Matrículas.', 'Cancelar cadastro', () => api('painelPreCadastroCancelar', t).then(() => { fecharLado(); telaContratos(); toast('Cadastro cancelado.'); }).catch(e => { fecharLado(); falhou(e); }), true); }
+function completarPre(t){
+  api('painelPreCadastroDados', t).then(p => abrirFerramenta('NovaMatricula', 'Completar matrícula', { PRE_CADASTRO: p }, () => { if (S.tela === 'contratos' || S.tela === 'inicio') ir(S.tela); })).catch(falhou);
+}
+function ligarContratos(){ $('bLk').disabled = true; api('painelLigarContratos', $('lkM').value).then(() => { toast('Contratos ligados.'); telaContratos(); }).catch(e => { $('fErro').textContent = e.message; $('bLk').disabled = false; }); }
+function cancelarCt(cod){ confirmar('Cancelar o link?', 'O aluno não consegue mais assinar por esse link. Para refazer, faça uma nova matrícula.', 'Cancelar o link', () => api('painelCancelarMatricula', cod).then(d => { fecharLado(); S.contratos = d.lista; desenharContratos(); toast('Link cancelado.'); }).catch(e => { fecharLado(); falhou(e); }), true); }
+const NOMES_DIA = [[1, 'Seg', 'seg'], [2, 'Ter', 'ter'], [3, 'Qua', 'qua'], [4, 'Qui', 'qui'], [5, 'Sex', 'sex'], [6, 'Sáb', 'sab'], [0, 'Dom', 'dom']];
+function ativarCt(cod){
+  const c = S.contratos.find(x => x.codigo === cod);
+  const txt = (c.dias || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  S.dAt = NOMES_DIA.filter(d => new RegExp('\\b' + d[2]).test(txt)).map(d => d[0]);
+  const h = txt.match(/(\d{1,2})\s*(?:h|:)\s*(\d{2})?/);
+  Promise.all([api('painelTabela', 'professores'), api('painelAlunos')]).then(([p, al]) => {
+    const profs = p.linhas.map(x => x.v.Nome).filter(Boolean);
+    const lista = (al.alunos || al.lista || al || []).filter(a => a && a.id).sort((a, b) => String(a.nome).localeCompare(String(b.nome)));
+    const ja = c.jaCadastrado;
+    abrirLado(`<div class="cab"><h2>${ja ? 'Vincular' : 'Ativar'} ${esc(c.aluno.split(' ')[0])} no portal<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+      ${ja ? `<div class="nota">${esc(ja.nome)} (${esc(ja.id)}) já está no portal (${esc(ja.motivo)}). Para não duplicar, o contrato vai ser ligado a esse cadastro.<\/div>` : ''}
+      <label class="rot" for="atVinc">Este aluno já tem cadastro no portal?<\/label>
+      <select id="atVinc" onchange="mudouVinc()"><option value="">Não: criar o aluno agora<\/option>${lista.map(a => `<option value="${esc(a.id)}" ${ja && ja.id === a.id ? 'selected' : ''}>Sim: ${esc(a.nome)} (${esc(a.id)})<\/option>`).join('')}<\/select>
+      <div id="atNovo">
+      <p>Cria o aluno com código de acesso, a turma particular com os dias e o horário do contrato${c.parcelas ? ' e as ' + c.parcelas + ' mensalidades' : ''}.<\/p>
+      <label class="rot">Dias das aulas<\/label><div class="dias" id="atDias"><\/div>
+      <div class="grade g2"><div><label class="rot">Horário<\/label><input id="atHora" type="time" value="${h ? String(h[1]).padStart(2, '0') + ':' + (h[2] || '00') : ''}"><\/div>
+      <div><label class="rot">Professor<\/label><select id="atProf"><option value="">Eu (coordenação)<\/option>${profs.map(x => `<option>${esc(x)}<\/option>`).join('')}<\/select><\/div><\/div>
+      <div class="grade g2"><div><label class="rot">Nível<\/label><select id="atNivel"><option><\/option>${['A1','A2','B1','B2','C1','C2'].map(x => `<option>${x}<\/option>`).join('')}<\/select><\/div>
+      <div><label class="rot">Link da aula (Meet)<\/label><input id="atMeet" type="url" placeholder="https://meet.google.com/…"><\/div><\/div>
+      <\/div>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="atParc" style="width:auto" checked> Criar as ${c.parcelas} mensalidades do contrato (a partir de ${br(c.primeiroVenc)})<\/label>
+      <div class="erro-msg" id="fErro"><\/div>
+      <div class="rodape"><button class="btn ambar" id="fSalvar" onclick="confirmarAtivar('${esc(cod)}')">Ativar no portal<\/button><button class="btn sec" onclick="fecharLado()">Cancelar<\/button><\/div>`);
+    desenharDiasAt(); mudouVinc();
+  }).catch(falhou);
+}
+function mudouVinc(){ const v = $('atVinc') && $('atVinc').value; $('atNovo').style.display = v ? 'none' : ''; $('fSalvar').textContent = v ? 'Vincular ao contrato' : 'Ativar no portal'; }
+function desenharDiasAt(){ $('atDias').innerHTML = NOMES_DIA.map(d => `<button type="button" class="${S.dAt.includes(d[0]) ? 'on' : ''}" onclick="S.dAt=S.dAt.includes(${d[0]})?S.dAt.filter(x=>x!==${d[0]}):S.dAt.concat(${d[0]});desenharDiasAt()">${d[1]}<\/button>`).join(''); }
+function confirmarAtivar(cod){
+  const vinc = $('atVinc').value;
+  if (!vinc && (!S.dAt.length || !$('atHora').value)) { $('fErro').textContent = 'Marque os dias e o horário das aulas.'; return; }
+  $('fSalvar').disabled = true;
+  api('painelAtivarMatricula', cod, { vincular: vinc, novo: !vinc, dias: S.dAt, hora: $('atHora').value, professor: $('atProf').value, nivel: $('atNivel').value, linkAula: $('atMeet').value, gerarParcelas: $('atParc').checked })
+    .then(r => {
+      abrirLado(`<div class="cab"><h2>${r.jaExistia ? 'Aluno ligado ao contrato' : 'Aluno ativado'}<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+        <p>ID ${esc(r.id)} · turma "${esc(r.turma)}"${r.parcelas ? ' · ' + pl(r.parcelas, 'mensalidade criada', 'mensalidades criadas') : ''}.<\/p>
+        ${r.codigo ? `<p>Código de acesso:<\/p><div class="codigo">${esc(r.codigo)}<\/div><p style="font-size:12px;color:var(--grafite)">Anote ou envie agora: depois ele fica protegido.<\/p>
+          <textarea readonly id="msgB">${esc(r.mensagem)}<\/textarea>
+          <div class="rodape">${r.whatsapp ? `<a class="btn verde" target="_blank" href="${esc(r.whatsapp)}">Enviar no WhatsApp<\/a>` : ''}<button class="btn sec" onclick="copiar($('msgB').value)">Copiar mensagem<\/button><\/div>`
+          : '<p>Esse aluno já tinha cadastro no portal, então só liguei o contrato a ele (nada foi duplicado).<\/p>'}
+        <div class="rodape"><button class="btn" onclick="fecharLado();telaContratos()">Pronto<\/button><\/div>`);
+    }).catch(e => { $('fErro').textContent = e.message; $('fSalvar').disabled = false; });
+}
+
+/* ================= PROFESSORES ================= */
+function telaProfessores(){
+  topo('Professores', 'Quem dá aula e entra na área do professor (cada um vê só as próprias turmas).', '');
+  $('tela').innerHTML = '<div id="lkProf"><\/div><div id="tPr"><\/div>';
+  api('painelLinks').then(l => { $('lkProf').innerHTML = l.professor ? `<div class="cartao" style="margin-bottom:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:200px"><b>Link da área do professor<\/b><div style="font-size:12px;color:var(--grafite);word-break:break-all">${esc(l.professor)}<\/div><\/div><button class="btn sec peq" onclick="copiar('${esc(l.professor)}')">Copiar<\/button><\/div>` : ''; }).catch(() => {});
+  tabela('professores', 'tPr', { cols: ['Nome', 'Email', 'Ativo', 'Vê todas as turmas'], novo: 'Novo professor', padrao: { Ativo: 'Sim', 'Vê todas as turmas': 'Não' },
+    notaForm: 'O professor entra com este e-mail e o código. As turmas dele são as que têm o nome dele na coluna Professor (em Turmas).' });
+}
+
+/* ================= FINANCEIRO ================= */
+/* ================= FINANCEIRO (v9: projeção, despesas, meta, alertas, Pix) ================= */
+const FIN_COR = { receita: '#5B4FC4', despesa: '#E2711D' };   // validadas (cores distintas também para daltônicos)
+const MES_NOME = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const mesCurto = iso => MES_NOME[Number(iso.slice(5, 7)) - 1] + '/' + iso.slice(2, 4);
+const mesLongo = iso => ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'][Number(iso.slice(5, 7)) - 1] + ' de ' + iso.slice(0, 4);
+const pct = v => (Math.round(v * 1000) / 10).toString().replace('.', ',') + '%';
+
+function telaFinanceiro(){
+  const d0 = new Date(), ref = String(d0.getMonth() + 1).padStart(2, '0') + '/' + d0.getFullYear();
+  topo('Financeiro', 'Resumo do mês, projeção, despesas e mensalidades. Pagamento sempre por Pix.',
+    `<button class="btn ambar" onclick="gerarMes('${ref}')">Gerar mensalidades<\/button><button class="btn sec" onclick="gerarMes('${ref}','avulsa')">+ Cobrança avulsa<\/button><button class="btn sec" onclick="abrirPix()">Chave Pix<\/button><button class="btn sec" onclick="abrirMP()">Pix automático<\/button><button class="btn sec" onclick="abrirDespesas()">Despesas<\/button><button class="btn sec" onclick="S.fTab=!S.fTab;telaFinanceiro()">${S.fTab ? 'Ver resumo' : 'Tabela completa'}<\/button>`);
+  if (S.fTab) { $('tela').innerHTML = '<div id="tPg"><\/div>'; tabela('pagamentos', 'tPg', { cols: ['Aluno', 'Referência', 'Vencimento', 'Valor (R$)', 'Status'], novo: 'Nova cobrança', padrao: { Status: 'Pendente' } }); return; }
+  S.sim = S.sim || { horizonte: 6, cenario: 'esperado', reajuste: 0, reajMes: '', novos: 0, novosValor: 0, novosMes: '', saidas: 0, saidasMes: '', aberto: false, tabela: false };
+  apiR('painelFinanceiro').then(desenharFin).catch(e => { $('tela').innerHTML = `<div class="cartao">${esc(e.message)}<\/div>`; });
+}
+
+/** Aplica cenário e simulação aos meses (só ao que ainda não foi pago). */
+function projetar(an){
+  const s = S.sim, out = [];
+  an.meses.forEach(m => {
+    if (m.tipo === 'passado') { out.push(Object.assign({}, m, { previsto: 0 })); return; }
+    let aGerar = m.aGerar;
+    if (s.reajuste && (!s.reajMes || m.mes >= s.reajMes)) aGerar *= 1 + s.reajuste / 100;
+    if (s.novos && s.novosValor && (!s.novosMes || m.mes >= s.novosMes)) aGerar += s.novos * s.novosValor;
+    if (s.saidas && (!s.saidasMes || m.mes >= s.saidasMes)) aGerar = Math.max(0, aGerar - s.saidas * an.ticket);
+    let aberto = m.emAberto;
+    if (s.cenario === 'conservador') { aberto *= 1 - an.inadimplencia; aGerar *= 1 - an.inadimplencia; }
+    out.push(Object.assign({}, m, { emAberto: aberto, aGerar: aGerar, previsto: aberto + aGerar }));
+  });
+  return out;
+}
+
+function desenharFin(d){
+  S.fin = d; S.fFin = S.fFin || 'abertas';
+  const t = d.totais, an = d.analise;
+  const meses = projetar(an), atual = meses.find(m => m.tipo === 'atual');
+  const recMes = atual.recebido, aReceber = atual.emAberto + atual.aGerar, fechamento = recMes + aReceber;
+  const metaPct = an.meta ? Math.min(1, fechamento / an.meta) : 0;
+  const futuros = meses.filter(m => m.tipo !== 'passado').slice(0, S.sim.horizonte);
+  const somaRec = futuros.reduce((s, m) => s + m.recebido + m.previsto, 0), somaDesp = futuros.reduce((s, m) => s + m.despesas, 0);
+
+  const alertas = an.alertas.map(a => `<div class="alertaF ${a.nivel}"><i>${a.nivel === 'erro' ? '!' : 'i'}<\/i><span>${esc(a.texto)}<\/span>${ACOES_FIN[a.acao] ? `<button class="btn sec peq" onclick="ACOES_FIN['${a.acao}'][1]()">${ACOES_FIN[a.acao][0]}<\/button>` : ''}<\/div>`).join('');
+
+  $('tela').innerHTML = `
+    <div class="grade g4">
+      <div class="num claro"><b>${reais(recMes)}<\/b><span>recebido em ${esc(mesLongo(an.mesAtual).split(' ')[0])}<\/span>
+        ${an.meta ? `<div class="metaB" title="Meta ${esc(reais(an.meta))}"><div style="width:${Math.round(metaPct * 100)}%"><\/div><\/div><small class="metaT">${pct(fechamento / an.meta)} da meta de ${reais(an.meta)} (previsto)<\/small>` : `<small class="metaT"><a href="#" onclick="definirMeta();return false">Definir meta do mês<\/a><\/small>`}<\/div>
+      <div class="num claro"><b>${reais(aReceber)}<\/b><span>a receber este mês${atual.aGerar ? ' (inclui ' + reais(atual.aGerar) + ' ainda não lançados)' : ''}<\/span><\/div>
+      <button class="num ${t.vencido ? 'alerta' : ''}" onclick="S.fFin='vencidas';desenharFin(S.fin);document.getElementById('listaFin').scrollIntoView({behavior:'smooth'})"><b>${reais(t.vencido)}<\/b><span>em atraso<\/span><\/button>
+      <div class="num claro"><b>${reais(fechamento - atual.despesas)}<\/b><span>${an.temDespesas ? 'resultado previsto do mês (receita − ' + reais(atual.despesas) + ' de despesas)' : 'receita prevista do mês · <a href="#" onclick="abrirDespesas();return false">cadastre despesas<\/a> para ver o lucro'}<\/span><\/div>
+    <\/div>
+    <div class="miniStats">
+      <span><b>${an.ativos}<\/b> alunos ativos<\/span><span><b>${reais(an.mrr)}<\/b> de mensalidades por mês<\/span>
+      <span><b>${reais(an.ticket)}<\/b> mensalidade média<\/span><span><b>${pct(an.inadimplencia)}<\/b> de inadimplência (6 meses)<\/span>
+      ${t.analise ? `<span><b>${t.analise}<\/b> ${t.analise === 1 ? 'comprovante' : 'comprovantes'} para conferir<\/span>` : ''}
+    <\/div>
+    ${alertas ? `<div class="cartao" style="margin-top:14px"><h3>O que pede atenção<\/h3><div class="alertasF">${alertas}<\/div><\/div>` : ''}
+
+    <div class="cartao" style="margin-top:14px">
+      <div class="cabProj"><h3 style="margin:0">Projeção<\/h3>
+        <div class="filtros">${[[6, '6 meses'], [12, '12 meses']].map(x => `<button class="${S.sim.horizonte === x[0] ? 'on' : ''}" onclick="S.sim.horizonte=${x[0]};desenharFin(S.fin)">${x[1]}<\/button>`).join('')}<\/div>
+        <div class="filtros">${[['esperado', 'Esperado'], ['conservador', 'Conservador']].map(x => `<button class="${S.sim.cenario === x[0] ? 'on' : ''}" title="${x[0] === 'conservador' ? 'Desconta a inadimplência dos últimos 6 meses (' + pct(an.inadimplencia) + ')' : 'Conta que todos pagam'}" onclick="S.sim.cenario='${x[0]}';desenharFin(S.fin)">${x[1]}<\/button>`).join('')}<\/div>
+        <button class="btn sec peq" onclick="S.sim.tabela=!S.sim.tabela;desenharFin(S.fin)">${S.sim.tabela ? 'Ver gráfico' : 'Ver em tabela'}<\/button>
+      <\/div>
+      <p class="resumoProj">Nos próximos ${S.sim.horizonte} meses (a partir deste): <b>${reais(somaRec)}<\/b> de receita prevista${an.temDespesas ? `, <b>${reais(somaDesp)}<\/b> de despesas e <b>${reais(somaRec - somaDesp)}<\/b> de resultado` : ''}. Média de <b>${reais(somaRec / futuros.length)}<\/b> por mês.${S.sim.cenario === 'conservador' ? ' Cenário conservador: desconta ' + pct(an.inadimplencia) + ' de inadimplência.' : ''}<\/p>
+      ${S.sim.tabela ? tabelaProj(meses, an) : graficoProj(meses, an)}
+      <details class="simul" ${S.sim.aberto ? 'open' : ''} ontoggle="S.sim.aberto=this.open">
+        <summary>Simular: e se…?${simAtiva() ? ' <span class="chip alerta">simulação ligada<\/span>' : ''}<\/summary>
+        <div class="grade g3" style="margin-top:10px">
+          <div><label class="rot">Reajuste das mensalidades (%)<\/label><input type="number" step="0.1" id="sReaj" value="${S.sim.reajuste || ''}" placeholder="ex.: 4,5 (IPCA)">
+            <label class="rot">a partir de<\/label>${selMes('sReajM', S.sim.reajMes, meses)}<\/div>
+          <div><label class="rot">Novos alunos<\/label><input type="number" min="0" id="sNov" value="${S.sim.novos || ''}" placeholder="quantos">
+            <label class="rot">pagando (R$ por mês)<\/label><input id="sNovV" inputmode="decimal" value="${S.sim.novosValor ? String(S.sim.novosValor).replace('.', ',') : ''}" placeholder="${esc(reais(an.ticket))}">
+            <label class="rot">a partir de<\/label>${selMes('sNovM', S.sim.novosMes, meses)}<\/div>
+          <div><label class="rot">Alunos que saem<\/label><input type="number" min="0" id="sSai" value="${S.sim.saidas || ''}" placeholder="quantos">
+            <label class="rot">a partir de<\/label>${selMes('sSaiM', S.sim.saidasMes, meses)}
+            <small class="dica">Cada saída tira a mensalidade média (${reais(an.ticket)}).<\/small><\/div>
+        <\/div>
+        <div class="rodape" style="justify-content:flex-start"><button class="btn ambar" onclick="aplicarSim()">Simular<\/button>${simAtiva() ? '<button class="btn sec" onclick="limparSim()">Limpar simulação<\/button>' : ''}<\/div>
+      <\/details>
+    <\/div>
+
+    <div id="listaFin">${listaMensalidades(d)}<\/div>`;
+  ligarDicasGrafico();
+  const b = $('bFin'); if (b && S.bFin) b.setSelectionRange(b.value.length, b.value.length);
+}
+
+const ACOES_FIN = {
+  vencidas: ['Ver atrasadas', () => { S.fFin = 'vencidas'; desenharFin(S.fin); $('listaFin').scrollIntoView({ behavior: 'smooth' }); }],
+  analise: ['Conferir', () => { S.fFin = 'analise'; desenharFin(S.fin); $('listaFin').scrollIntoView({ behavior: 'smooth' }); }],
+  gerar: ['Gerar agora', () => { const d0 = new Date(); gerarMes(String(d0.getMonth() + 1).padStart(2, '0') + '/' + d0.getFullYear()); }],
+  alunos: ['Abrir Alunos', () => ir('alunos')],
+  pix: ['Configurar Pix', () => abrirPix()]
+};
+
+function simAtiva(){ const s = S.sim; return !!(s.reajuste || (s.novos && s.novosValor) || s.saidas); }
+function selMes(id, val, meses){
+  return `<select id="${id}"><option value="">este mês<\/option>${meses.filter(m => m.tipo === 'futuro').map(m => `<option value="${m.mes}" ${val === m.mes ? 'selected' : ''}>${esc(mesLongo(m.mes))}<\/option>`).join('')}<\/select>`;
+}
+function numBR(v){ return Number(String(v || '').replace(/\./g, '').replace(',', '.')) || 0; }
+function aplicarSim(){
+  const s = S.sim;
+  s.reajuste = numBR($('sReaj').value); s.reajMes = $('sReajM').value;
+  s.novos = Math.max(0, Math.round(numBR($('sNov').value))); s.novosValor = numBR($('sNovV').value) || (s.novos ? S.fin.analise.ticket : 0); s.novosMes = $('sNovM').value;
+  s.saidas = Math.max(0, Math.round(numBR($('sSai').value))); s.saidasMes = $('sSaiM').value;
+  s.aberto = true; desenharFin(S.fin);
+}
+function limparSim(){ Object.assign(S.sim, { reajuste: 0, reajMes: '', novos: 0, novosValor: 0, novosMes: '', saidas: 0, saidasMes: '' }); desenharFin(S.fin); }
+
+/** Gráfico de barras: recebido (cheio), já lançado (claro) e ainda não lançado (listrado); despesas em linha; meta tracejada. */
+function graficoProj(meses, an){
+  const vis = meses.filter(m => m.tipo === 'passado').slice(-3).concat(meses.filter(m => m.tipo !== 'passado').slice(0, S.sim.horizonte));
+  const W = 760, H = 240, L = 58, R = 12, T = 14, B = 30, w = W - L - R, h = H - T - B;
+  const topo = Math.max(1, an.meta || 0, ...vis.map(m => m.recebido + m.emAberto + m.aGerar), ...vis.map(m => m.despesas));
+  const passo = [100, 200, 250, 500, 1000, 2000, 2500, 5000, 10000, 20000, 25000, 50000, 100000].find(p => topo / p <= 5) || Math.ceil(topo / 5);
+  const max = Math.ceil(topo / passo) * passo, y = v => T + h - (v / max) * h, bw = Math.min(38, w / vis.length * 0.55), cx = i => L + (i + 0.5) * (w / vis.length);
+  let g = '';
+  for (let v = 0; v <= max + 0.01; v += passo) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#E9E7F0"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" class="eixo">${v >= 1000 ? (v / 1000).toString().replace('.', ',') + ' mil' : v}<\/text>`;
+  vis.forEach((m, i) => {
+    const x = cx(i) - bw / 2; let base = 0; const partes = [];
+    [['recebido', m.recebido, FIN_COR.receita, ''], ['lançado', m.emAberto, FIN_COR.receita, 'opacity="0.45"'], ['a lançar', m.aGerar, 'url(#listra)', '']].forEach(([nome, v, cor, extra]) => {
+      if (v <= 0) return;
+      const y1 = y(base + v), y0 = y(base), alt = Math.max(1, y0 - y1 - (base ? 2 : 0));   // 2px de respiro entre as partes
+      partes.push(`<rect x="${x}" y="${y1}" width="${bw}" height="${alt}" rx="${base ? 0 : 4}" fill="${cor}" ${extra}/>`);
+      base += v;
+    });
+    g += `<g class="barraF" tabindex="0" data-i="${i}">${partes.join('')}<rect x="${cx(i) - w / vis.length / 2}" y="${T}" width="${w / vis.length}" height="${h}" fill="transparent"/><\/g>`;
+    g += `<text x="${cx(i)}" y="${H - 10}" text-anchor="middle" class="eixo ${m.tipo === 'atual' ? 'hoje' : ''}">${mesCurto(m.mes)}<\/text>`;
+  });
+  if (vis.some(m => m.despesas)) g += `<polyline fill="none" stroke="${FIN_COR.despesa}" stroke-width="2" points="${vis.map((m, i) => cx(i) + ',' + y(m.despesas)).join(' ')}"/>` + vis.map((m, i) => `<circle cx="${cx(i)}" cy="${y(m.despesas)}" r="4" fill="${FIN_COR.despesa}" stroke="#fff" stroke-width="2"/>`).join('');
+  if (an.meta) g += `<line x1="${L}" x2="${W - R}" y1="${y(an.meta)}" y2="${y(an.meta)}" stroke="#4E4B66" stroke-dasharray="5 4"/><text x="${W - R}" y="${y(an.meta) - 5}" text-anchor="end" class="eixo">meta<\/text>`;
+  S.visGraf = vis;
+  return `<div class="legendaF"><span><i style="background:${FIN_COR.receita}"><\/i>Recebido<\/span><span><i style="background:${FIN_COR.receita};opacity:.45"><\/i>Lançado, a receber<\/span><span><i class="listra"><\/i>Ainda não lançado (previsão)<\/span>${vis.some(m => m.despesas) ? `<span><i class="linha" style="background:${FIN_COR.despesa}"><\/i>Despesas<\/span>` : ''}${an.meta ? '<span><i class="linha trac"><\/i>Meta<\/span>' : ''}<\/div>
+    <div class="grafF"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Projeção de receita por mês"><defs><pattern id="listra" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#ECEAF8"/><rect width="2.5" height="6" fill="${FIN_COR.receita}"/><\/pattern><\/defs>${g}<\/svg><div id="dicaG" class="dicaG hide"><\/div><\/div>`;
+}
+function ligarDicasGrafico(){
+  const dica = $('dicaG'); if (!dica) return;
+  document.querySelectorAll('.barraF').forEach(el => {
+    const mostra = ev => {
+      const m = S.visGraf[Number(el.dataset.i)]; dica.textContent = '';
+      const linha = (rot, v, forte) => { const p = document.createElement('div'); const b = document.createElement('b'); b.textContent = reais(v); p.appendChild(b); p.appendChild(document.createTextNode(' ' + rot)); if (forte) p.className = 'tot'; dica.appendChild(p); };
+      const tit = document.createElement('div'); tit.className = 'tit'; tit.textContent = mesLongo(m.mes) + (m.tipo === 'atual' ? ' (este mês)' : ''); dica.appendChild(tit);
+      linha('recebido', m.recebido); if (m.tipo !== 'passado') { linha('lançado, a receber', m.emAberto); linha('ainda não lançado', m.aGerar); }
+      linha('receita total', m.recebido + m.emAberto + m.aGerar, true); if (m.despesas) { linha('despesas', m.despesas); linha('resultado', m.recebido + m.emAberto + m.aGerar - m.despesas, true); }
+      const r = el.getBoundingClientRect(), c = el.closest('.grafF').getBoundingClientRect();
+      dica.classList.remove('hide'); dica.style.left = Math.min(c.width - 210, Math.max(0, r.left - c.left + r.width / 2 - 100)) + 'px'; dica.style.top = '0px';
+    };
+    el.addEventListener('pointerenter', mostra); el.addEventListener('focus', mostra);
+    el.addEventListener('pointerleave', () => dica.classList.add('hide')); el.addEventListener('blur', () => dica.classList.add('hide'));
+  });
+}
+function tabelaProj(meses, an){
+  const vis = meses.filter(m => m.tipo === 'passado').slice(-3).concat(meses.filter(m => m.tipo !== 'passado').slice(0, S.sim.horizonte));
+  return `<div class="rolaT"><table class="tabProj"><thead><tr><th>Mês<\/th><th>Recebido<\/th><th>Lançado, a receber<\/th><th>Ainda não lançado<\/th><th>Receita<\/th>${an.temDespesas ? '<th>Despesas<\/th><th>Resultado<\/th>' : ''}<\/tr><\/thead><tbody>${vis.map(m => {
+    const rec = m.recebido + m.emAberto + m.aGerar;
+    return `<tr class="${m.tipo}"><td>${esc(mesLongo(m.mes))}<\/td><td>${reais(m.recebido)}<\/td><td>${m.tipo === 'passado' ? '–' : reais(m.emAberto)}<\/td><td>${m.tipo === 'passado' ? '–' : reais(m.aGerar)}<\/td><td><b>${reais(rec)}<\/b><\/td>${an.temDespesas ? `<td>${reais(m.despesas)}<\/td><td><b>${reais(rec - m.despesas)}<\/b><\/td>` : ''}<\/tr>`; }).join('')}<\/tbody><\/table><\/div>`;
+}
+
+function listaMensalidades(d){
+  let l = d.lista;
+  const F = { abertas: x => x.situacao === 'Vencida' || /pendente|análise/i.test(x.status), vencidas: x => x.situacao === 'Vencida', analise: x => /análise/i.test(x.status), pagas: x => /pago/i.test(x.status), todas: () => true };
+  l = l.filter(F[S.fFin]);
+  if (S.bFin) { const b = S.bFin.toLowerCase(); l = l.filter(x => (x.aluno + ' ' + x.referencia).toLowerCase().includes(b)); }
+  if (S.fFin === 'pagas' || S.fFin === 'todas') l = l.slice().reverse();
+  const nomes = [['abertas', 'Em aberto'], ['vencidas', 'Vencidas'], ['analise', 'Comprovantes'], ['pagas', 'Pagas'], ['todas', 'Todas']];
+  const sel = S.selFin, editavel = x => !/pago|cancel/i.test(x.status);
+  const barraSel = sel ? `<div class="selbar"><b>${sel.size} selecionada${sel.size === 1 ? '' : 's'}<\/b>
+      <button class="btn sec peq" onclick="selTodasFin()">Selecionar todas em aberto da lista<\/button>
+      ${sel.size ? `<button class="btn sec peq" onclick="S.selFin=new Set();$('listaFin').innerHTML=listaMensalidades(S.fin)">Limpar<\/button>` : ''}
+      <span style="flex:1"><\/span>
+      <button class="btn ambar peq" ${sel.size ? '' : 'disabled'} onclick="editarValor([...S.selFin])">Editar valor<\/button>
+      <button class="btn sec peq" onclick="S.selFin=null;$('listaFin').innerHTML=listaMensalidades(S.fin)">Cancelar<\/button><\/div>` : '';
+  S.visFin = l;
+  return `<div style="display:flex;align-items:center;gap:10px;margin:22px 0 10px"><h3 style="margin:0;flex:1">Mensalidades<\/h3>${sel ? '' : `<button class="btn sec peq" onclick="S.selFin=new Set();$('listaFin').innerHTML=listaMensalidades(S.fin)" title="Escolha várias parcelas e mude o valor de todas de uma vez">Editar valores em massa<\/button>`}<\/div>
+    <div class="barra"><input type="search" id="bFin" placeholder="Buscar aluno ou mês…" value="${esc(S.bFin || '')}" oninput="S.bFin=this.value;$('listaFin').innerHTML=listaMensalidades(S.fin);$('bFin').focus()">
+      <div class="filtros">${nomes.map(x => `<button class="${S.fFin === x[0] ? 'on' : ''}" onclick="S.fFin='${x[0]}';$('listaFin').innerHTML=listaMensalidades(S.fin)">${x[1]}<\/button>`).join('')}<\/div><\/div>
+    ${barraSel}<div class="cartao"><div class="lista">${l.length ? l.map(p => `
+      <div class="item">${sel ? (editavel(p) ? `<input type="checkbox" class="selFin" aria-label="Selecionar ${esc(p.aluno)} ${esc(p.referencia)}" ${sel.has(p.linha) ? 'checked' : ''} onchange="marcarSelFin(${p.linha},this.checked)">` : '<span class="selFin"><\/span>') : ''}${blocoData(p.vencimento)}<div class="tx"><b>${esc(p.aluno)} · ${esc(p.referencia)}<\/b><small>${reais(p.valor)}${p.pagoEm ? ' · pago em ' + br(p.pagoEm) : ''}${p.obs ? ' · ' + esc(p.obs) : ''}<\/small><\/div>
+      <div class="ac"><span class="chip ${p.situacao === 'Vencida' ? 'erro' : /pago/i.test(p.status) ? 'ok' : /análise/i.test(p.status) ? 'alerta' : ''}">${esc(p.situacao)}<\/span>
+        ${p.comprovante ? `<a class="btn sec peq" target="_blank" href="${esc(p.comprovante)}">Comprovante<\/a>` : ''}
+        ${!/pago|cancel|análise/i.test(p.status) && p.whatsapp ? `<button class="btn sec peq" title="A Anna manda uma mensagem educada pelo WhatsApp da escola" onclick="lembreteZap(${p.linha},'${p.marca}',this)">Enviar lembrete<\/button>` : ''}
+        ${!/pago|cancel/i.test(p.status) && p.whatsapp ? `<a class="btn sec peq" target="_blank" href="${zap(p.whatsapp, cobranca(p, d.pix))}">Cobrar<\/a>` : ''}
+        ${editavel(p) && !sel ? `<button class="btn sec peq" title="Mudar o valor desta parcela" onclick="editarValor([${p.linha}])">Editar valor<\/button>` : ''}
+        ${!/pago|cancel/i.test(p.status) ? `<button class="btn verde peq" onclick="pago(${p.linha},'${p.marca}','Pago')">Marcar pago<\/button>` : `<button class="btn sec peq" onclick="pago(${p.linha},'${p.marca}','Pendente')">Desfazer<\/button>`}<\/div><\/div>`).join('')
+      : '<div class="vazio">Nada aqui.<\/div>'}<\/div><\/div>`;
+}
+
+/* ---- Editar valor de parcelas (uma ou várias) ---- */
+function marcarSelFin(l, on){ if (!S.selFin) return; on ? S.selFin.add(l) : S.selFin.delete(l); $('listaFin').innerHTML = listaMensalidades(S.fin); }
+function selTodasFin(){ (S.visFin || []).filter(x => !/pago|cancel/i.test(x.status)).forEach(x => S.selFin.add(x.linha)); $('listaFin').innerHTML = listaMensalidades(S.fin); }
+function editarValor(linhas){
+  const ps = linhas.map(l => S.fin.lista.find(x => x.linha === l)).filter(x => x && !/pago|cancel/i.test(x.status));
+  if (!ps.length) { toast('Escolha pelo menos uma parcela em aberto.', true); return; }
+  S.edVal = ps;
+  const um = ps.length === 1, p0 = ps[0], soma = ps.reduce((s, x) => s + x.valor, 0);
+  const alunos = [...new Set(ps.map(x => x.aluno))];
+  abrirLado(`<div class="cab"><h2>${um ? 'Editar valor da parcela' : 'Editar valor de ' + ps.length + ' parcelas'}<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+    <div class="nota">${um ? `<b>${esc(p0.aluno)} · ${esc(p0.referencia)}<\/b><br>Vence em ${br(p0.vencimento)} · valor atual <b>${reais(p0.valor)}<\/b>`
+      : `<b>${ps.length} parcelas<\/b> de ${alunos.length} aluno${alunos.length === 1 ? '' : 's'} (${esc(alunos.slice(0, 4).join(', '))}${alunos.length > 4 ? '…' : ''})<br>Soma atual <b>${reais(soma)}<\/b>`}<\/div>
+    <div class="filtros" style="margin:14px 0 6px" role="radiogroup" aria-label="Como mudar o valor">
+      <button id="evFixo" class="on" onclick="modoEdVal('fixo')">Novo valor (R$)<\/button><button id="evPct" onclick="modoEdVal('percentual')">Reajuste ou desconto (%)<\/button><\/div>
+    <label class="rot" for="evVal" id="evRot">Novo valor de cada parcela (R$)<\/label>
+    <input id="evVal" inputmode="decimal" placeholder="${um ? String(p0.valor.toFixed(2)).replace('.', ',') : 'ex.: 320,00'}" oninput="previaEdVal()">
+    <div class="mudo" id="evPrev" style="font-size:13px;margin-top:6px"><\/div>
+    <label class="rot" for="evMot">Motivo (opcional, vai para as observações)<\/label>
+    <input id="evMot" maxlength="120" placeholder="ex.: reajuste anual IPCA, desconto combinado, mudança de plano">
+    <label style="display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:14px"><input type="checkbox" id="evCad" style="margin-top:3px;width:18px;height:18px;flex:0 0 18px;padding:0">
+      <span style="flex:1">Usar o novo valor também nas próximas mensalidades ${alunos.length === 1 ? 'deste aluno' : 'destes alunos'} (muda a mensalidade no cadastro)<\/span><\/label>
+    <p class="mudo" style="font-size:12.5px">Parcelas já pagas ou canceladas não mudam. Se o aluno já tinha gerado link de boleto ou cartão, o portal cria outro com o valor novo. O Pix se atualiza sozinho.<\/p>
+    <div class="erro-msg" id="fErro"><\/div>
+    <div class="rodape"><button class="btn ambar" id="fSalvar" onclick="salvarEdVal()">Salvar<\/button><button class="btn sec" onclick="fecharLado()">Cancelar<\/button><\/div>`);
+  S.edModo = 'fixo'; $('evVal').focus();
+}
+function modoEdVal(m){
+  S.edModo = m; $('evFixo').classList.toggle('on', m === 'fixo'); $('evPct').classList.toggle('on', m !== 'fixo');
+  $('evRot').textContent = m === 'fixo' ? 'Novo valor de cada parcela (R$)' : 'Reajuste em % (use número negativo para desconto, ex.: -10)';
+  $('evVal').placeholder = m === 'fixo' ? 'ex.: 320,00' : 'ex.: 5 ou -10'; previaEdVal(); $('evVal').focus();
+}
+function numBR(v){ const t = String(v || '').replace(/[^\d,.-]/g, ''); if (!t) return NaN; return Number(t.indexOf(',') >= 0 ? t.replace(/\./g, '').replace(',', '.') : t); }
+function previaEdVal(){
+  const n = numBR($('evVal').value), ps = S.edVal || [], el = $('evPrev');
+  if (isNaN(n)) { el.textContent = ''; return; }
+  const novo = x => S.edModo === 'fixo' ? n : Math.round(x.valor * (1 + n / 100) * 100) / 100;
+  const antes = ps.reduce((s, x) => s + x.valor, 0), depois = ps.reduce((s, x) => s + novo(x), 0);
+  el.textContent = ps.length === 1 ? reais(ps[0].valor) + ' → ' + reais(novo(ps[0]))
+    : 'Soma: ' + reais(antes) + ' → ' + reais(depois) + ' (' + (depois >= antes ? '+' : '') + reais(depois - antes) + ')';
+}
+function salvarEdVal(){
+  const n = numBR($('evVal').value);
+  if (isNaN(n) || (S.edModo === 'fixo' ? n <= 0 : n === 0)) { $('fErro').textContent = S.edModo === 'fixo' ? 'Digite o novo valor, ex.: 320,00.' : 'Digite o reajuste em %, ex.: 5 ou -10.'; return; }
+  $('fSalvar').disabled = true; $('fErro').textContent = '';
+  const itens = S.edVal.map(x => ({ linha: x.linha, marca: x.marca }));
+  api('painelEditarValorParcelas', itens, { modo: S.edModo, valor: $('evVal').value, cadastro: $('evCad').checked, motivo: $('evMot').value })
+    .then(d => {
+      const r = d.editadas || {}; fecharLado(); S.selFin = null;
+      let msg = r.alteradas === 1 ? 'Valor da parcela atualizado.' : r.alteradas + ' parcelas atualizadas.';
+      if (r.cadastros) msg += ' Cadastro atualizado.';
+      if (r.mudaram) msg += ' ' + r.mudaram + ' mudaram enquanto você editava: confira e tente de novo.';
+      toast(msg, !!r.mudaram || !r.alteradas); desenharFin(d);
+    }).catch(e => { $('fErro').textContent = e.message; $('fSalvar').disabled = false; });
+}
+
+/* ---- Meta do mês ---- */
+function definirMeta(){
+  const atual = S.fin && S.fin.analise.meta;
+  abrirLado(`<div class="cab"><h2>Meta do mês<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+    <p>Quanto você quer faturar por mês. A meta aparece no resumo e no gráfico, e eu aviso quando o mês estiver indo abaixo dela.<\/p>
+    <label class="rot" for="mVal">Meta (R$ por mês)<\/label><input id="mVal" inputmode="decimal" value="${atual ? String(atual).replace('.', ',') : ''}" placeholder="ex.: 8.000,00">
+    <div class="erro-msg" id="fErro"><\/div>
+    <div class="rodape"><button class="btn ambar" id="fSalvar" onclick="salvarMeta()">Salvar meta<\/button><button class="btn sec" onclick="fecharLado()">Voltar<\/button><\/div>`);
+  $('mVal').focus();
+}
+function salvarMeta(){
+  $('fSalvar').disabled = true;
+  api('painelSalvarMeta', $('mVal').value).then(() => { fecharLado(); toast('Meta salva.'); telaFinanceiro(); })
+    .catch(e => { $('fErro').textContent = e.message; $('fSalvar').disabled = false; });
+}
+
+/* ---- Despesas (custos fixos e avulsos) ---- */
+function abrirDespesas(){
+  topo('Despesas', 'Custos fixos (todo mês) e avulsos (uma vez). Entram na projeção e no resultado do mês.',
+    `<button class="btn sec" onclick="telaFinanceiro()">‹ Voltar ao Financeiro<\/button>`);
+  $('tela').innerHTML = carga();
+  api('painelPrepararDespesas').then(() => {
+    $('tela').innerHTML = `<div class="nota" style="margin-bottom:12px">Exemplos: plataforma de videochamada, Canva, livros, anúncios, contador, impostos. Em <b>Repete<\/b>, escolha "Todo mês" para custos fixos (do <b>Início<\/b> até o <b>Fim<\/b>, que pode ficar em branco) ou "Uma vez" para um gasto só no mês do Início.<\/div><div id="tDesp"><\/div>`;
+    tabela('despesas', 'tDesp', { cols: ['Descrição', 'Categoria', 'Valor (R$)', 'Repete', 'Início', 'Fim', 'Ativo'], novo: 'Nova despesa', padrao: { Repete: 'Todo mês', Ativo: 'Sim', Categoria: 'Plataformas e apps' } });
+  }).catch(e => { $('tela').innerHTML = `<div class="cartao">${esc(e.message)}<\/div>`; });
+}
+
+/* ---- v13 · Pix com baixa automática (Mercado Pago) ---- */
+function abrirMP(){
+  abrirLado(`<div class="cab"><h2>Pix automático<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>${carga()}`);
+  api('painelMercadoPago').then(desenharMP).catch(e => { fecharLado(); falhou(e); });
+}
+function desenharMP(m){
+  abrirLado(`<div class="cab"><h2>Pix automático · Mercado Pago<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+    <p>Cada mensalidade ganha o seu próprio Pix (sem acréscimo para o aluno). Quando o aluno paga, ela vira <b>Pago<\/b> sozinha e você recebe um e-mail. A Anna não cobra quem já pagou.<\/p>
+    <p><span class="chip ${m.configurado ? 'ok' : ''}">${m.configurado ? 'Conectado' : 'Não conectado'}<\/span> <span class="chip ${m.automacao ? 'ok' : ''}">Conferência a cada 15 min: ${m.automacao ? 'ligada' : 'desligada'}<\/span><\/p>
+    <label class="rot" for="mpTok">Access Token de produção ${m.configurado ? '<span class="mudo">(salvo, não aparece)<\/span>' : ''}<\/label>
+    <input id="mpTok" type="password" autocomplete="off" placeholder="${m.configurado ? 'deixe vazio para manter' : 'APP_USR-…'}">
+    <h3 style="margin-top:14px">Outras formas (tarifa paga pelo aluno)<\/h3>
+    <label style="display:flex;gap:8px;align-items:center;font-size:14px;margin:6px 0"><input type="checkbox" id="mpBol" ${m.boleto ? 'checked' : ''} style="width:auto"> Boleto, somando a tarifa de R$ <input id="mpTB" value="${esc(m.taxaBoleto)}" style="width:70px"><\/label>
+    <label style="display:flex;gap:8px;align-items:center;font-size:14px;margin:6px 0;flex-wrap:wrap"><input type="checkbox" id="mpCar" ${m.cartao ? 'checked' : ''} style="width:auto"> Cartão de crédito, somando <input id="mpTC" value="${esc(m.taxaCartao)}" style="width:70px">% · até <input id="mpPa" value="${esc(m.parcelas)}" style="width:50px">x<\/label>
+    <p class="mudo" style="font-size:12px">As taxas se ajustam sozinhas: a cada boleto ou cartão aprovado, o portal lê na API a tarifa que o Mercado Pago cobrou e passa a usar esse valor. Exemplo para R$ 300,00: ${m.exemplo.map(f => esc(f.nome) + ' ' + reais(f.total)).join(' · ') || 'nenhuma forma extra ligada'}. Nas parcelas, os juros do cartão ficam com o aluno.<\/p>
+    <div class="erro-msg" id="fErro"><\/div>
+    <div class="rodape" style="justify-content:flex-start;gap:8px;flex-wrap:wrap"><button class="btn ambar" id="fSalvar" onclick="salvarMP()">Salvar<\/button>
+      ${m.configurado ? '<button class="btn sec" id="bMPc" onclick="conferirMP()">Conferir Pix agora<\/button>' : ''}<\/div>
+    ${m.configurado ? `<div class="cartao" style="margin-top:14px"><h3>Link do webhook<\/h3>
+      <p class="mudo" style="font-size:13px">No Mercado Pago: Suas integrações › sua aplicação › Webhooks › Configurar notificações › Modo produção. Cole este link e marque o evento <b>Order (Mercado Pago)<\/b>.<\/p>
+      <textarea readonly id="mpWh" rows="3" style="width:100%;font-size:12px">${esc(m.webhook)}<\/textarea>
+      <button class="btn sec peq" onclick="copiar($('mpWh').value)">Copiar link<\/button><\/div>
+      <p style="font-size:13px;margin-top:10px">${m.abertos} Pix gerado(s) aguardando pagamento.<\/p>
+      <h3 style="margin-top:12px">Baixas automáticas recentes<\/h3>
+      <div class="lista">${m.recentes.length ? m.recentes.map(x => `<div class="item"><div class="tx"><b>${esc(x.aluno)} · ${esc(x.referencia)}<\/b><small>${reais(x.valor)}${x.pagoEm ? ' · ' + br(x.pagoEm) : ''}<\/small><\/div><div class="ac"><span class="chip ok">Pago<\/span><\/div><\/div>`).join('') : '<div class="vazio">Nenhuma ainda.<\/div>'}<\/div>` : ''}`);
+}
+function salvarMP(){
+  $('fSalvar').disabled = true; $('fErro').textContent = '';
+  api('painelSalvarMercadoPago', { token: $('mpTok').value, boleto: $('mpBol').checked, cartao: $('mpCar').checked, taxaBoleto: $('mpTB').value, taxaCartao: $('mpTC').value, parcelas: $('mpPa').value })
+    .then(m => { toast('Salvo.'); desenharMP(m); })
+    .catch(e => { $('fSalvar').disabled = false; $('fErro').textContent = e.message; });
+}
+function conferirMP(){ const b = $('bMPc'); b.disabled = true; b.innerHTML = '<span class="girando"><\/span>'; api('painelConferirPix').then(r => { toast(r.msg); abrirMP(); if (S.tela === 'financeiro') telaFinanceiro(); }).catch(e => { falhou(e); abrirMP(); }); }
+
+/* ---- Pix ---- */
+const PIX_ROT = { cpf: 'CPF', cnpj: 'CNPJ', telefone: 'Celular', email: 'E-mail', aleatoria: 'Chave aleatória' };
+const PIX_EX = { cpf: '123.456.789-09', cnpj: '12.345.678/0001-95', telefone: '(11) 98888-7777', email: 'financeiro@english4sure.com.br', aleatoria: '1a2b3c4d-1234-5678-9abc-1a2b3c4d5e6f' };
+function abrirPix(){
+  abrirLado(`<div class="cab"><h2>Chave Pix da escola<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>${carga()}`);
+  api('painelPix').then(desenharPix).catch(e => { fecharLado(); falhou(e); });
+}
+function desenharPix(p){
+  const tipo = p.tipo || 'cpf';
+  abrirLado(`<div class="cab"><h2>Chave Pix da escola<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+    <p>É a chave que aparece para o aluno no portal, com QR code e "Pix copia e cola" já com o valor da mensalidade.<\/p>
+    <label class="rot">Tipo da chave<\/label>
+    <div class="filtros" id="pTipos">${Object.keys(PIX_ROT).map(k => `<button type="button" data-t="${k}" class="${k === tipo ? 'on' : ''}" onclick="tipoPix('${k}')">${PIX_ROT[k]}<\/button>`).join('')}<\/div>
+    <label class="rot" for="pChave">Chave<\/label><input id="pChave" value="${esc(p.chave)}" placeholder="${esc(PIX_EX[tipo])}">
+    <label class="rot" for="pNome">Nome do recebedor (como aparece no banco)<\/label><input id="pNome" maxlength="25" value="${esc(p.nome)}" placeholder="ex.: Muryllo Silva">
+    <label class="rot" for="pCid">Cidade do recebedor<\/label><input id="pCid" maxlength="15" value="${esc(p.cidade)}" placeholder="ex.: São Paulo">
+    <div class="erro-msg" id="fErro"><\/div>
+    <div class="rodape"><button class="btn ambar" id="fSalvar" onclick="salvarPix()">Salvar chave<\/button><button class="btn sec" onclick="fecharLado()">Fechar<\/button><\/div>
+    ${p.configurado ? `<div class="testePix"><h3>Teste antes de mandar para os alunos<\/h3>
+      <p>Abra o app do seu banco, escolha pagar com Pix e leia o QR code (ou cole o código). Ele deve mostrar o seu nome e <b>R$ 1,00<\/b>. Não precisa concluir o pagamento.<\/p>
+      <div id="pQR" class="qrPix"><\/div><textarea readonly id="pCod" rows="3">${esc(p.teste)}<\/textarea><button class="btn sec peq" onclick="copiar($('pCod').value)">Copiar código<\/button><\/div>` : ''}`);
+  S.pixTipo = tipo;
+  if (p.configurado) desenharQR($('pQR'), p.teste);
+}
+function tipoPix(t){ S.pixTipo = t; document.querySelectorAll('#pTipos button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); $('pChave').placeholder = PIX_EX[t]; $('pChave').focus(); }
+function salvarPix(){
+  $('fSalvar').disabled = true; $('fErro').textContent = '';
+  api('painelSalvarPix', { tipo: S.pixTipo, chave: $('pChave').value, nome: $('pNome').value, cidade: $('pCid').value })
+    .then(p => { toast('Chave Pix salva. Faça o teste abaixo.'); desenharPix(p); if (S.tela === 'financeiro' && !S.fTab && $('listaFin')) telaFinanceiro(); })
+    .catch(e => { $('fErro').textContent = e.message; $('fSalvar').disabled = false; });
+}
+/** QR code: usa a biblioteca qrcodejs (carregada só quando precisa). Sem ela, fica só o código para copiar. */
+function desenharQR(el, texto){
+  if (!el) return;
+  const faz = () => { try { el.innerHTML = ''; new QRCode(el, { text: texto, width: 180, height: 180, colorDark: '#231D4F', colorLight: '#FFFFFF', correctLevel: QRCode.CorrectLevel.M }); } catch (e) {} };
+  if (window.QRCode) return faz();
+  const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'; s.onload = faz; document.head.appendChild(s);
+}
+
+/* ================= IA das aulas (v10) ================= */
+const IA_ST = { 'Pronto': 'ok', 'Erro': 'erro', 'Sem autorização': 'alerta', 'Não identificada': 'alerta', 'Aguardando': 'alerta', 'Ignorado': '' };
+function telaIA(){
+  topo('Anna · assistente de aprendizagem', 'Resumo de cada aula (com mapa mental e PDF) e o chat de estudo do aluno. Tudo aparece com o selo "Gerado por IA".',
+    `<button class="btn ambar" id="bIAproc" onclick="processarIA()">Procurar gravações agora<\/button>`);
+  apiR('painelIA').then(desenharIA).catch(e => { $('tela').innerHTML = `<div class="cartao">${esc(e.message)}<\/div>`; });
+}
+function desenharIA(d){
+  S.ia = d;
+  const gastoPct = d.limite ? Math.min(1, d.gasto / d.limite) : 0;
+  const semAut = d.alunos.filter(a => !a.autoriza).length;
+  const passos = [
+    [!!d.chave, 'Chave da API do Claude', d.chave ? 'Salva (termina em ' + esc(d.chave) + ')' : 'Crie em console.anthropic.com e cole aqui', 'abrirChaveIA()', d.chave ? 'Trocar' : 'Colocar chave'],
+    [!!d.linkTranscricao, 'Transcrição automática das aulas', d.linkTranscricao ? (d.nTranscricoes ? d.nTranscricoes + ' aula(s) já chegaram pela extensão' : 'Link criado. Falta colar na extensão TranscripTonic do seu Chrome') : 'Grátis e sem gravar: extensão TranscripTonic no Chrome', 'abrirTranscricao()', d.linkTranscricao ? 'Ver passo a passo' : 'Configurar'],
+    [semAut === 0 && d.alunos.length > 0, 'Autorização dos alunos (LGPD)', semAut ? semAut + ' aluno(s) sem autorização: as aulas deles não vão para a IA' : 'Todos autorizados', "document.getElementById('cAut').scrollIntoView({behavior:'smooth'})", 'Ver alunos'],
+    [d.automatico, 'Busca automática', d.automatico ? 'Ligada: procura gravações novas a cada hora' : 'Desligada: só quando você clica em "Procurar gravações agora"', 'ligarIA(' + !d.automatico + ')', d.automatico ? 'Desligar' : 'Ligar']
+  ];
+  const lista = d.lista.length ? d.lista.map(r => `<div class="item"><div class="tx"><b>${esc(r.paraNome || r.arquivo)}${r.data ? ' · ' + esc(br(r.data)) + (r.hora ? ' ' + esc(r.hora) : '') : ''}<\/b>
+      <small>${esc(r.status === 'Pronto' ? (r.detalhe || 'Resumo pronto') : r.detalhe)}<\/small><small class="url" title="${esc(r.arquivo)}">${esc(r.arquivo)}<\/small><\/div>
+      <div class="ac"><span class="chip ${IA_ST[r.status] || ''}">${esc(r.status)}<\/span>
+      ${r.pdf ? `<a class="btn sec peq" target="_blank" href="${esc(r.pdf)}">PDF<\/a>` : ''}
+      ${r.status === 'Não identificada' ? `<button class="btn peq" onclick="associarIA('${esc(r.id)}')">Escolher aluno<\/button>` : ''}
+      ${r.status !== 'Pronto' && r.status !== 'Não identificada' && r.status !== 'Ignorado' ? `<button class="btn sec peq" onclick="refazerIA('${esc(r.id)}')">Tentar de novo<\/button>` : ''}
+      ${r.status === 'Pronto' ? `<button class="btn sec peq" onclick="refazerIA('${esc(r.id)}', true)">Refazer<\/button>` : ''}
+      ${r.status !== 'Pronto' && r.status !== 'Ignorado' ? `<button class="btn sec peq" onclick="ignorarIA('${esc(r.id)}')">Ignorar<\/button>` : ''}<\/div><\/div>`).join('')
+    : '<div class="vazio">Nenhuma aula processada ainda. Depois da primeira aula com a transcrição automática ligada, o resumo aparece aqui.<\/div>';
+  $('tela').innerHTML = `
+    <div class="grade g4">
+      <div class="num claro"><b>${d.gasto > 0 && d.gasto < 0.01 ? 'menos de US$ 0,01' : 'US$ ' + d.gasto.toFixed(2).replace('.', ',')}<\/b><span>gasto este mês (limite US$ ${String(d.limite).replace('.', ',')})<\/span>
+        <div class="metaB"><div style="width:${Math.round(gastoPct * 100)}%"><\/div><\/div><\/div>
+      <div class="num claro"><b>${d.nResumosMes}<\/b><span>resumos gerados este mês<\/span><\/div>
+      <div class="num claro"><b>${d.nMsgsMes}<\/b><span>mensagens no chat ${esc(d.nome)} este mês<\/span><\/div>
+      <div class="num claro"><b>${d.alunos.length - semAut}/${d.alunos.length}<\/b><span>alunos com autorização<\/span><\/div>
+    <\/div>
+    <div class="grade g2" style="margin-top:14px">
+      <div class="cartao"><h3>Para funcionar<\/h3><div class="lista">${passos.map(p => `<div class="item"><span class="chip ${p[0] ? 'ok' : 'alerta'}">${p[0] ? '✓' : '!'}<\/span><div class="tx"><b>${p[1]}<\/b><small>${p[2]}<\/small><\/div>${p[3] ? `<div class="ac"><button class="btn sec peq" onclick="${p[3]}">${p[4]}<\/button><\/div>` : ''}<\/div>`).join('')}<\/div>
+        <p style="font-size:12px;color:var(--grafite);margin-top:8px">Sem gravar a aula: a extensão grátis <b>TranscripTonic<\/b> liga as legendas do Meet sozinha e, quando a aula acaba, manda o texto para o portal. O resumo do aluno sai em poucos minutos. Quem grava aulas no Meet também continua funcionando.<\/p><\/div>
+      <div class="cartao"><h3>Ajustes<\/h3>
+        <label class="rot" for="iaNome">Nome do chat do aluno<\/label><input id="iaNome" maxlength="30" value="${esc(d.nome)}">
+        <div class="grade g2"><div><label class="rot" for="iaLim">Limite de gasto por mês (US$)<\/label><input id="iaLim" inputmode="decimal" value="${esc(String(d.limite).replace('.', ','))}"><\/div>
+        <div><label class="rot" for="iaMsgs">Mensagens por aluno por dia<\/label><input id="iaMsgs" inputmode="numeric" value="${esc(d.msgsDia)}"><\/div><\/div>
+        <label class="rot"><input type="checkbox" id="iaTutor" style="width:auto" ${d.tutor ? 'checked' : ''}> Chat ${esc(d.nome)} ligado no portal<\/label>
+        <label class="rot"><input type="checkbox" id="iaRes" style="width:auto" ${d.resumos ? 'checked' : ''}> Gerar resumos das aulas gravadas<\/label>
+        <details style="margin-top:6px"><summary style="cursor:pointer;font-size:12px;color:var(--grafite)">Avançado<\/summary>
+          <label class="rot" for="iaAvatar">Imagem do ${esc(d.nome)} <em>(link, opcional: para o emoji/avatar)<\/em><\/label><input id="iaAvatar" value="${esc(d.avatar || '')}" placeholder="https://…">
+          <label class="rot" for="iaPasta">Pasta das gravações <em>(vazio = "Meet Recordings" do seu Drive)<\/em><\/label><input id="iaPasta" value="${esc(d.pasta || '')}" placeholder="link da pasta no Drive"><\/details>
+        <div class="erro-msg" id="iaErro"><\/div>
+        <button class="btn" id="iaSalvar" onclick="salvarIA()">Salvar ajustes<\/button>
+        <p style="font-size:12px;color:var(--grafite);margin-top:8px">IA: Claude Haiku (Anthropic). Quando o limite do mês chega, a IA para sozinha até o mês seguinte.<\/p><\/div>
+    <\/div>
+    ${cartaoCreditos(d.creditos)}
+    <div class="cartao" style="margin-top:14px"><h3>Gravações e resumos <span class="extra">${d.lista.length} na lista<\/span><\/h3><div class="lista">${lista}<\/div><\/div>
+    <div class="cartao" style="margin-top:14px" id="cAut"><h3>Autorização dos alunos (LGPD)<\/h3>
+      <p style="font-size:13px;color:var(--grafite);margin-bottom:6px">Marque só quem assinou o termo de autorização (para menores de 18 anos, assinado pelo responsável). Sem autorização, a aula daquele aluno não é enviada para a IA.<\/p>
+      <div class="lista">${d.alunos.map(a => `<div class="item"><div class="tx"><b>${esc(a.nome)}<\/b><small>${esc(a.turma)}<\/small><\/div><div class="ac">
+        <label style="display:flex;gap:6px;align-items:center;font-size:13px;cursor:pointer"><input type="checkbox" style="width:auto" ${a.autoriza ? 'checked' : ''} onchange="autorizarIA('${esc(a.id)}', this.checked, this)"> Autoriza IA<\/label><\/div><\/div>`).join('') || '<div class="vazio">Nenhum aluno ativo.<\/div>'}<\/div><\/div>`;
+}
+function cartaoCreditos(c){
+  if (!c) return '';
+  const usd = v => 'US$ ' + Number(v || 0).toFixed(2).replace('.', ',');
+  const cor = c.nivel === 'erro' ? 'erro' : c.nivel === 'aviso' ? 'alerta' : 'ok';
+  const prev = !c.informado ? 'Digite o saldo que aparece no site da Anthropic para o portal avisar antes de acabar.'
+    : c.diasRestantes === null ? 'Ainda sem uso suficiente para prever (a previsão usa a média das últimas 2 semanas).'
+    : 'No ritmo atual (' + usd(c.mediaDia) + ' por dia), dura uns <b>' + c.diasRestantes + ' dias<\/b>, até ' + esc(br(c.acabaEm)) + '.';
+  return `<div class="cartao" style="margin-top:14px"><h3>Créditos da Anthropic ${c.informado ? `<span class="chip ${cor}">${c.nivel === 'ok' ? 'em dia' : c.nivel === 'aviso' ? 'atenção' : 'recarregar'}<\/span>` : ''}<\/h3>
+    <div class="grade g2"><div>
+      ${c.informado ? `<div class="num claro"><b>${usd(c.saldo)}<\/b><span>saldo estimado (informado ${esc(br(c.em))}, gasto desde então ${usd(c.gastoDesde)})<\/span><\/div>` : ''}
+      <p style="font-size:13px;color:var(--grafite);margin-top:6px">${prev}${c.alerta ? '<br><b>' + esc(c.alerta) + '<\/b>' : ''}<\/p><\/div>
+    <div><label class="rot" for="iaCred">Saldo atual em <a href="https://console.anthropic.com/settings/billing" target="_blank" rel="noopener">console.anthropic.com › Billing<\/a> (US$)<\/label>
+      <input id="iaCred" inputmode="decimal" placeholder="ex.: 10,00" value="">
+      <div class="erro-msg" id="iaCredErro"><\/div>
+      <button class="btn sec" id="iaCredB" onclick="salvarCreditos()">${c.informado ? 'Atualizar saldo' : 'Salvar saldo'}<\/button>
+      <p style="font-size:12px;color:var(--grafite);margin-top:6px">Atualize sempre que recarregar. O relatório do dia avisa quando faltarem 3 semanas ou menos.<\/p><\/div><\/div><\/div>`;
+}
+function salvarCreditos(){
+  $('iaCredB').disabled = true; $('iaCredErro').textContent = '';
+  api('painelSalvarCreditosIA', $('iaCred').value)
+    .then(d => { toast('Saldo salvo.'); desenharIA(d); }).catch(e => { $('iaCredErro').textContent = e.message; $('iaCredB').disabled = false; });
+}
+function salvarIA(){
+  $('iaSalvar').disabled = true; $('iaErro').textContent = '';
+  api('painelSalvarIA', { nome: $('iaNome').value, limite: $('iaLim').value, msgsDia: $('iaMsgs').value, tutor: $('iaTutor').checked, resumos: $('iaRes').checked, avatar: $('iaAvatar').value, pasta: $('iaPasta').value })
+    .then(d => { toast('Ajustes salvos.'); desenharIA(d); }).catch(e => { $('iaErro').textContent = e.message; $('iaSalvar').disabled = false; });
+}
+function abrirChaveIA(){
+  abrirLado(`<div class="cab"><h2>Chave da API do Claude<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+    <ol style="font-size:13px;line-height:1.6;padding-left:18px;margin-bottom:8px">
+      <li>Entre em <a href="https://console.anthropic.com" target="_blank" rel="noopener"><b>console.anthropic.com<\/b><\/a> e crie sua conta.<\/li>
+      <li>Em <b>Billing<\/b>, coloque créditos (US$ 5 duram meses no Claude Haiku).<\/li>
+      <li>Em <b>API Keys<\/b>, clique em <b>Create Key<\/b>, dê o nome "Portal English 4Sure" e copie a chave (começa com <b>sk-ant-<\/b>).<\/li>
+      <li>Cole abaixo. Eu testo a chave antes de salvar.<\/li><\/ol>
+    <label class="rot" for="iaChave">Chave<\/label><input id="iaChave" type="password" autocomplete="off" placeholder="sk-ant-…">
+    <p style="font-size:12px;color:var(--grafite);margin-top:6px">A chave fica guardada só no servidor do Apps Script (Propriedades do script). Não aparece na planilha, no portal nem para os professores.<\/p>
+    <div class="erro-msg" id="fErro"><\/div>
+    <div class="rodape"><button class="btn ambar" id="fSalvar" onclick="salvarChaveIA()">Testar e salvar<\/button>${S.ia && S.ia.chave ? '<button class="btn sec" onclick="salvarChaveIA(true)">Remover chave<\/button>' : ''}<button class="btn sec" onclick="fecharLado()">Fechar<\/button><\/div>`);
+}
+function salvarChaveIA(remover){
+  $('fSalvar').disabled = true; $('fErro').textContent = '';
+  api('painelSalvarChaveIA', remover ? '' : $('iaChave').value).then(d => { fecharLado(); toast(remover ? 'Chave removida.' : 'Chave testada e salva. A IA está ligada!'); desenharIA(d); })
+    .catch(e => { $('fErro').textContent = e.message; $('fSalvar').disabled = false; });
+}
+function abrirTranscricao(trocar){
+  api('painelLinkTranscricao', !!trocar).then(r => {
+    abrirLado(`<div class="cab"><h2>Transcrição automática (grátis)<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+      <p>Funciona sem gravar a aula e sem plano pago do Google. Faça uma vez, no Chrome do computador em que você dá aula:<\/p>
+      <ol style="padding-left:18px;line-height:1.6;font-size:14px">
+        <li>Instale a extensão <a href="https://chromewebstore.google.com/detail/ciepnfnceimjehngolkijpnbappkkiag" target="_blank"><b>TranscripTonic<\/b><\/a> (grátis e de código aberto) e fixe o ícone.<\/li>
+        <li>No ícone dela, deixe o modo <b>Auto<\/b> ligado: ela liga as legendas do Meet sozinha em toda aula.<\/li>
+        <li>Na página da extensão, desça até <b>Configure webhook<\/b>: cole o link abaixo em <b>Webhook URL<\/b> e clique em <b>Save<\/b>. Deixe marcado <b>Automatically post transcript to webhook URL<\/b> e escolha <b>Advanced webhook body<\/b>. Aceite a permissão que o Chrome pedir.<\/li>
+        <li>No Meet, deixe as legendas em <b>inglês<\/b> (Configurações › Legendas). A extensão também baixa um .txt no seu computador: pode apagar.<\/li>
+      <\/ol>
+      <label class="rot">Seu link (é secreto: não mande para ninguém)<\/label>
+      <textarea readonly id="lkTr" style="height:74px;font:12px monospace">${esc(r.link || 'Defina antes o link do portal em Configurações.')}<\/textarea>
+      <div class="rodape"><button class="btn ambar" onclick="copiar($('lkTr').value)">Copiar link<\/button>
+        <button class="btn sec" onclick="confirmar('Trocar o link?', 'O link antigo para de funcionar. Depois cole o novo na extensão.', 'Trocar', () => abrirTranscricao(true))">Trocar link<\/button><\/div>
+      <div class="nota" style="margin-top:12px">Como o portal sabe de quem é a aula: pelo <b>código do Meet<\/b> de cada aluno (Turmas › Link da aula). Use sempre o mesmo link por aluno. Se não achar, a aula aparece aqui como "Não identificada" e você escolhe o aluno.<\/div>`);
+    S.ia = null;
+  }).catch(falhou);
+}
+function ligarIA(on){ api('painelLigarAutomacao', 'resumosIA', on).then(() => { toast(on ? 'Busca automática ligada.' : 'Busca automática desligada.'); telaIA(); }).catch(falhou); }
+function autorizarIA(id, sim, el){
+  el.disabled = true;
+  api('painelAutorizarIA', id, sim).then(() => { el.disabled = false; toast(sim ? 'Autorização registrada.' : 'Autorização retirada.'); if (S.ia) { const a = S.ia.alunos.find(x => x.id === id); if (a) a.autoriza = sim; } })
+    .catch(e => { el.disabled = false; el.checked = !sim; falhou(e); });
+}
+function processarIA(){
+  const b = $('bIAproc'); if (b) { b.disabled = true; b.innerHTML = '<span class="girando"><\/span> Procurando…'; }
+  api('painelProcessarIA').then(r => {
+    const partes = [];
+    if (r.prontos) partes.push(pl(r.prontos, 'resumo pronto', 'resumos prontos'));
+    if (r.semAutorizacao) partes.push(r.semAutorizacao + ' sem autorização');
+    if (r.naoIdentificadas) partes.push(r.naoIdentificadas + ' para escolher o aluno');
+    if (r.erros) partes.push(pl(r.erros, 'erro', 'erros'));
+    if (r.semLegenda) partes.push(pl(r.semLegenda, 'gravação sem legenda', 'gravações sem legenda'));
+    toast(partes.length ? partes.join(' · ') + '.' : (r.msgs[0] || 'Nenhuma gravação nova.'), !!(r.erros || (!r.novos && r.msgs.length)));
+    telaIA();
+  }).catch(e => { falhou(e); telaIA(); });
+}
+function refazerIA(id, confirmarAntes){
+  const vai = () => api('painelRefazerResumo', id, '').then(r => { fecharLado(); toast('Status: ' + r.status); desenharIA(r.ia); }).catch(e => { fecharLado(); falhou(e); });
+  if (confirmarAntes) confirmar('Refazer este resumo?', 'A IA lê a aula de novo e cria um PDF novo (custa alguns centavos de dólar).', 'Refazer', vai);
+  else { toast('Processando…'); vai(); }
+}
+function associarIA(id){
+  const r = S.ia.lista.find(x => x.id === id) || {};
+  abrirLado(`<div class="cab"><h2>De quem é esta aula?<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+    <p style="font-size:13px">${esc(r.arquivo || '')}<br><small style="color:var(--grafite)">Gravada em ${esc(r.gravada || '')}<\/small><\/p>
+    <label class="rot" for="iaPara">Aluno ou turma<\/label><select id="iaPara">${S.ia.alunos.map(a => `<option value="${esc(a.id)}">${esc(a.nome)}<\/option>`).join('')}
+      ${S.ia.turmas.map(t => `<option value="${esc(t)}">Turma: ${esc(t)}<\/option>`).join('')}<\/select>
+    <div class="erro-msg" id="fErro"><\/div>
+    <div class="rodape"><button class="btn ambar" id="fSalvar">Gerar resumo<\/button><button class="btn sec" onclick="fecharLado()">Voltar<\/button><\/div>`);
+  $('fSalvar').onclick = () => { $('fSalvar').disabled = true; $('fSalvar').innerHTML = '<span class="girando"><\/span>';
+    api('painelRefazerResumo', id, $('iaPara').value).then(x => { fecharLado(); toast('Status: ' + x.status); desenharIA(x.ia); }).catch(e => { $('fErro').textContent = e.message; $('fSalvar').disabled = false; $('fSalvar').textContent = 'Gerar resumo'; }); };
+}
+function ignorarIA(id){ api('painelIgnorarResumo', id).then(d => { toast('Gravação ignorada.'); desenharIA(d); }).catch(falhou); }
+
+function cobranca(p, pix){
+  const venc = dt(p.vencimento), venceu = p.situacao === 'Vencida';
+  return 'Olá, ' + p.aluno.split(' ')[0] + '! Tudo bem? ' + (venceu ? 'A mensalidade ' + p.referencia + ' (' + reais(p.valor) + ') venceu em ' + br(p.vencimento) + '.' : 'Lembrete: a mensalidade ' + p.referencia + ' (' + reais(p.valor) + ') vence em ' + br(p.vencimento) + '.') +
+    (pix ? ' A chave Pix é ' + pix + '.' : '') + ' Depois é só enviar o comprovante pelo Portal do Aluno. Obrigado!';
+}
+// v8: a tela muda na hora; se o servidor recusar, volta como estava e avisa
+function pago(l, m, st){
+  const antes = S.fin ? JSON.stringify(S.fin) : null;
+  if (S.fin) { const x = S.fin.lista.find(y => y.linha === l); if (x) { x.status = st; x.situacao = st; x.marca = ''; } desenharFin(S.fin); }
+  toast(st === 'Pago' ? 'Marcado como pago.' : 'Voltou para pendente.');
+  api('painelMarcarPago', l, m, st).then(d => { if (S.tela === 'financeiro') desenharFin(d); })
+    .catch(e => { if (antes && S.tela === 'financeiro') desenharFin(JSON.parse(antes)); falhou(e); });
+}
+function gerarMes(ref, aba){
+  const f = S.fin || {}, al = f.alunosAtivos || [], av = aba === 'avulsa';
+  const hoje = new Date(), venc = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + 7);
+  const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  abrirLado(`<div class="cab"><h2>Gerar mensalidades<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+    <div class="filtros" style="margin-bottom:14px"><button class="${av ? '' : 'on'}" onclick="gerarMes('${esc(ref)}')">Mensalidades do mês<\/button><button class="${av ? 'on' : ''}" id="abaAvulsa" onclick="gerarMes('${esc(ref)}','avulsa')">Cobrança avulsa<\/button><\/div>
+    ${av ? `<p>Para material, taxa, aula extra ou qualquer valor fora da mensalidade. O aluno vê na hora no portal e paga por Pix, boleto ou cartão pelo Mercado Pago.<\/p>
+      <label class="rot">Aluno<\/label><select id="cAluno" onchange="const a=(S.fin.alunosAtivos||[]).find(x=>x.id===this.value);if(a&&a.valor&&!$('cValor').dataset.mexeu)$('cValor').value=numTxt(a.valor)"><option value="">Escolha…<\/option>${al.map(a => `<option value="${esc(a.id)}">${esc(a.nome)}<\/option>`).join('')}<\/select>
+      <label class="rot">O que é<\/label><input id="cDesc" maxlength="60" placeholder="Ex.: Material Unit 4, Aula extra 20/12">
+      <div style="display:flex;gap:10px"><div style="flex:1"><label class="rot">Vencimento<\/label><input type="date" id="cVenc" value="${iso(venc)}"><\/div>
+      <div style="flex:1"><label class="rot">Valor (R$)<\/label><input id="cValor" inputmode="decimal" placeholder="0,00" oninput="this.dataset.mexeu=1"><\/div><\/div>
+      <label class="rot">Observação (opcional)<\/label><input id="cObs" maxlength="200" placeholder="Só a escola vê">
+      <div class="erro-msg" id="fErro"><\/div>
+      <div class="rodape"><button class="btn ambar" id="fSalvar" onclick="confAvulsa()">Criar cobrança<\/button><button class="btn sec" onclick="fecharLado()">Cancelar<\/button><\/div>`
+    : `<p>Cria a mensalidade do mês para todos os alunos ativos que têm valor cadastrado. Quem já tem a mensalidade desse mês não ganha outra. Todas já saem prontas para Pix, boleto e cartão no portal.<\/p>
+      <label class="rot">Mês (MM/AAAA)<\/label><input id="gRef" value="${esc(ref)}"><div class="erro-msg" id="fErro"><\/div>
+      <div class="rodape"><button class="btn ambar" id="fSalvar" onclick="confGerar()">Gerar todas do mês<\/button><button class="btn sec" onclick="fecharLado()">Cancelar<\/button><\/div>
+      <div class="cartao" style="margin-top:18px;padding:14px"><b>Automático<\/b><p style="margin:6px 0 10px">Todo dia 25, às 6h, o portal gera sozinho as mensalidades do mês seguinte (e cria alguma do mês atual que tenha faltado). Você recebe um e-mail com o resumo.<\/p>
+        <div style="display:flex;align-items:center;gap:10px"><span class="etq" style="font-weight:700;color:${f.autoMensal ? 'var(--ok,#1E7A4F)' : 'var(--grafite)'}">${f.autoMensal ? '● Ligado' : '○ Desligado'}<\/span><button class="btn ${f.autoMensal ? 'sec' : 'ambar'} peq" id="bAutoMes" style="border:1px solid rgba(35,29,79,.15)" onclick="autoMensal(${f.autoMensal ? 'false' : 'true'})">${f.autoMensal ? 'Desligar' : 'Ligar o automático'}<\/button><\/div><\/div>`}`);
+}
+function numTxt(v){ return Number(v || 0).toFixed(2).replace('.', ','); }
+function autoMensal(on){ $('bAutoMes').disabled = true; api('painelLigarAutomacao', 'mensalidades', on).then(() => { S.fin.autoMensal = on; toast(on ? 'Pronto: todo dia 25 as mensalidades do mês seguinte saem sozinhas.' : 'Automático desligado.'); gerarMes($('gRef') ? $('gRef').value : ''); }).catch(e => { $('bAutoMes').disabled = false; falhou(e); }); }
+function confAvulsa(){
+  const o = { alunoId: $('cAluno').value, descricao: $('cDesc').value, vencimento: $('cVenc').value, valor: $('cValor').value, obs: $('cObs').value };
+  $('fSalvar').disabled = true; $('fErro').textContent = '';
+  api('painelCriarCobranca', o).then(d => { fecharLado(); S.fTab = false; if (S.tela === 'financeiro') desenharFin(d); toast('Cobrança criada para ' + d.criada.aluno + ': ' + d.criada.referencia + ', ' + reais(d.criada.valor) + '. Já aparece no portal.'); })
+    .catch(e => { $('fErro').textContent = e.message; $('fSalvar').disabled = false; });
+}
+function confGerar(){ $('fSalvar').disabled = true; api('painelGerarMensalidades', $('gRef').value).then(d => { fecharLado(); S.fTab = false; topo('Financeiro', '', ''); telaFinanceiro(); toast((d.gerado.criadas === 1 ? '1 mensalidade de ' : d.gerado.criadas + ' mensalidades de ') + d.gerado.ref + (d.gerado.criadas === 1 ? ' criada.' : ' criadas.') + (d.gerado.semValor.length ? ' Sem valor: ' + d.gerado.semValor.join(', ') : '')); }).catch(e => { $('fErro').textContent = e.message; $('fSalvar').disabled = false; }); }
+
+/* ================= CONTEÚDOS ================= */
+function telaConteudos(){
+  topo('Conteúdos', 'Materiais, avisos e extras que aparecem no portal do aluno.', '');
+  $('tela').innerHTML = `<div class="abas"><button id="cbM" onclick="abaCont('materiais')">Materiais<\/button><button id="cbA" onclick="abaCont('avisos')">Avisos<\/button><button id="cbE" onclick="abaCont('extras')">Extras<\/button><\/div><div id="tCo"><\/div>`;
+  abaCont(S.abaCont || 'materiais');
+}
+function abaCont(a){
+  S.abaCont = a; $('cbM').classList.toggle('on', a === 'materiais'); $('cbA').classList.toggle('on', a === 'avisos'); $('cbE').classList.toggle('on', a === 'extras');
+  const hoje = hojeIso();
+  if (a === 'materiais') tabela('materiais', 'tCo', { cols: ['Para', 'Módulo', 'Título', 'Tipo', 'Link'], novo: 'Novo material', padrao: { Data: hoje } });
+  if (a === 'avisos') tabela('avisos', 'tCo', { cols: ['Data', 'Para', 'Título', 'Ativo'], novo: 'Novo aviso', padrao: { Data: hoje, Ativo: 'Sim', Para: 'Todos' } });
+  if (a === 'extras') tabela('extras', 'tCo', { cols: ['Seção', 'Para', 'Título', 'Link', 'Ativo'], novo: 'Novo extra', padrao: { Ativo: 'Sim', Para: 'Todos' } });
+}
+
+/* ================= TURMAS ================= */
+function telaTurmas(){
+  topo('Turmas', 'Turmas em grupo e turmas particulares (uma por aluno particular).', '');
+  $('tela').innerHTML = '<div id="tTu"><\/div>';
+  tabela('turmas', 'tTu', { cols: ['Turma', 'Nível', 'Professor', 'Dias e horário'], novo: 'Nova turma',
+    notaForm: 'Em "Dias e horário" escreva como "Ter e Qui · 18h às 19h": o planejador usa isso para saber as datas. Mudar o nome da turma atualiza alunos, agenda e conteúdos.' });
+}
+
+/* ================= CONFIGURAÇÕES ================= */
+function telaConfig(){
+  topo('Configurações', 'Links, automações, verificação e as configurações do portal.', '');
+  $('tela').innerHTML = `<div class="grade g2"><div class="cartao" id="cLinks">${carga()}<\/div><div class="cartao" id="cAuto">${carga()}<\/div><\/div>
+    <div class="cartao" style="margin-top:14px" id="cAgG">${carga()}<\/div>
+    <div class="cartao" style="margin-top:14px" id="cZap">${carga()}<\/div>
+    <div class="cartao" style="margin-top:14px" id="cExe">${carga()}<\/div>
+    <div class="cartao" style="margin-top:14px" id="cRel">${carga()}<\/div>
+    <div class="cartao verif" style="margin-top:14px" id="cVer"><h3>Verificar tudo <span class="extra"><button class="btn sec peq" onclick="verificar()">Verificar de novo<\/button><\/span><\/h3>${carga()}<\/div>
+    <div class="cartao" style="margin-top:14px" id="cVel"><h3>Velocidade <span class="extra"><button class="btn sec peq" onclick="medirVelocidade()">Medir agora<\/button><\/span><\/h3><p class="mudo" style="font-size:13px">Mede quanto tempo o Google leva para montar cada tela. Se algo estiver lento, copie o resultado e me mande.<\/p><div id="velR"><\/div><\/div>
+    <div style="margin-top:14px"><h3 style="font-size:15px;margin-bottom:10px">Configurações do portal<\/h3><div id="tCf"><\/div><\/div>`;
+  api('painelLinks').then(desenharLinks).catch(e => $('cLinks').textContent = e.message);
+  automacoes();
+  agendaGoogle();
+  whatsApp();
+  executiveCfg();
+  relatoriosCfg();
+  verificar();
+  tabela('config', 'tCf', { cols: ['Chave', 'Valor', 'O que é'] });
+}
+function medirVelocidade(){
+  $('velR').innerHTML = carga();
+  api('painelVelocidade').then(r => {
+    const cor = ms => ms > 4000 ? 'erro' : ms > 1800 ? 'alerta' : 'ok';
+    const txt = 'Velocidade ' + r.versao + ' (' + r.quando + ')\n' + r.itens.map(i => i.nome + ': ' + (i.ms / 1000).toFixed(1).replace('.', ',') + ' s' + (i.ok ? '' : ' (erro)')).join('\n') + '\n' + r.linhas;
+    $('velR').innerHTML = `<div class="lista">${r.itens.map(i => `<div class="item"><div class="tx"><b>${esc(i.nome)}<\/b><\/div><div class="ac"><span class="chip ${cor(i.ms)}">${(i.ms / 1000).toFixed(1).replace('.', ',')} s${i.ok ? '' : ' · erro'}<\/span><\/div><\/div>`).join('')}<\/div>
+      <p style="font-size:12px;color:var(--grafite)">Linhas: ${esc(r.linhas)}<\/p><button class="btn sec peq" onclick="copiar(${esc(JSON.stringify(txt))})">Copiar resultado<\/button>`;
+  }).catch(e => $('velR').textContent = e.message);
+}
+function automacoes(){
+  api('painelAutomacoes').then(a => {
+    $('cAuto').innerHTML = '<h3>Automações<\/h3><div class="lista">' + a.map(x => `<div class="item"><div class="tx"><b>${esc(x.nome)}<\/b><small>${esc(x.quando)}<\/small><\/div><div class="ac">
+      <span class="chip ${x.ligada ? 'ok' : ''}">${x.ligada ? 'Ligada' : 'Desligada'}<\/span><button class="btn ${x.ligada ? 'sec' : ''} peq" onclick="ligar('${x.chave}',${!x.ligada})">${x.ligada ? 'Desligar' : 'Ligar'}<\/button><\/div><\/div>`).join('') +
+      `<div class="item"><div class="tx"><b>Relatório do dia em PDF<\/b><small>Às 7h: o que foi feito ontem, o que tem hoje, sugestões e finanças. Para a reunião com o time<\/small><\/div><div class="ac"><button class="btn sec peq" onclick="previaRelatorio()">Ver prévia<\/button><button class="btn sec peq" id="bRel" onclick="enviarRelatorio()">Enviar agora<\/button><\/div><\/div>` +
+      `<div class="item"><div class="tx"><b>Copiar do Classroom agora<\/b><small>Atividades, materiais e avisos das turmas com Classroom<\/small><\/div><div class="ac"><button class="btn sec peq" id="bSync" onclick="sync()">Sincronizar<\/button><\/div><\/div><\/div>`;
+  }).catch(e => $('cAuto').textContent = e.message);
+}
+/* v13 · Google Agenda e Meet */
+function agendaGoogle(){
+  api('painelAgendaGoogle').then(g => {
+    S.agG = g;
+    $('cAgG').innerHTML = `<h3>Google Agenda e Meet <span class="extra"><span class="chip ${g.ligada ? 'ok' : ''}">${g.ligada ? 'Ligado' : 'Desligado'}<\/span><\/span><\/h3>
+      ${g.servico ? '' : '<div class="nota" style="color:var(--erro)">Falta ativar o serviço <b>Google Calendar API<\/b> no Apps Script (Serviços › + › Google Calendar API).<\/div>'}
+      <p class="mudo" style="font-size:13px">Cada aula vira um evento no seu Google Agenda com Meet, convite para o professor e o aluno (e o responsável). Remarcou ou cancelou, o evento acompanha. Ligue em <b>Automações › Google Agenda e Meet<\/b>.${g.ultima ? ' Última sincronização: ' + esc(g.ultima) + '.' : ''}<\/p>
+      <label style="display:flex;gap:8px;align-items:center;font-size:14px;margin:8px 0"><input type="checkbox" id="agConv" ${g.convidarAlunos ? 'checked' : ''} style="width:auto"> Convidar alunos e responsáveis<\/label>
+      <label class="rot" for="agTxt">Texto do convite (como se preparar). <span class="mudo">{portal} vira o link do portal.<\/span><\/label>
+      <textarea id="agTxt" rows="10" style="width:100%;font-size:13px">${esc(g.preparo)}<\/textarea>
+      <div class="rodape" style="justify-content:flex-start;gap:8px"><button class="btn ambar peq" onclick="salvarAgendaG()">Salvar<\/button><button class="btn sec peq" onclick="$('agTxt').value=S.agG.padrao">Voltar ao texto padrão<\/button>
+      ${g.ligada ? '<button class="btn sec peq" id="bAgS" onclick="sincronizarAgendaG()">Sincronizar agora<\/button>' : ''}<\/div>`;
+  }).catch(e => $('cAgG').textContent = e.message);
+}
+function salvarAgendaG(){ api('painelSalvarAgendaGoogle', { preparo: $('agTxt').value, convidarAlunos: $('agConv').checked }).then(() => { toast('Salvo. Vale para os próximos eventos.'); agendaGoogle(); }).catch(falhou); }
+function sincronizarAgendaG(){ const b = $('bAgS'); b.disabled = true; b.innerHTML = '<span class="girando"><\/span>'; api('painelSincronizarAgenda').then(r => { toast(r.msg); agendaGoogle(); }).catch(e => { falhou(e); agendaGoogle(); }); }
+/* v13 · Anna no WhatsApp: comandos e alertas */
+function executiveCfg(){
+  api('painelExecutive').then(x => {
+    $('cExe').innerHTML = `<h3>Anna · seus comandos e alertas<\/h3>
+      <p class="mudo" style="font-size:13px">Escreva para o número da Anna no WhatsApp: "hoje", "em aberto", "cobrar Maria", "pago Vitor", "cancelar aula do Vitor sexta", "homework Vitor: Unit 3 até sexta", "aviso todos: …", "tarefa: …", "relatório semana". Ela sempre pede <b>Confirmar<\/b> antes de mudar algo. Só atende os números abaixo.<\/p>
+      <div class="grade g2" style="gap:10px"><div><label class="rot" for="eDono">Seu WhatsApp<\/label><input id="eDono" inputmode="tel" value="${esc(x.dono)}" placeholder="ex.: 16 99999-9999"><\/div>
+      <div><label class="rot" for="eAut">Outros números autorizados <span class="mudo">(vírgula)<\/span><\/label><input id="eAut" value="${esc(x.autorizados)}" placeholder="opcional"><\/div><\/div>
+      <label class="rot" style="margin-top:10px">Alertas que você quer receber<\/label>
+      ${x.alertas.map(a => `<label style="display:flex;gap:8px;align-items:center;font-size:14px;margin:4px 0"><input type="checkbox" class="eAl" value="${a.chave}" ${a.ligado ? 'checked' : ''} style="width:auto"> ${esc(a.nome)}<\/label>`).join('')}
+      <p class="mudo" style="font-size:12px">Cada alerta é uma mensagem da Meta (cerca de R$ 0,04). Desligue o que não precisar.<\/p>
+      ${x.webhook ? `<details style="margin-top:8px"><summary style="cursor:pointer;font-size:13px"><b>Link do webhook (para colar na Meta)<\/b><\/summary>
+        <p class="mudo" style="font-size:12px">No app da Meta: WhatsApp › Configuração › Webhook › Editar. URL de callback e token de verificação abaixo; depois assine o campo <b>messages<\/b>.<\/p>
+        <label class="rot">URL de callback<\/label><textarea readonly rows="2" id="eWh" style="width:100%;font-size:12px">${esc(x.webhook)}<\/textarea><button class="btn sec peq" onclick="copiar($('eWh').value)">Copiar<\/button>
+        <label class="rot">Token de verificação<\/label><input readonly id="eVt" value="${esc(x.verifica)}"><button class="btn sec peq" onclick="copiar($('eVt').value)">Copiar<\/button><\/details>` : '<p class="mudo" style="font-size:12px">Conecte o WhatsApp no cartão acima para ver o link do webhook.<\/p>'}
+      <div class="rodape" style="justify-content:flex-start"><button class="btn ambar peq" onclick="salvarExe()">Salvar<\/button><\/div>
+      ${x.comandos.length ? `<h4 style="margin:12px 0 6px;font-size:14px">Últimos comandos<\/h4><div class="lista">${x.comandos.map(c => `<div class="item"><div class="tx"><b>${esc(c.tipo)}<\/b><small>${esc(c.data)} · ${esc(c.msg)}<\/small><\/div><\/div>`).join('')}<\/div>` : ''}`;
+  }).catch(e => $('cExe').textContent = e.message);
+}
+function salvarExe(){
+  const al = Array.from(document.querySelectorAll('.eAl')).filter(c => c.checked).map(c => c.value);
+  api('painelSalvarExecutive', { dono: $('eDono').value, autorizados: $('eAut').value, alertas: al }).then(() => { toast('Salvo.'); executiveCfg(); relatoriosCfg(); }).catch(falhou);
+}
+
+/* v13 · Relatórios: canal de cada um, por teacher, prévias */
+function relatoriosCfg(){
+  api('painelRelatorios').then(r => {
+    const CAN = [['email', 'E-mail'], ['whatsapp', 'WhatsApp'], ['ambos', 'Os dois']];
+    const sel = (id, v) => `<select id="${id}" style="width:auto">${CAN.map(c => `<option value="${c[0]}" ${v === c[0] ? 'selected' : ''}>${c[1]}<\/option>`).join('')}<\/select>`;
+    const linha = (nome, quando, id, v, tipo) => `<div class="item"><div class="tx"><b>${nome}<\/b><small>${quando}<\/small><\/div><div class="ac">${sel(id, v)}${tipo ? `<button class="btn sec peq" onclick="previaPeriodo('${tipo}')">Ver prévia<\/button>` : ''}<\/div><\/div>`;
+    $('cRel').innerHTML = `<h3>Relatórios em PDF<\/h3>
+      <p class="mudo" style="font-size:13px">Escolha por onde cada relatório chega. Pelo WhatsApp, a Anna manda o PDF para o seu número${r.waPronto ? '' : ' (ainda não conectado: até lá, vai por e-mail)'}. Ligue cada um em <b>Automações<\/b>.<\/p>
+      <div class="lista">${linha('Relatório do dia', 'todo dia às 7h', 'rD', r.canais.diario, '')}${linha('Relatório da semana', 'segunda às 7h · semana pedagógica e próxima semana', 'rS', r.canais.semanal, 'semanal')}${linha('Fechamento do mês', 'dia 1º às 7h · financeiro, aulas, homework, Anna', 'rM', r.canais.mensal, 'mensal')}<\/div>
+      <label style="display:flex;gap:8px;align-items:center;font-size:14px;margin:10px 0 4px"><input type="checkbox" id="rP" ${r.porProfessor ? 'checked' : ''} style="width:auto"> Mandar a cada teacher o relatório da semana das turmas dele (sem financeiro)<\/label>
+      <label class="rot" for="rZ">Seu WhatsApp pessoal (recebe os relatórios)<\/label><input id="rZ" inputmode="tel" value="${esc(r.waDono)}" placeholder="ex.: 16 99999-9999">
+      <div class="rodape" style="justify-content:flex-start"><button class="btn ambar peq" onclick="salvarRelCfg()">Salvar<\/button><\/div>`;
+  }).catch(e => $('cRel').textContent = e.message);
+}
+function salvarRelCfg(){
+  api('painelSalvarRelatorios', { diario: $('rD').value, semanal: $('rS').value, mensal: $('rM').value, porProfessor: $('rP').checked, waDono: $('rZ').value })
+    .then(() => { toast('Salvo.'); relatoriosCfg(); }).catch(falhou);
+}
+function previaPeriodo(tipo){
+  abrirLado(`<div class="cab"><h2>${tipo === 'mensal' ? 'Fechamento do mês' : 'Relatório da semana'}<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>${carga()}`);
+  api('painelRelatorioPeriodo', tipo).then(r => {
+    abrirLado(`<div class="cab"><h2>${tipo === 'mensal' ? 'Fechamento do mês' : 'Relatório da semana'}<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+      <iframe id="ifPer" style="width:100%;height:70vh;border:1px solid var(--nevoa);border-radius:8px;background:#fff"><\/iframe>
+      <div class="rodape"><button class="btn ambar" id="bPer" onclick="enviarPeriodo('${tipo}')">Enviar agora<\/button><button class="btn sec" onclick="fecharLado()">Fechar<\/button><\/div>`);
+    $('ifPer').srcdoc = r.html;
+  }).catch(e => { fecharLado(); falhou(e); });
+}
+function enviarPeriodo(tipo){ const b = $('bPer'); b.disabled = true; b.innerHTML = '<span class="girando"><\/span>'; api('painelRelatorioPeriodo', tipo, true).then(r => { toast('Enviado' + (r.whatsapp ? ' pelo WhatsApp' : '') + (r.email ? ' por e-mail' : '') + '.'); fecharLado(); }).catch(e => { b.disabled = false; b.textContent = 'Enviar agora'; falhou(e); }); }
+
+/* v13 · Anna no WhatsApp */
+function whatsApp(){
+  api('painelWhatsApp').then(w => {
+    S.zap = w;
+    $('cZap').innerHTML = `<h3>Anna no WhatsApp <span class="extra"><span class="chip ${w.configurado ? 'ok' : ''}">${w.configurado ? 'Conectado' : 'Não conectado'}<\/span><\/span><\/h3>
+      <p class="mudo" style="font-size:13px">A Anna manda pelo número da escola: <b>um<\/b> lembrete no dia do vencimento, <b>um<\/b> se a mensalidade vencer (nada se já estiver paga ou com comprovante) e <b>uma<\/b> mensagem por homework pendente. Ligue em <b>Automações › Anna<\/b> (todo dia às 9h).<\/p>
+      <div class="grade g2" style="gap:10px">
+        <div><label class="rot" for="zId">Phone number ID ${w.numeroId ? '<span class="mudo">(salvo: ' + esc(w.numeroId) + ')<\/span>' : ''}<\/label><input id="zId" inputmode="numeric" placeholder="${w.numeroId ? 'deixe vazio para manter' : 'ex.: 1234567890…'}"><\/div>
+        <div><label class="rot" for="zTok">Token permanente ${w.configurado ? '<span class="mudo">(salvo, não aparece)<\/span>' : ''}<\/label><input id="zTok" type="password" autocomplete="off" placeholder="${w.configurado ? 'deixe vazio para manter' : 'EAAG…'}"><\/div><\/div>
+      <label style="display:flex;gap:8px;align-items:center;font-size:14px;margin:10px 0 4px"><input type="checkbox" id="zPag" ${w.pagamento ? 'checked' : ''} style="width:auto"> Lembretes de mensalidade<\/label>
+      <label style="display:flex;gap:8px;align-items:center;font-size:14px;margin:4px 0"><input type="checkbox" id="zHw" ${w.homework ? 'checked' : ''} style="width:auto"> Aviso de homework pendente<\/label>
+      <label class="rot" for="zTeste">Modo de teste: tudo vai só para este número <span class="mudo">(vazio = vai para os alunos)<\/span><\/label><input id="zTeste" inputmode="tel" value="${esc(w.teste)}" placeholder="ex.: 16 99999-9999">
+      <div class="rodape" style="justify-content:flex-start;gap:8px;flex-wrap:wrap"><button class="btn ambar peq" onclick="salvarZap()">Salvar<\/button>
+        ${w.configurado ? '<button class="btn sec peq" onclick="testeZap()">Mandar teste<\/button><button class="btn sec peq" id="bZapAg" onclick="zapAgora()">Enviar os de hoje agora<\/button>' : ''}
+        <button class="btn sec peq" onclick="modelosZap()">Textos dos modelos (Meta)<\/button><\/div>
+      <h4 style="margin:14px 0 6px;font-size:14px">Sai hoje (${w.previa.length})<\/h4>
+      <div class="lista">${w.previa.length ? w.previa.map(m => `<div class="item"><div class="tx"><b>${esc(m.aluno)} · ${esc(m.tipo)}<\/b><small>${esc(m.texto)}<\/small><\/div><\/div>`).join('') : '<div class="vazio">Nada para enviar hoje.<\/div>'}<\/div>
+      <h4 style="margin:14px 0 6px;font-size:14px">Log do WhatsApp<\/h4>
+      <div class="lista">${w.log.length ? w.log.map(l => `<div class="item"><div class="tx"><b>${esc(l.aluno || '-')} · ${esc(l.tipo)}<\/b><small>${esc(l.data)}${l.detalhe && !/enviad/i.test(l.situacao) ? ' · ' + esc(l.detalhe) : ''}<\/small><\/div><div class="ac"><span class="chip ${/enviad/i.test(l.situacao) && !/não/i.test(l.situacao) ? 'ok' : 'erro'}">${esc(l.situacao)}<\/span><\/div><\/div>`).join('') : '<div class="vazio">Nenhuma mensagem ainda.<\/div>'}<\/div>`;
+  }).catch(e => $('cZap').textContent = e.message);
+}
+function salvarZap(){
+  api('painelSalvarWhatsApp', { numeroId: $('zId').value, token: $('zTok').value, pagamento: $('zPag').checked, homework: $('zHw').checked, teste: $('zTeste').value })
+    .then(() => { toast('Salvo.'); whatsApp(); }).catch(falhou);
+}
+function testeZap(){
+  const n = prompt('Para qual número mando o teste? (com DDD)', S.zap && S.zap.teste || '');
+  if (n) api('painelTesteWhatsApp', n).then(r => toast(r.msg)).then(whatsApp).catch(e => { falhou(e); whatsApp(); });
+}
+function zapAgora(){ const b = $('bZapAg'); b.disabled = true; b.innerHTML = '<span class="girando"><\/span>'; api('painelEnviarLembretesZapAgora').then(r => { toast(r.msg); whatsApp(); }).catch(e => { falhou(e); whatsApp(); }); }
+function modelosZap(){
+  const w = S.zap || { modelos: [] };
+  abrirLado(`<div class="cab"><h2>Modelos da Anna<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+    <p>Cadastre estes modelos no Gerenciador do WhatsApp (categoria <b>Utilidade<\/b>, idioma <b>Português (BR)<\/b>), com o nome exatamente igual. A Meta aprova em minutos ou horas.<\/p>
+    ${w.modelos.map(m => `<div class="cartao" style="margin:10px 0"><b>${esc(m.nome)}<\/b><p style="font-size:13px;white-space:pre-wrap">${esc(m.texto)}<\/p><button class="btn sec peq" onclick="copiar(${esc(JSON.stringify(m.texto))})">Copiar texto<\/button><\/div>`).join('')}`);
+}
+function lembreteZap(l, m, b){
+  b.disabled = true; b.innerHTML = '<span class="girando"><\/span>';
+  api('painelLembreteZap', l, m).then(r => {
+    if (r.ok) { toast(r.msg); b.innerHTML = 'Enviado'; return; }
+    b.disabled = false; b.innerHTML = 'Enviar lembrete';
+    if (r.link) { toast(r.msg + ' Abrindo no seu WhatsApp…'); window.open(r.link, '_blank'); } else falhou(new Error(r.msg));
+  }).catch(e => { b.disabled = false; b.innerHTML = 'Enviar lembrete'; falhou(e); });
+}
+function ligar(k, on){ api('painelLigarAutomacao', k, on).then(() => { automacoes(); if (k === 'agenda') { if (on) api('painelSincronizarAgenda').then(r => { toast(r.msg); agendaGoogle(); }).catch(falhou); else agendaGoogle(); } toast(on ? 'Ligada.' : 'Desligada.'); }).catch(falhou); }
+function previaRelatorio(){
+  abrirLado(`<div class="cab"><h2>Relatório do dia<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>${carga()}`);
+  api('painelRelatorioPrevia').then(r => {
+    abrirLado(`<div class="cab"><h2>Relatório do dia<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+      <p style="font-size:12px;color:var(--grafite)">Prévia de como sai o PDF. Ele chega todo dia às 7h no seu e-mail quando a automação está ligada (o Google envia por volta desse horário).<\/p>
+      <iframe id="ifRel" style="width:100%;height:70vh;border:1px solid var(--nevoa);border-radius:10px;background:#fff"><\/iframe>
+      <div class="rodape"><button class="btn ambar" onclick="enviarRelatorio()">Enviar para meu e-mail agora<\/button><\/div>`);
+    $('ifRel').srcdoc = r.html;
+  }).catch(e => { fecharLado(); falhou(e); });
+}
+function enviarRelatorio(){ const b = $('bRel'); if (b) b.disabled = true; api('painelRelatorioEnviar').then(r => toast('Relatório enviado para ' + r.para + '.')).catch(falhou).finally(() => { if (b) b.disabled = false; }); }
+function sync(){ $('bSync').disabled = true; $('bSync').innerHTML = '<span class="girando"><\/span>'; api('sincronizarClassroom').then(m => { toast(String(m || 'Sincronizado.').split('\n')[0]); automacoes(); }).catch(e => { falhou(e); automacoes(); }); }
+function desenharLinks(l){
+  const lk = (t, u) => u ? `<div class="item"><div class="tx"><b>${t}<\/b><small class="url" title="${esc(u)}">${esc(u)}<\/small><\/div><div class="ac"><a class="btn sec peq" target="_blank" href="${esc(u)}">Abrir<\/a><button class="btn sec peq" onclick="copiar('${esc(u)}')">Copiar<\/button><\/div><\/div>` : '';
+  $('cLinks').innerHTML = '<h3>Links<\/h3><div class="lista">' + lk('Portal do aluno', l.portal) + lk('Painel da escola (este)', l.painel) + lk('Área do professor', l.professor) + lk('Planilha (para emergências)', l.planilha) + '<\/div>' +
+    `<details id="dUrl" ${l.urlDefinida ? '' : 'open'} style="margin-top:8px"><summary style="cursor:pointer;font-size:12px;color:var(--grafite)">${l.urlDefinida ? 'Endereço do app definido. Trocar' : '<b style="color:var(--alerta)">Confirme o endereço do app<\/b>'}<\/summary>
+      <p style="font-size:12px;color:var(--grafite);margin:6px 0">Copie da barra do navegador o endereço deste painel (sem o <b>?p=painel<\/b>, termina em <b>/exec<\/b>) e salve. Assim os links nunca abrem uma versão antiga.<\/p>
+      <div style="display:flex;gap:6px"><input id="uApp" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(l.urlDefinida ? l.app : '')}"><button class="btn peq" onclick="salvarUrl()">Salvar<\/button><\/div><\/details>`;
+}
+function salvarUrl(){ api('painelSalvarUrl', $('uApp').value).then(l => { desenharLinks(l); toast('Endereço salvo.'); verificar(); }).catch(falhou); }
+const ACOES_VERIF = {
+  proteger: ['Proteger agora', () => api('painelProtegerCodigos').then(r => { toast(pl(r.protegidos, 'código protegido', 'códigos protegidos') + '.'); verificar(); }).catch(falhou)],
+  agenda: ['Abrir Agenda', () => { S.fAg = 'todas'; S.agTab = false; ir('agenda'); }],
+  financeiro: ['Abrir Financeiro', () => ir('financeiro')],
+  url: ['Resolver', () => { const d = $('dUrl'); if (d) { d.open = true; $('uApp').focus(); d.scrollIntoView({ block: 'center' }); } }],
+  cache: ['Ligar agora', () => api('painelLigarCache').then(() => { toast('Portal rápido ligado.'); verificar(); }).catch(falhou)],
+  arquivar: ['Arquivar', () => api('painelArquivar', true).then(r => {
+    const lista = Object.keys(r.abas).map(a => esc(a) + ': ' + r.abas[a]).join(', ');
+    confirmar('Arquivar dados antigos?', 'Vão para as abas "Arquivo" as linhas com mais de ' + r.dias + ' dias (' + lista + '). Nada é apagado, mas o aluno deixa de ver esse histórico antigo no portal.', 'Arquivar',
+      () => api('painelArquivar', false).then(f => { toast(pl(f.total, 'linha arquivada', 'linhas arquivadas') + '.'); verificar(); }).catch(falhou));
+  }).catch(falhou)]
+};
+function verificar(){
+  const el = $('cVer'); if (!el) return;
+  el.querySelectorAll('.l, .carga, .vazio, details, .resumo').forEach(x => x.remove());
+  el.insertAdjacentHTML('beforeend', carga());
+  api('painelVerificar').then(r => {
+    el.querySelectorAll('.l, .carga').forEach(x => x.remove());
+    S.verif = r;
+    const cor = { ok: 'var(--ok)', aviso: 'var(--alerta)', erro: 'var(--erro)' }, si = { ok: '✓', aviso: '!', erro: '✗' };
+    const linha = x => `<div class="l"><i style="background:${cor[x.nivel]}">${si[x.nivel]}<\/i><div><b style="font-size:12px;color:var(--grafite)">${esc(x.grupo)}<\/b><div>${esc(x.msg)}<\/div><\/div>${x.acao && ACOES_VERIF[x.acao] ? `<button class="btn sec peq acao" onclick="ACOES_VERIF['${x.acao}'][1]()">${ACOES_VERIF[x.acao][0]}<\/button>` : ''}<\/div>`;
+    const atencao = r.filter(x => x.nivel === 'erro').concat(r.filter(x => x.nivel === 'aviso')), oks = r.filter(x => x.nivel === 'ok');
+    el.insertAdjacentHTML('beforeend', `<div class="resumo" style="font-size:13px;color:var(--grafite);margin-bottom:4px">${atencao.length ? pl(atencao.length, 'item precisa', 'itens precisam') + ' de atenção.' : 'Tudo certo!'}<\/div>` +
+      atencao.map(linha).join('') + `<details><summary>${pl(oks.length, 'item ok', 'itens ok')} (clique para ver)<\/summary>${oks.map(linha).join('')}<\/details>`);
+  }).catch(e => { el.querySelectorAll('.carga').forEach(x => x.remove()); el.insertAdjacentHTML('beforeend', `<div class="vazio">${esc(e.message)}<\/div>`); });
+}
+
+/* ================= Começo ================= */
+if (NO_GOOGLE && !window.E4S_API) {
+  document.body.innerHTML = '<p style="padding:40px;font-family:Arial;color:#231D4F">Abra o painel pelo link publicado no Apps Script (termina em ?p=painel).<\/p>';
+} else if (TOKEN) { iniciar(); } else { pedirLogin(''); }
+</script>
+</body>
+</html>
