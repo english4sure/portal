@@ -275,6 +275,7 @@ a.lk{text-decoration:none;border-bottom:1.5px solid transparent}a.lk:hover{borde
 #lado nav button.on{box-shadow:0 6px 16px rgba(246,178,27,.28)}
 #lado .pe{width:100%;padding:10px 0 0;text-align:center;display:flex;flex-direction:column;align-items:center}
 #lado #quem{font-size:0;height:0;overflow:hidden}
+#quemV{font:700 9.5px Montserrat;color:#8F8AB8;margin-bottom:2px}
 .sairT{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:#CFCBE6;font:600 10px Montserrat;cursor:pointer;padding:6px;border-radius:12px}
 .sairT:hover{background:rgba(255,255,255,.08);color:#fff}.sairT svg{width:19px;height:19px}
 .barraT{display:flex;align-items:center;gap:12px;margin:-4px 0 18px;flex-wrap:wrap}
@@ -355,7 +356,7 @@ H204.48L215.42 -81.95Z M284.62 0.0V-90.03H354.62V-70.89H308.86V-19.15H356.34V0.0
     <div class="logo" id="logoLado"><!-- logo copiado do login (v7) --></div>
     <div class="marca" title="English 4Sure">E4</div>
     <nav id="nav"></nav>
-    <div class="pe"><div id="quem"></div><button class="sairT" onclick="sair()" title="Sair do painel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></svg><span>Sair</span></button></div>
+    <div class="pe"><div id="quem"></div><div id="quemV"></div><button class="sairT" onclick="sair()" title="Sair do painel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></svg><span>Sair</span></button></div>
   </aside>
   <main>
     <div class="barraT">
@@ -624,7 +625,7 @@ function telaInicio(){
     `<button class="btn ambar" onclick="cadastrarAluno()">+ Cadastrar aluno<\/button><button class="btn" onclick="novaMatricula()">+ Nova matrícula<\/button><button class="btn sec" onclick="planejar()">Planejar aula<\/button>`);
   apiR('painelInicio').then(d => { preCarregar();
     const n = d.numeros, t = d.tarefas;
-    if (d.versao) $('quem').textContent = (ARM.get('painel_email') || '') + ' · ' + d.versao;
+    if (d.versao) { $('quem').textContent = (ARM.get('painel_email') || '') + ' · ' + d.versao; $('quemV').textContent = d.versao.replace(/^.*·\s*/, ''); $('quemV').title = d.versao; }
     S.badges = { planejar: n.planejar || 0, homework: n.corrigir || 0, financeiro: (n.comprovantes || 0) + (n.vencidas || 0), contratos: d.contratos ? d.contratos.ativar + (d.contratos.completar || 0) : 0 };
     desenharMenu();
     const cartao = (v, txt, dest, cls) => `<button class="num ${cls || ''}" onclick="ir('${dest}')"><b>${v}<\/b><span>${txt}<\/span><\/button>`;
