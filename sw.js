@@ -1,5 +1,5 @@
 // Guarda a página do portal no aparelho: abre na hora e se atualiza sozinha em segundo plano.
-const CACHE = 'e4s-portal-20261218v13';
+const CACHE = 'e4s-portal-20261219v15';
 const ARQUIVOS = ['./', 'index.html', 'manifest.webmanifest?v=2', 'icon-192-v2.png', 'favicon-32-v2.png', 'apple-touch-icon-v2.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

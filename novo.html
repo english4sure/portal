@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<!-- Portal do Aluno English 4Sure · versão 2026-12-18 · v13 · gerado do Index.html do Apps Script. Não edite aqui: edite o Index.html e gere de novo. -->
+<!-- Portal do Aluno English 4Sure · versão 2026-12-19 · v15 · gerado do Index.html do Apps Script. Não edite aqui: edite o Index.html e gere de novo. -->
 <link rel="manifest" href="manifest.webmanifest?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32-v2.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192-v2.png">
@@ -391,6 +391,26 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') addEventList
     .grade-extras{grid-template-columns:repeat(3,1fr)}
     #toast{bottom:32px;left:calc(50% + 132px)}
   }
+  /* v15 · menu novo e páginas Estudar/Eu/Documentos/Simulados */
+  nav.inferior button{flex:1 1 0;min-width:0}
+  .hub{display:grid;gap:10px;margin-bottom:16px}
+  .hub-c{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--branco);border:0;border-radius:var(--r-md);box-shadow:var(--sombra);padding:16px;cursor:pointer;color:var(--indigo);position:relative}
+  .hub-c:hover{box-shadow:0 0 0 2px var(--ambar)}
+  .hub-ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--nevoa);display:flex;align-items:center;justify-content:center;color:var(--indigo)}
+  .hub-ic .i{width:22px;height:22px}
+  .hub-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.hub-t b{font-family:var(--f-titulo);font-size:15px}.hub-t small{color:var(--grafite);font-size:13px}
+  .hub-c .seta{color:var(--grafite)}.hub-c .bolinha{position:static}
+  .voltar-hub{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--grafite);font-weight:600;font-size:14px;padding:4px 0;margin:0 0 6px;cursor:pointer}
+  .voltar-hub .i{width:18px;height:18px}
+  .doc-l{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--nevoa)}.doc-l:first-child{border-top:0;padding-top:0}
+  .sim-barra{position:sticky;top:64px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--indigo);color:var(--papel);border-radius:var(--r-md);padding:12px 16px;margin-bottom:16px}
+  .sim-barra .eyebrow{color:var(--nevoa);display:block}.sim-barra b{font-family:var(--f-titulo)}
+  .sim-tempo{font-family:var(--f-titulo);font-weight:800;font-size:22px;color:var(--ambar);font-variant-numeric:tabular-nums}.sim-tempo.acabando{color:#FFB4A8}
+  .sim-apoio{margin-top:8px;background:var(--papel);border-left:3px solid var(--ambar);border-radius:8px;padding:10px 12px;font-size:14.5px}
+  .sim-ops{display:grid;gap:8px;margin-top:10px}
+  .sim-op{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--nevoa);border-radius:12px;padding:10px 12px;cursor:pointer;margin:0;font-weight:500}
+  .sim-op input{width:auto;margin:3px 0 0}.sim-op:has(input:checked){border-color:var(--indigo);background:#F1EFFB}
+  @media (min-width:860px){ .voltar-hub{display:none} .voltar-hub.mostrar{display:inline-flex} .hub{grid-template-columns:1fr 1fr} .sim-barra{top:12px} }
 </style>
 </head>
 <body>
@@ -603,6 +623,12 @@ const I = {
   seta: svg('<path d="m9 18 6-6-6-6"/>'),
   extras: svg('<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>'),
   curso: svg('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9v6"/>'),
+  simulados: svg('<path d="M9 3h6v3H9z"/><path d="M8 4.5H6a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5.5a1 1 0 0 0-1-1h-2"/><path d="m9 13 2 2 4-4"/>'),
+  documentos: svg('<path d="M8 3h8l4 4v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M16 3v4h4"/><path d="M4 7v12a2 2 0 0 0 2 2"/><path d="M10 12h6M10 16h4"/>'),
+  estudar: svg('<path d="M2 6.5C4.5 5 8 5 12 7c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 7v12.5"/>'),
+  eu: svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>'),
+  voltar: svg('<path d="m15 18-6-6 6-6"/>'),
+  progresso: svg('<path d="M3 20h18"/><path d="M6 16v-4M11 16V8M16 16v-6M20 16V5"/>'),
   resumos: svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11l.9 2.1 2.1.9-2.1.9L12 17l-.9-2.1-2.1-.9 2.1-.9z"/>'),
   ia: svg('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/>'),
   conta: svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>'),
@@ -610,11 +636,11 @@ const I = {
   play: svg('<circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/>'),
   externo: svg('<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>')
 };
-const ABAS_BASE = [['inicio','Início'],['materiais','Materiais'],['homework','Homework'],['resumos','Resumos'],['ia','Anna'],['agenda','Agenda'],['financeiro','Financeiro'],['extras','Extras']];
+const ABAS_BASE = [['inicio','Início'],['materiais','Materiais'],['homework','Homework'],['resumos','Resumos'],['simulados','Simulados'],['ia','Anna'],['progresso','Meu progresso'],['agenda','Agenda'],['financeiro','Financeiro'],['documentos','Documentos'],['extras','Extras']];
 /** v10: "Resumos" aparece quando a IA está ligada ou já existe resumo; o chat leva o nome configurado (Anna). */
 function abas(){
   const ia = (S.p && S.p.ia) || null, temRes = S.p && (S.p.resumos || []).length;
-  return ABAS_BASE.filter(([k]) => k === 'resumos' ? (temRes || (ia && ia.chat)) : k === 'ia' ? (ia && ia.chat) : true)
+  return ABAS_BASE.filter(([k]) => k === 'resumos' ? (temRes || (ia && ia.chat)) : k === 'ia' ? (ia && ia.chat) : k === 'progresso' ? !!(S.p && S.p.progresso) : k === 'simulados' ? !!(S.p && (S.p.simulados || []).length) : k === 'documentos' ? !!(S.p && S.p.documentos) : true)
     .map(([k, n]) => [k, k === 'ia' ? ia.nome : n]);
 }
 const DEDOS = '<svg class="dedos" aria-hidden="true"><use href="#dedos"/><\/svg>';
@@ -830,6 +856,161 @@ function telaResumos(){
     <div class="aviso-ia"><span class="selo ia">✦ IA<\/span><div><b>Estes resumos são feitos por inteligência artificial<\/b> a partir da transcrição da aula. Eles ajudam a revisar, mas podem ter erros: se algo parecer estranho, confirme com seu teacher.<\/div><\/div>
     ${rs.length ? rs.map(card).join('') : '<div class="cartao vazio">Ainda não há resumos. O primeiro aparece depois da próxima aula.<\/div>'}`;
 }
+/* ================= Meu progresso (horas, frequência, homework, provas, boletim e certificado) ================= */
+function telaProgresso(){
+  const g = S.p.progresso || {}, hw = g.homework || {};
+  const nf = v => v === null || v === undefined ? '—' : String(Number(v).toFixed(1)).replace('.', ',').replace(/,0$/, '');
+  const barra = (v, max) => `<div style="height:8px;border-radius:99px;background:var(--nevoa,#EEEDF3);overflow:hidden;margin-top:8px"><div style="height:100%;width:${Math.max(0, Math.min(100, max ? v / max * 100 : 0))}%;background:var(--ambar,#F6B21B)"><\/div><\/div>`;
+  const kpi = (titulo, num, sub, extra) => `<div class="cartao" style="margin:0"><span class="eyebrow">${titulo}<\/span><div class="num" style="font:800 30px Montserrat,sans-serif;margin-top:6px">${num}<\/div>${extra || ''}<div class="peq mudo" style="margin-top:6px">${sub}<\/div><\/div>`;
+  const kpis = `<div class="stats">
+    ${kpi('Horas de aula', nf(g.horasTotal), (g.aulasTotal || 0) + (g.aulasTotal === 1 ? ' aula' : ' aulas') + (g.desde ? ' desde ' + esc(dataBR(g.desde)) : '') + (g.aulasMes ? ' · ' + g.aulasMes + ' neste mês' : ''))}
+    ${kpi('Frequência', g.frequencia === null || g.frequencia === undefined ? '—' : g.frequencia + '%', 'aulas assistidas', g.frequencia ? barra(g.frequencia, 100) : '')}
+    ${kpi('Homework', (hw.entregues || 0) + '/' + (hw.total || 0), (hw.noPrazo || 0) + ' no prazo' + (hw.media !== null && hw.media !== undefined ? ' · nota média ' + nf(hw.media) : ''), hw.total ? barra(hw.entregues, hw.total) : '')}
+    ${kpi('Nível', esc(g.nivel || '—'), 'seu nível atual')}
+  <\/div>`;
+  const prova = (p, rot) => p ? `<div class="linha-flex" style="margin-top:10px"><span class="selo info">${rot}<\/span><span class="peq">${p.semana ? 'Semana de ' + esc(dataLonga(p.data)) : esc(dataLonga(p.data)) + (p.hora ? ' · ' + esc(p.hora) : '')}<\/span><\/div>` : '';
+  const linhaNota = (rot, x) => x ? `<tr><td><b>${rot}<\/b>${x.comentario ? `<br><span class="peq mudo">${esc(x.comentario)}<\/span>` : ''}<\/td>${['reading', 'listening', 'writing', 'speaking'].map(h => `<td style="text-align:center">${nf(x.habilidades && x.habilidades[h])}<\/td>`).join('')}<td style="text-align:center"><b>${nf(x.nota)}<\/b><\/td><\/tr>` : '';
+  const semestre = x => `<div class="cartao">
+      <div class="linha-flex" style="justify-content:space-between"><span class="eyebrow">Semestre ${esc(x.sem)}<\/span>${x.media !== null && x.media !== undefined ? `<span class="selo ${x.situacao === 'Média atingida' ? 'ok' : 'erro'}">Média ${nf(x.media)}<\/span>` : ''}<\/div>
+      <p class="peq mudo" style="margin-top:4px">${esc(dataBR(x.inicio))} a ${esc(dataBR(x.fim))} · ${nf(x.horas)} h de aula neste semestre<\/p>
+      ${prova(x.provaMeio, 'Prova do meio')}${prova(x.provaFinal, 'Prova final')}
+      ${x.meio || x.final ? `<div style="overflow-x:auto;margin-top:12px"><table><tr><td class="mudo peq"><b>Prova<\/b><\/td><td class="mudo peq" style="text-align:center"><b>Reading<\/b><\/td><td class="mudo peq" style="text-align:center"><b>Listening<\/b><\/td><td class="mudo peq" style="text-align:center"><b>Writing<\/b><\/td><td class="mudo peq" style="text-align:center"><b>Speaking<\/b><\/td><td class="mudo peq" style="text-align:center"><b>Nota<\/b><\/td><\/tr>${linhaNota('Meio do semestre', x.meio)}${linhaNota('Final', x.final)}<\/table><\/div>` : (x.provaMeio || x.provaFinal ? '' : '<p class="peq mudo" style="margin-top:8px">As notas aparecem aqui depois das provas.<\/p>')}
+      ${x.boletim || x.certificado ? `<div class="linha-flex" style="margin-top:14px">
+        ${x.boletim ? `<a class="btn suave peq" href="${esc(x.boletim)}" target="_blank" rel="noopener" data-titulo="Boletim ${esc(x.sem)}" onclick="return abrir(this)">${I.pdf} Boletim<\/a>` : ''}
+        ${x.certificado ? `<a class="btn ambar peq" href="${esc(x.certificado)}" target="_blank" rel="noopener" data-titulo="Certificado ${esc(x.sem)}" onclick="return abrir(this)">${I.pdf} Certificado<\/a>` : ''}<\/div>` : ''}
+    <\/div>`;
+  return `
+    <div class="titulo-sec"><h2>Meu progresso<\/h2><p>Suas horas de aula, frequência, homework, provas, boletim e certificado.<\/p><\/div>
+    ${kpis}
+    ${(g.semestres || []).length ? g.semestres.map(semestre).join('') : '<div class="cartao vazio">As provas do semestre aparecem aqui assim que o calendário de provas começar.<\/div>'}`;
+}
+/* ================= v15 · menu novo: Estudar e Eu ================= */
+const GRUPO_ESTUDAR = ['materiais', 'homework', 'resumos', 'simulados', 'ia', 'simulado'];
+const GRUPO_EU = ['financeiro', 'documentos', 'extras', 'conta'];
+function voltarHub(){
+  const hub = GRUPO_ESTUDAR.indexOf(S.aba) >= 0 ? ['estudar', 'Estudar'] : GRUPO_EU.indexOf(S.aba) >= 0 ? ['eu', 'Eu'] : null;
+  return hub ? `<button class="voltar-hub" onclick="ir('${hub[0]}')">${I.voltar}${hub[1]}<\/button>` : '';
+}
+function cartaoHub(k, nome, desc, n){
+  return `<button class="hub-c" onclick="ir('${k}')"><span class="hub-ic">${I[k] || I.extras}<\/span><span class="hub-t"><b>${esc(nome)}<\/b><small>${desc}<\/small><\/span>${n ? `<span class="bolinha">${n}<\/span>` : ''}<span class="seta">${I.seta}<\/span><\/button>`;
+}
+function telaEstudar(){
+  const t = abas().map(a => a[0]), c = contagens(), p = S.p;
+  const hwAbertos = c.homework, sims = (p.simulados || []);
+  const desc = {
+    materiais: pl((p.materiais || []).length, 'material', 'materiais') + ' da sua turma',
+    homework: hwAbertos ? pl(hwAbertos, 'homework para fazer', 'homeworks para fazer') : 'Tudo em dia',
+    resumos: pl((p.resumos || []).length, 'resumo de aula', 'resumos de aula') + ' · Gerado por IA',
+    simulados: sims.length ? pl(sims.length, 'prova de prática', 'provas de prática') + ' no formato Cambridge' : '',
+    ia: 'Tire dúvidas e pratique inglês'
+  };
+  return `<div class="titulo-sec"><h2>Estudar<\/h2><p>Tudo o que você usa para aprender, num lugar só.<\/p><\/div>
+    <div class="hub">${['materiais', 'homework', 'resumos', 'simulados', 'ia'].filter(k => t.indexOf(k) >= 0).map(k => cartaoHub(k, (abas().find(a => a[0] === k) || [k, k])[1], desc[k], k === 'homework' ? hwAbertos : 0)).join('')}<\/div>`;
+}
+function telaEu(){
+  const t = abas().map(a => a[0]), c = contagens(), p = S.p, a = p.aluno;
+  const desc = { financeiro: c.financeiro ? pl(c.financeiro, 'mensalidade em aberto', 'mensalidades em aberto') : 'Mensalidades e pagamentos', documentos: 'Contrato, regulamento, recibos e declaração',
+    extras: 'Arquivos úteis e cursos gratuitos', conta: 'Código de acesso e contato com a escola' };
+  return `<div class="titulo-sec"><h2>Eu<\/h2><\/div>
+    <div class="cartao"><div class="linha-flex" style="gap:14px"><div class="avatar" style="width:52px;height:52px;font-size:18px;cursor:default">${esc(iniciais(a.nome))}<\/div>
+      <div><h3 style="margin:0">${esc(a.nome)}<\/h3><p class="peq mudo">Turma ${esc(p.turma.nome || a.turma)} · Matrícula ${esc(a.id)}<\/p><\/div><\/div><\/div>
+    <div class="hub">${['financeiro', 'documentos', 'extras', 'conta'].filter(k => k === 'conta' || t.indexOf(k) >= 0).map(k => cartaoHub(k, k === 'conta' ? 'Minha conta' : (abas().find(x => x[0] === k) || [k, k])[1], desc[k], k === 'financeiro' ? c.financeiro : 0)).join('')}<\/div>
+    <button class="btn linha bloco" onclick="sairConta()">Sair do portal<\/button>`;
+}
+
+/* ================= Documentos ================= */
+function telaDocumentos(){
+  const d = S.p.documentos || {}, rec = d.recibos || [];
+  const linha = (titulo, sub, acao) => `<div class="doc-l"><span class="hub-ic">${I.pdf}<\/span><span class="hub-t"><b>${titulo}<\/b><small>${sub}<\/small><\/span>${acao}<\/div>`;
+  const bt = (tipo, i) => `<button class="btn suave peq" onclick="abrirDoc('${tipo}',${i === undefined ? -1 : i})">Abrir<\/button>`;
+  return `<div class="titulo-sec"><h2>Documentos<\/h2><p>Seus documentos com a escola, sempre à mão. Eles abrem aqui no portal.<\/p><\/div>
+    <div class="cartao">
+      ${d.contrato ? linha('Contrato de matrícula', 'O contrato que você assinou', bt('contrato')) : ''}
+      ${d.regulamento ? linha('Regulamento da escola', 'Regras de aulas, reposições e pagamentos', `<a class="btn suave peq" href="${esc(d.regulamento)}" target="_blank" rel="noopener" data-titulo="Regulamento" onclick="return abrir(this)">Abrir<\/a>`) : ''}
+      ${linha('Declaração de matrícula', 'Comprova que você estuda na escola, com nível e horas de aula', bt('declaracao'))}
+    <\/div>
+    <span class="eyebrow" style="display:block;margin:22px 4px 10px">Recibos<\/span>
+    ${rec.length ? `<div class="cartao">${rec.map((r, i) => linha('Recibo · ' + esc(r.referencia), 'R$ ' + Number(r.valor || 0).toFixed(2).replace('.', ',') + (r.pagoEm ? ' · pago em ' + esc(dataBR(r.pagoEm)) : ''), bt('recibo', i))).join('')}<\/div>`
+      : '<div class="cartao vazio">Os recibos aparecem aqui quando uma mensalidade é paga.<\/div>'}`;
+}
+function abrirDoc(tipo, i){
+  const r = i >= 0 ? (S.p.documentos.recibos || [])[i] : null;
+  const n = ++_visorN;
+  $('visor-t').textContent = tipo === 'recibo' ? 'Recibo ' + r.referencia : tipo === 'contrato' ? 'Contrato de matrícula' : 'Declaração de matrícula';
+  $('visor-a').removeAttribute('href');
+  $('visor').classList.remove('oculto'); document.body.style.overflow = 'hidden';
+  visorMsg('…');
+  api('documentoAluno', S.token, tipo, r ? { referencia: r.referencia, vencimento: r.vencimento } : null)
+    .then(arq => { if (n === _visorN) return mostrarArquivo(Object.assign(arq, { semNotas: true }), n); })
+    .catch(e => { if (n !== _visorN) return; if (erroTexto(e).indexOf('SESSAO_EXPIRADA') >= 0) { fecharVisor(); return tratarErro(e); } visorMsg(erroTexto(e) || 'Não consegui gerar o documento.'); });
+}
+
+/* ================= Simulados ================= */
+const pl = (n, um, varios) => n + ' ' + (Number(n) === 1 ? um : varios);
+const nfS = v => v === null || v === undefined ? '—' : String(Math.round(v * 10) / 10).replace('.', ',');
+function telaSimulados(){
+  const l = S.p.simulados || [];
+  return `<div class="titulo-sec"><h2>Simulados<\/h2><p>Provas de prática no formato dos exames Cambridge, feitas pela escola. A correção sai na hora; o Writing o seu teacher corrige.<\/p><\/div>
+    ${l.length ? l.map(s => `<div class="cartao">
+      <div class="linha-flex" style="justify-content:space-between"><span class="eyebrow">${esc(s.exame)}<\/span>${s.feito ? `<span class="selo ${s.feito.nota >= 7 ? 'ok' : 'alerta'}">Nota ${nfS(s.feito.nota)}<\/span>` : ''}<\/div>
+      <h3 style="margin-top:6px">${esc(s.titulo)}<\/h3>
+      <p class="peq mudo">${esc(s.parte)} · ${s.tempo} min · ${pl(s.questoes, 'questão', 'questões')}<\/p>
+      ${s.feito ? `<p class="peq" style="margin-top:8px">Feito em ${esc(dataBR(s.feito.em))}: ${s.feito.acertos} de ${s.feito.total} certas.
+        ${s.feito.status === 'Writing para corrigir' ? ' O Writing está com o seu teacher.' : ''}${s.feito.notaTeacher !== null ? ' Writing: <b>' + nfS(s.feito.notaTeacher) + '<\/b>.' : ''}<\/p>
+        ${s.feito.feedback ? `<div class="aviso-ia" style="margin-top:10px">${I.ia}<span><b>Feedback do teacher<\/b><br>${esc(s.feito.feedback)}<\/span><\/div>` : ''}` : ''}
+      <button class="btn ${s.feito ? 'linha' : 'ambar'} peq" style="margin-top:12px" onclick="comecarSimulado('${esc(s.id)}',this)">${s.feito ? 'Fazer de novo' : 'Começar'}<\/button>
+    <\/div>`).join('') : '<div class="cartao vazio">Nenhum simulado disponível agora.<\/div>'}`;
+}
+function comecarSimulado(id, btn){
+  ocupado(btn, 'Abrindo…');
+  api('simuladoAbrir', S.token, id).then(d => {
+    S.sim = { d: d, resp: {}, fim: Date.now() + (d.tempo || 30) * 60000, resultado: null };
+    ir('simulado'); relogioSimulado();
+  }).catch(e => { livre(btn); tratarErro(e); });
+}
+function relogioSimulado(){
+  clearInterval(S.simT);
+  S.simT = setInterval(() => {
+    const el = $('sim-tempo'); if (!S.sim || S.sim.resultado || S.aba !== 'simulado' || !el) { clearInterval(S.simT); return; }
+    const r = Math.max(0, S.sim.fim - Date.now()), m = Math.floor(r / 60000), s = Math.floor(r % 60000 / 1000);
+    el.textContent = m + ':' + String(s).padStart(2, '0'); el.classList.toggle('acabando', r < 120000);
+    if (!r) { clearInterval(S.simT); toast('O tempo acabou. Entregando suas respostas.'); entregarSimulado(); }
+  }, 1000);
+}
+function telaSimulado(){
+  const x = S.sim; if (!x) return telaSimulados();
+  const d = x.d;
+  if (x.resultado) {
+    const r = x.resultado;
+    return `<button class="voltar-hub mostrar" onclick="S.sim=null;ir('simulados')">${I.voltar}Simulados<\/button>
+      <div class="proxima"><span class="eyebrow">${esc(d.exame)} · resultado<\/span><h2 style="margin:6px 0 4px">${r.acertos} de ${r.total} certas · nota ${nfS(r.nota)}<\/h2>
+        <p style="opacity:.85">${r.writingPendente ? 'Seu Writing foi para o teacher. A nota dele aparece em Simulados.' : 'Veja abaixo o gabarito e por que cada resposta está certa.'}<\/p>${DEDOS}<\/div>
+      ${d.questoes.map(q => { const det = r.detalhes.find(z => z.n === q.n) || {};
+        return `<div class="cartao"><span class="eyebrow">Questão ${q.n}<\/span>${q.apoio ? `<p class="sim-apoio">${esc(q.apoio)}<\/p>` : ''}<p style="margin-top:6px"><b>${esc(q.pergunta)}<\/b><\/p>
+          ${q.tipo === 'Writing' ? `<p class="peq" style="margin-top:8px;white-space:pre-wrap">${esc(det.resposta || '(em branco)')}<\/p>` :
+          `<p class="peq" style="margin-top:8px">Sua resposta: <b>${esc(det.resposta || '(em branco)')}<\/b> <span class="selo ${det.certa ? 'ok' : 'erro'}">${det.certa ? 'Certa' : 'Errada'}<\/span><\/p>
+           ${det.certa ? '' : `<p class="peq" style="margin-top:4px">Resposta certa: <b>${esc(String(det.gabarito || '').split('/')[0])}<\/b><\/p>`}${det.explicacao ? `<p class="peq mudo" style="margin-top:4px">${esc(det.explicacao)}<\/p>` : ''}`}<\/div>`; }).join('')}`;
+  }
+  return `<div class="sim-barra"><div><span class="eyebrow">${esc(d.exame)}<\/span><b>${esc(d.titulo)}<\/b><\/div><span id="sim-tempo" class="sim-tempo">${d.tempo}:00<\/span><\/div>
+    ${d.instrucoes ? `<div class="cartao"><p>${esc(d.instrucoes)}<\/p><\/div>` : ''}
+    ${d.questoes.map(q => `<div class="cartao"><span class="eyebrow">Questão ${q.n}<\/span>${q.apoio ? `<p class="sim-apoio">${esc(q.apoio)}<\/p>` : ''}<p style="margin-top:6px"><b>${esc(q.pergunta)}<\/b><\/p>
+      ${q.tipo === 'Múltipla escolha' ? `<div class="sim-ops">${q.opcoes.map(o => `<label class="sim-op"><input type="radio" name="q${q.n}" value="${esc(o.charAt(0))}" ${x.resp[q.n] === o.charAt(0) ? 'checked' : ''} onchange="S.sim.resp[${q.n}]=this.value"><span>${esc(o)}<\/span><\/label>`).join('')}<\/div>`
+      : q.tipo === 'Writing' ? `<textarea rows="7" placeholder="Write your answer in English" oninput="S.sim.resp[${q.n}]=this.value;$('w${q.n}').textContent=(this.value.trim().split(/\\s+/).filter(Boolean).length)+' palavras'">${esc(x.resp[q.n] || '')}<\/textarea><p class="peq mudo" id="w${q.n}">0 palavras<\/p>`
+      : `<input autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(x.resp[q.n] || '')}" oninput="S.sim.resp[${q.n}]=this.value" placeholder="Sua resposta">`}<\/div>`).join('')}
+    <button class="btn ambar bloco" id="sim-entregar" onclick="entregarSimulado(this)">Entregar<\/button>
+    <button class="btn linha bloco" style="margin-top:8px" onclick="sairSimulado()">Sair sem entregar<\/button>`;
+}
+function entregarSimulado(btn){
+  const x = S.sim; if (!x || x.enviando) return;
+  x.enviando = true; if (btn) ocupado(btn, 'Corrigindo…');
+  api('simuladoEntregar', S.token, x.d.id, x.resp, x.d.inicio).then(r => {
+    x.enviando = false; x.resultado = r; clearInterval(S.simT);
+    const s = (S.p.simulados || []).find(z => z.id === x.d.id);
+    if (s) s.feito = { em: new Date().toISOString().slice(0, 10), acertos: r.acertos, total: r.total, nota: r.nota, status: r.writingPendente ? 'Writing para corrigir' : 'Corrigido', notaTeacher: null, feedback: '' };
+    render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  }).catch(e => { x.enviando = false; if (btn) livre(btn); tratarErro(e); });
+}
+function sairSimulado(){ clearInterval(S.simT); S.sim = null; ir('simulados'); }
 function revisarComIA(i){
   const r = (S.p.resumos || [])[i]; if (!r) return;
   S.chatRascunho = 'Quero revisar a aula de ' + dataBR(r.data) + (r.tema ? ' (' + r.tema + ')' : '') + '. Me faça perguntas sobre o vocabulário e corrija minhas respostas.';
@@ -925,7 +1106,7 @@ async function desenharPdf(bytes, n, arq){
     L = { url: url, id: idDoLink(url), n: n, total: pdf.numPages, pagina: Math.min(Math.max(1, Number(arq && arq.pagina) || 1), pdf.numPages),
           notas: Array.isArray(arq && arq.notas) ? arq.notas.slice() : [], sujo: false, t: null };
     L.salvo = L.pagina;
-    $('visor-esc').classList.remove('oculto'); $('visor-pg').classList.remove('oculto');
+    if (!(arq && arq.semNotas)) $('visor-esc').classList.remove('oculto'); $('visor-pg').classList.remove('oculto');
     const pags = [];
     for (let i = 1; i <= pdf.numPages; i++) {
       if (n !== _visorN) return;
@@ -993,7 +1174,7 @@ function abrirApp(painel){
   $('a-avatar').textContent = iniciais(painel.aluno.nome);
   render();
 }
-function atualizar(painel){ S.p = painel; guardarDados(painel); if (S.aba === 'ia' && $('chat-msgs')) { renderNav(); return; } render(); }
+function atualizar(painel){ S.p = painel; guardarDados(painel); if ((S.aba === 'ia' && $('chat-msgs')) || (S.aba === 'simulado' && S.sim)) { renderNav(); return; } render(); }
 
 /* ================= Navegação ================= */
 function ir(aba){ S.aba = aba; guardar.set('portal_aba', aba); ABA_URL.gravar(aba); render(); window.scrollTo({top:0, behavior:'smooth'}); }
@@ -1009,20 +1190,17 @@ function renderNav(){
   const c = contagens();
   const bol = k => c[k] ? `<span class="bolinha">${c[k]}<\/span>` : '';
   const todas = abas();
-  // v12 · celular: 4 abas fixas + "Mais" (as outras abas e Minha conta ficam numa folha que sobe)
-  const fixas = ['inicio', 'materiais', 'homework', todas.some(a => a[0] === 'ia') ? 'ia' : 'agenda'];
-  const resto = todas.filter(a => fixas.indexOf(a[0]) < 0).concat([['conta', 'Minha conta']]);
-  const naMais = resto.some(a => a[0] === S.aba) || S.aba === 'aula';
-  const bolMais = resto.reduce((n, a) => n + (c[a[0]] || 0), 0);
-  $('nav-inf').innerHTML = todas.filter(a => fixas.indexOf(a[0]) >= 0).map(([k,n]) => `<button class="${S.aba===k?'ativo':''}" onclick="ir('${k}')">${I[k]}${n}${bol(k)}<\/button>`).join('') +
-    `<button class="${naMais ? 'ativo' : ''}" onclick="abrirMais()">${I.mais}Mais${bolMais ? `<span class="bolinha">${bolMais}<\/span>` : ''}<\/button>`;
-  $('mais-lista').innerHTML = resto.map(([k,n]) => `<button class="${S.aba===k?'ativo':''}" onclick="fecharMais();ir('${k}')">${I[k] || I.extras}<span>${esc(n)}<\/span>${bol(k)}<\/button>`).join('');
+  // v15 · celular: 5 botões fixos (Início, Estudar, Agenda, Progresso, Eu). Estudar e Eu abrem uma página com as outras abas.
+  const grupoDe = k => GRUPO_ESTUDAR.indexOf(k) >= 0 || k === 'estudar' ? 'estudar' : GRUPO_EU.indexOf(k) >= 0 || k === 'eu' ? 'eu' : k === 'aula' ? 'agenda' : k;
+  const temProg = todas.some(a => a[0] === 'progresso');
+  const fixos = [['inicio', 'Início', 0], ['estudar', 'Estudar', c.homework], ['agenda', 'Agenda', 0], temProg ? ['progresso', 'Progresso', 0] : null, ['eu', 'Eu', c.financeiro]].filter(Boolean);
+  $('nav-inf').innerHTML = fixos.map(([k, n, b]) => `<button class="${grupoDe(S.aba) === k ? 'ativo' : ''}" onclick="ir('${k}')">${I[k]}${n}${b ? `<span class="bolinha">${b}<\/span>` : ''}<\/button>`).join('');
   // v12 · computador: menu lateral como uma plataforma de cursos
-  const grupo = (t, ks) => { const l = todas.filter(a => ks.indexOf(a[0]) >= 0); return l.length ? `<div class="sb-g">${t}<\/div>` + l.map(([k,n]) => `<button class="${S.aba===k||(S.aba==='aula'&&k==='agenda')?'ativo':''}" onclick="ir('${k}')">${I[k]}<span>${esc(n)}<\/span>${bol(k)}<\/button>`).join('') : ''; };
+  const grupo = (t, ks) => { const l = todas.filter(a => ks.indexOf(a[0]) >= 0); return l.length ? `<div class="sb-g">${t}<\/div>` + l.map(([k,n]) => `<button class="${S.aba===k||(S.aba==='aula'&&k==='agenda')||(S.aba==='simulado'&&k==='simulados')?'ativo':''}" onclick="ir('${k}')">${I[k]}<span>${esc(n)}<\/span>${bol(k)}<\/button>`).join('') : ''; };
   if (!LOGO_CLARO) { const l = document.querySelector('.login-marca .logo'); LOGO_CLARO = l ? l.innerHTML : ''; }
   const a = S.p.aluno, t = S.p.turma || {};
   $('nav-abas').innerHTML = `<div class="sb-logo">${LOGO_CLARO}<\/div>` +
-    grupo('Aprender', ['inicio', 'materiais', 'homework', 'resumos', 'ia']) + grupo('Organizar', ['agenda', 'financeiro', 'extras']) +
+    grupo('Aprender', ['inicio', 'materiais', 'homework', 'resumos', 'simulados', 'ia', 'progresso']) + grupo('Organizar', ['agenda', 'financeiro', 'documentos', 'extras']) +
     `<span class="sb-esp"><\/span><button class="sb-eu ${S.aba==='conta'?'ativo':''}" onclick="ir('conta')"><span class="avatar">${esc(iniciais(a.nome))}<\/span><span class="sb-q"><b>${esc(a.nome.split(' ')[0])}<\/b><small>${esc(t.nome || a.turma || '')}<\/small><\/span><\/button>`;
 }
 let LOGO_CLARO = '';
@@ -1035,13 +1213,17 @@ function render(){
     S.abaLida = true;
     const salva = guardar.get('portal_aba');
     if (salva && S.aba === 'inicio') S.aba = salva;
-    ABA_URL.ler(h => { if (h && h !== S.aba && /^[a-z]+$/.test(h) && h !== 'aula') { S.aba = h; render(); } });
+    ABA_URL.ler(h => { if (h && h !== S.aba && /^[a-z]+$/.test(h) && h !== 'aula' && h !== 'simulado') { S.aba = h; render(); } });
   }
   if (S.aba === 'aula' && !S.plano) S.aba = 'agenda';
   renderNav();
-  const telas = { inicio: telaInicio, materiais: telaMateriais, homework: telaHomework, agenda: telaAgenda, financeiro: telaFinanceiro, extras: telaExtras, conta: telaConta, aula: telaAula, resumos: telaResumos, ia: telaIA };
-  if ((S.aba === 'ia' || S.aba === 'resumos') && !abas().some(a => a[0] === S.aba)) S.aba = 'inicio';
-  $('conteudo').innerHTML = (telas[S.aba] || telaInicio)();
+  const telas = { inicio: telaInicio, materiais: telaMateriais, homework: telaHomework, agenda: telaAgenda, financeiro: telaFinanceiro, extras: telaExtras, conta: telaConta, aula: telaAula, resumos: telaResumos, ia: telaIA, progresso: telaProgresso,
+    estudar: telaEstudar, eu: telaEu, documentos: telaDocumentos, simulados: telaSimulados, simulado: telaSimulado };
+  if (S.aba === 'simulado' && !S.sim) S.aba = 'simulados';
+  if (['ia', 'resumos', 'progresso', 'simulados', 'documentos'].indexOf(S.aba) >= 0 && !abas().some(a => a[0] === S.aba)) S.aba = 'inicio';
+  if (S.aba === 'simulado') renderNav();
+  $('conteudo').innerHTML = (S.aba === 'simulado' ? '' : voltarHub()) + (telas[S.aba] || telaInicio)();
+  if (S.aba === 'simulado' && S.sim && !S.sim.resultado) relogioSimulado();
   if (S.aba === 'financeiro') desenharQRs();
   if (S.aba === 'ia') { const c = $('chat-msgs'); if (c && c.lastElementChild && chatHist().length) setTimeout(() => c.lastElementChild.scrollIntoView({ block: 'end' }), 0); }
 }

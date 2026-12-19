@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<!-- Painel da escola English 4Sure · versão 2026-12-18 · v13 · gerado do Painel.html do Apps Script. Não edite aqui. -->
+<!-- Painel da escola English 4Sure · versão 2026-12-19 · v15 · gerado do Painel.html do Apps Script. Não edite aqui. -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32-v2.png">
 <link rel="preconnect" href="https://script.google.com">
@@ -86,6 +86,14 @@ main{min-width:0;padding:26px 32px 60px}
 .chip.alerta{background:#FDF0D2;color:var(--alerta)}
 .chip.ambar{background:var(--ambar);color:var(--indigo)}
 .chip.indigo{background:var(--indigo);color:var(--papel)}
+.funil{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
+.fcol{background:var(--papel);border-radius:12px;padding:10px;min-width:170px}
+.fcab{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px}
+.fbar{height:4px;background:var(--nevoa);border-radius:4px;margin:8px 0 10px;overflow:hidden}.fbar span{display:block;height:100%;background:var(--ambar);border-radius:4px}
+.fcard{background:#fff;border:1px solid var(--nevoa);border-radius:10px;padding:9px 10px;margin-bottom:8px;cursor:pointer;display:flex;flex-direction:column;gap:3px;font-size:13px}
+.fcard small{color:var(--grafite);font-size:11.5px}.fcard .prox{color:var(--indigo)}.fcard.auto{cursor:default;background:#FCFBF8}.fcard .chip{align-self:flex-start}
+.fcard .fac{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}.fcard select.peq{padding:4px 6px;font-size:12px;width:auto;flex:1;min-width:0}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}.tbl th{text-align:left;font:700 11px Montserrat;color:var(--grafite);text-transform:uppercase;letter-spacing:.04em;padding:6px 8px;border-bottom:1.5px solid var(--nevoa)}.tbl td{padding:8px;border-bottom:1px solid var(--nevoa);vertical-align:middle}
 .lista{display:flex;flex-direction:column}
 .item{display:flex;gap:12px;align-items:center;padding:11px 4px;border-top:1px solid var(--nevoa)}
 .selbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#FFF6E0;border:1px solid #F6B21B;border-radius:12px;padding:10px 12px;margin-bottom:10px}
@@ -254,6 +262,38 @@ a.lk{text-decoration:none;border-bottom:1.5px solid transparent}a.lk:hover{borde
 .bx-ic{width:34px;height:34px;border-radius:10px;background:var(--papel);display:grid;place-items:center;flex:none}
 .bx-tx{flex:1;min-width:0;display:flex;flex-direction:column}.bx-tx b{font-family:Montserrat;font-size:14px}.bx-tx small{color:var(--grafite);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:860px){ .ficha-nums{grid-template-columns:1fr 1fr} }
+/* ===== v15 · menu A: trilho de ícones + busca + atalhos fixados ===== */
+#app{grid-template-columns:92px 1fr}
+#lado{padding:14px 8px;align-items:center;overflow-x:hidden}
+#lado .logo{display:none}
+#lado .marca{width:40px;height:40px;border-radius:12px;background:var(--ambar);color:var(--indigo);font:800 15px Montserrat;display:grid;place-items:center;margin:0 0 8px;flex:none}
+#lado nav{width:100%;display:flex;flex-direction:column;align-items:center;gap:2px}
+#lado .grupo{width:34px;height:1px;background:rgba(255,255,255,.14);margin:5px 0;font-size:0;opacity:1}
+#lado nav button{flex-direction:column;gap:3px;width:76px;padding:6px 2px 5px;border-radius:14px;text-align:center;font:600 10px/1.15 Montserrat,Arial;position:relative}
+#lado nav button .ic{width:20px;height:20px}
+#lado nav button .n{position:absolute;top:3px;right:8px;margin:0;padding:0 5px;font-size:9.5px;line-height:15px;min-width:15px}
+#lado nav button.on{box-shadow:0 6px 16px rgba(246,178,27,.28)}
+#lado .pe{width:100%;padding:10px 0 0;text-align:center;display:flex;flex-direction:column;align-items:center}
+#lado #quem{font-size:0;height:0;overflow:hidden}
+.sairT{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:#CFCBE6;font:600 10px Montserrat;cursor:pointer;padding:6px;border-radius:12px}
+.sairT:hover{background:rgba(255,255,255,.08);color:#fff}.sairT svg{width:19px;height:19px}
+.barraT{display:flex;align-items:center;gap:12px;margin:-4px 0 18px;flex-wrap:wrap}
+#buscaBtn{flex:1;max-width:520px;width:auto;margin:0;background:#fff;color:var(--grafite);border:1px solid rgba(35,29,79,.08);box-shadow:0 1px 2px rgba(35,29,79,.04);padding:10px 14px}
+#buscaBtn:hover{background:#fff;color:var(--indigo);border-color:var(--ambar)}
+#buscaBtn kbd{background:var(--nevoa);color:var(--grafite)}
+#fixados{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-left:auto}
+#fixados .rot{font:700 11px Montserrat;color:var(--grafite);margin-right:2px}
+.fixo{border:0;background:#FDF0D2;color:var(--indigo);border-radius:999px;padding:6px 12px;font:700 11.5px Montserrat;cursor:pointer}
+.fixo:hover{background:var(--ambar)}.fixo.ed{background:none;color:var(--grafite);padding:6px 8px}
+#menuBtn{display:none}
+.bx-sec{font:700 10.5px Montserrat;letter-spacing:.14em;text-transform:uppercase;color:var(--grafite);padding:10px 12px 4px}
+@media (max-width: 860px){
+  #app{grid-template-columns:1fr}
+  #lado{width:100px}
+  #menuBtn{display:inline-flex}
+  #fixados{display:none}
+  #buscaBtn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
 </style>
 </head>
 <body>
@@ -313,13 +353,17 @@ H204.48L215.42 -81.95Z M284.62 0.0V-90.03H354.62V-70.89H308.86V-19.15H356.34V0.0
 <div id="app" class="hide">
   <aside id="lado">
     <div class="logo" id="logoLado"><!-- logo copiado do login (v7) --></div>
-    <button id="buscaBtn" onclick="abrirBusca()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar</span><kbd>Ctrl K</kbd></button>
+    <div class="marca" title="English 4Sure">E4</div>
     <nav id="nav"></nav>
-    <div class="pe"><div id="quem"></div><button class="btn sec peq" onclick="sair()">Sair</button></div>
+    <div class="pe"><div id="quem"></div><button class="sairT" onclick="sair()" title="Sair do painel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></svg><span>Sair</span></button></div>
   </aside>
   <main>
+    <div class="barraT">
+      <button class="btn sec peq" id="menuBtn" onclick="$('lado').classList.toggle('aberto')">☰</button>
+      <button id="buscaBtn" onclick="abrirBusca()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar aluno, aula, cobrança ou ação…</span><kbd>Ctrl K</kbd></button>
+      <div id="fixados"></div>
+    </div>
     <div class="topo">
-      <button class="btn sec peq" id="menuBtn" onclick="$('lado').classList.toggle('aberto')">☰ Menu</button>
       <div><h1 id="tTitulo">Início</h1><div class="sub" id="tSub"></div></div>
       <div class="acoes" id="tAcoes"></div>
     </div>
@@ -328,7 +372,7 @@ H204.48L215.42 -81.95Z M284.62 0.0V-90.03H354.62V-70.89H308.86V-19.15H356.34V0.0
 </div>
 
 <div id="fundo" class="hide" onclick="if(event.target===this)fecharLado()"><div id="painelLado"></div></div>
-<div id="busca" class="hide" onclick="if(event.target===this)fecharBusca()"><div class="bx"><div class="bx-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="bQ" placeholder="Buscar aluno, turma, plano ou material…" autocomplete="off" oninput="buscarDigitado()" onkeydown="teclaBusca(event)"><kbd>Esc</kbd></div><div id="bRes"><p class="bx-dica">Digite pelo menos 2 letras. Dica: abra esta busca de qualquer tela com <b>Ctrl K</b> ou <b>/</b>.</p></div></div></div>
+<div id="busca" class="hide" onclick="if(event.target===this)fecharBusca()"><div class="bx"><div class="bx-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="bQ" placeholder="Buscar aluno, aula, cobrança, plano ou ação…" autocomplete="off" oninput="buscarDigitado()" onkeydown="teclaBusca(event)"><kbd>Esc</kbd></div><div id="bRes"><p class="bx-dica">Digite pelo menos 2 letras. Dica: abra esta busca de qualquer tela com <b>Ctrl K</b> ou <b>/</b>.</p></div></div></div>
 <div id="ferr" class="hide"><div class="barraF"><button onclick="voltarDaFerramenta()">‹ Voltar ao painel</button><b id="ferrT"></b></div><div class="carregando" id="ferrC"><span><span class="girando"></span> Abrindo…</span></div><iframe id="ferrI" title="Ferramenta"></iframe></div>
 <div id="toast"></div>
 
@@ -408,7 +452,7 @@ function preCarregar(){
     setTimeout(() => { if (!MEMO[fn]) api(fn).then(d => guardarMemo(fn, d)).catch(() => {}); }, 300 + i * 150));
 }
 function api(fn, ...args){
-  const leitura = LEITURAS.indexOf(fn) >= 0 || fn === 'painelLinks' || fn === 'painelTabela';
+  const leitura = LEITURAS.indexOf(fn) >= 0 || fn === 'painelLinks' || fn === 'painelTabela' || fn === 'painelAvaliacoes' || fn === 'painelBoletimPrevia';
   return chamar('painelChamar', [TOKEN, fn, args]).then(r => { if (!leitura) limparMemo(); return r; }).catch(e => {
     const m = String(e && e.message || e);
     if (/SESSAO_EXPIRADA/.test(m)) { pedirLogin('Sua sessão terminou. Entre de novo.'); throw new Error('Entre de novo para continuar.'); }
@@ -446,6 +490,9 @@ const IC = {
   planejar: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
   homework: '<path d="M5 4h11l3 3v13H5z"/><path d="M9 12l2 2 4-4"/>',
   alunos: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 6 5"/>',
+  funil: '<path d="M3 4h18l-7 8v6l-4 2v-8z"/>',
+  simulados: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/><circle cx="17" cy="17" r="0"/>',
+  avaliacoes: '<circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5 7 21l5-2.5 5 2.5-1.5-7.5"/><path d="m10 9 1.5 1.5L14.5 7.5"/>',
   contratos: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 13h7M9 17h4"/><path d="M14 3v5h5"/>',
   professores: '<circle cx="12" cy="7" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/><path d="M15 15l2 2 3-3"/>',
   financeiro: '<rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M2.5 10h19"/><circle cx="16.5" cy="14.5" r="1.5"/>',
@@ -456,14 +503,45 @@ const IC = {
 };
 const MENU = [
   ['Dia a dia', [['inicio','Início'],['agenda','Agenda'],['planejar','Planejar aulas'],['homework','Homework']]],
-  ['Pessoas', [['alunos','Alunos'],['contratos','Contratos'],['professores','Professores']]],
-  ['Escola', [['financeiro','Financeiro'],['ia','Anna'],['conteudos','Conteúdos'],['turmas','Turmas']]],
+  ['Pessoas', [['alunos','Alunos'],['avaliacoes','Avaliações'],['funil','Funil de matrículas'],['contratos','Contratos'],['professores','Professores']]],
+  ['Escola', [['financeiro','Financeiro'],['ia','Anna'],['conteudos','Conteúdos'],['simulados','Simulados'],['turmas','Turmas']]],
   ['Sistema', [['config','Configurações']]]
 ];
+const CURTO = { planejar: 'Planejar', funil: 'Funil', config: 'Ajustes' };
 function desenharMenu(){
   const n = S.badges || {};
-  $('nav').innerHTML = MENU.map(([g, itens]) => `<div class="grupo">${g}<\/div>` + itens.map(([k, t]) =>
-    `<button class="${S.tela === k ? 'on' : ''}" onclick="ir('${k}')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[k]}<\/svg>${t}${n[k] ? `<span class="n">${n[k]}<\/span>` : ''}<\/button>`).join('')).join('');
+  $('nav').innerHTML = MENU.map(([g, itens], gi) => (gi ? `<div class="grupo" title="${g}">${g}<\/div>` : '') + itens.map(([k, t]) =>
+    `<button class="${S.tela === k ? 'on' : ''}" onclick="ir('${k}')" title="${t}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[k]}<\/svg>${CURTO[k] || t}${n[k] ? `<span class="n">${n[k]}<\/span>` : ''}<\/button>`).join('')).join('');
+  desenharFixados();
+}
+/* v15 · ações rápidas: aparecem na busca (Ctrl K) e podem ser fixadas no topo */
+const ACOES = [
+  ['planejar', 'Planejar aula', () => planejar()],
+  ['aluno', 'Cadastrar aluno', () => cadastrarAluno()],
+  ['matricula', 'Nova matrícula', () => novaMatricula()],
+  ['mensalidades', 'Gerar mensalidades', () => { ir('financeiro'); setTimeout(() => gerarMes(String(new Date().getMonth() + 1).padStart(2, '0') + '/' + new Date().getFullYear()), 50); }],
+  ['avulsa', 'Cobrança avulsa', () => { ir('financeiro'); setTimeout(() => gerarMes(String(new Date().getMonth() + 1).padStart(2, '0') + '/' + new Date().getFullYear(), 'avulsa'), 50); }],
+  ['notas', 'Lançar notas', () => ir('avaliacoes')],
+  ['corrigir', 'Corrigir homework', () => ir('homework')],
+  ['interessado', 'Novo interessado', () => { ir('funil'); setTimeout(() => editarInteressado(), 50); }],
+  ['horas', 'Horas dos professores', () => ir('professores')],
+  ['relatorio', 'Relatório do dia', () => { ir('config'); setTimeout(() => typeof previaRelatorio === 'function' && previaRelatorio(), 600); }],
+  ['cadastro', 'Enviar link de cadastro', () => { ir('contratos'); setTimeout(() => linkCadastro(), 50); }]
+];
+const FIXOS_PADRAO = ['planejar', 'mensalidades', 'notas'];
+function fixadosAtuais(){ try { const v = JSON.parse(ARM.get('painel_fixados') || 'null'); return Array.isArray(v) ? v.filter(k => ACOES.some(a => a[0] === k)) : FIXOS_PADRAO; } catch (e) { return FIXOS_PADRAO; } }
+function desenharFixados(){
+  const f = fixadosAtuais(); if (!$('fixados')) return;
+  $('fixados').innerHTML = (f.length ? '<span class="rot">Fixados:<\/span>' : '') + f.map(k => { const a = ACOES.find(x => x[0] === k); return `<button class="fixo" onclick="rodarAcao('${k}')">${esc(a[1])}<\/button>`; }).join('') +
+    '<button class="fixo ed" onclick="editarFixados()" title="Escolher atalhos">✎<\/button>';
+}
+function rodarAcao(k){ const a = ACOES.find(x => x[0] === k); if (a) a[2](); }
+function editarFixados(){
+  const f = fixadosAtuais();
+  abrirLado(`<div class="cab"><h2>Atalhos fixados<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div><p>Escolha até 5 ações para ficarem no topo de todas as telas.<\/p>
+    <div class="lista">${ACOES.map(a => `<label class="item" style="cursor:pointer"><input type="checkbox" style="width:auto" value="${a[0]}" ${f.indexOf(a[0]) >= 0 ? 'checked' : ''}><div class="tx"><b>${esc(a[1])}<\/b><\/div><\/label>`).join('')}<\/div>
+    <div class="rodape"><button class="btn ambar" id="fxOk">Salvar<\/button><button class="btn sec" onclick="fecharLado()">Voltar<\/button><\/div>`);
+  $('fxOk').onclick = () => { const v = [...document.querySelectorAll('#painelLado input[type=checkbox]:checked')].map(x => x.value).slice(0, 5); ARM.set('painel_fixados', JSON.stringify(v)); fecharLado(); desenharFixados(); toast('Atalhos salvos.'); };
 }
 function topo(titulo, sub, acoes){ $('tTitulo').textContent = titulo; $('tSub').innerHTML = sub || ''; $('tAcoes').innerHTML = acoes || ''; }
 function ir(t){
@@ -471,7 +549,7 @@ function ir(t){
   S.tela = t; ARM.set('painel_tela', t); ABA_URL.gravar(t); $('lado').classList.remove('aberto'); desenharMenu();
   $('tela').innerHTML = carga(); topo(MENU.flatMap(g => g[1]).find(x => x[0] === t)[1], '', '');
   ({ inicio: telaInicio, agenda: telaAgenda, planejar: telaPlanejar, homework: telaHomework, alunos: telaAlunos, contratos: telaContratos,
-     professores: telaProfessores, financeiro: telaFinanceiro, ia: telaIA, conteudos: telaConteudos, turmas: telaTurmas, config: telaConfig })[t]();
+     professores: telaProfessores, avaliacoes: telaAvaliacoes, funil: telaFunil, simulados: telaSimulados, financeiro: telaFinanceiro, ia: telaIA, conteudos: telaConteudos, turmas: telaTurmas, config: telaConfig })[t]();
   window.scrollTo(0, 0);
 }
 function iniciar(){
@@ -788,9 +866,9 @@ function telaPlanejar(){
     return;
   }
   apiR('painelPlanejamento').then(d => {
-    $('tela').innerHTML = `<div class="grade g2">
+    $('tela').innerHTML = `${(d.provas || []).length ? `<div class="cartao" style="margin-bottom:14px;border-left:4px solid var(--ambar)"><h3>Provas do semestre<span class="extra"><button class="btn sec peq" onclick="ir('avaliacoes')">Avaliações ›<\/button><\/span><\/h3>${d.provas.map(p => `<div class="item"><span class="chip ${p.prio === 'Alta' ? 'erro' : 'alerta'}">${esc(p.prio)}<\/span><div class="tx"><b>${esc(p.txt)}<\/b><small>${esc(p.det)}<\/small><\/div><\/div>`).join('')}<\/div>` : ''}<div class="grade g2">
       <div class="cartao"><h3>Aulas sem plano<span class="extra">${d.planejar.length}<\/span><\/h3><div class="lista">${d.planejar.length ? d.planejar.map(a => `
-        <div class="item">${blocoData(a.data)}<div class="tx"><b>${esc(a.hora)} · ${esc(a.para)}<\/b><small>${esc(a.status)}${a.tema ? ' · ' + esc(a.tema) : ''}<\/small><\/div>
+        <div class="item">${blocoData(a.data)}<div class="tx"><b>${esc(a.hora)} · ${esc(a.para)}<\/b><small>${a.prova ? `<span class="chip ${/^Prova/.test(a.prova) ? 'erro' : 'ambar'}">${esc(a.prova)}<\/span> ` : ''}${esc(a.status)}${a.tema ? ' · ' + esc(a.tema) : ''}<\/small><\/div>
         <div class="ac"><button class="btn peq" onclick='planejar(${JSON.stringify(a.planoId ? { planoId: a.planoId } : { para: a.para, data: a.data, hora: a.hora })})'>Planejar<\/button><\/div><\/div>`).join('') : '<div class="vazio">Tudo planejado para os próximos dias.<\/div>'}<\/div><\/div>
       <div class="cartao"><h3>Planos<\/h3><div class="lista">${d.planos.length ? d.planos.map(p => `
         <div class="item">${blocoData(p.data)}<div class="tx"><b>${esc(p.tema || 'Sem tema')}<\/b><small>${esc(p.hora)} · ${esc(p.para)}<\/small><\/div>
@@ -798,6 +876,119 @@ function telaPlanejar(){
       <\/div>
       ${d.semAula.length ? `<div class="nota" style="margin-top:14px">${pl(d.semAula.length, 'plano publicado', 'planos publicados')} sem aula na Agenda: ${d.semAula.map(p => esc(p.para) + ' ' + br(p.data)).join(', ')}.<\/div>` : ''}`;
   }).catch(e => { $('tela').innerHTML = `<div class="cartao">${esc(e.message)}<\/div>`; });
+}
+
+/* ================= AVALIAÇÕES (provas, notas, boletim, certificado) ================= */
+const nfAv = v => v === null || v === undefined || v === '' ? '—' : String(Number(v).toFixed(1)).replace('.', ',').replace(/,0$/, '');
+const janelaAv = j => j && j.de ? br(j.de).slice(0, 5) + (j.ate && j.ate !== j.de ? ' a ' + br(j.ate).slice(0, 5) : '') : 'sem data';
+function telaAvaliacoes(){
+  topo('Avaliações', 'Prova do meio e prova final de cada semestre, notas, boletim e certificado com as horas de aula.',
+    `<button class="btn ambar" id="bTodos" onclick="emitirTodos()">Enviar boletins prontos<\/button><button class="btn sec" onclick="abrirSemestre()">Calendário de provas<\/button>`);
+  api('painelAvaliacoes', S.avSem || '').then(desenharAval).catch(e => { $('tela').innerHTML = `<div class="cartao">${esc(e.message)}<\/div>`; });
+}
+function desenharAval(d){
+  if (S.tela !== 'avaliacoes') return;
+  S.av = d; S.avSem = d.atual;
+  const s = d.semestre || {}, al = d.alunos || [];
+  const lanc = k => al.filter(a => a.notas[k] && a.notas[k].nota !== null).length;
+  const prova = (p, j) => p ? br(p.data).slice(0, 5) + (p.hora ? ' ' + p.hora : '') : (j && j.de ? 'semana ' + janelaAv(j) : 'sem data');
+  const chipNota = (x, rot) => x && x.nota !== null ? `<span class="chip ${x.nota >= d.mediaMinima ? 'ok' : 'alerta'}">${rot} ${nfAv(x.nota)}<\/span>` : `<span class="chip">${rot} —<\/span>`;
+  $('tela').innerHTML = `
+    <div class="cartao" style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px">
+      <label style="font-size:12px;color:var(--grafite)">Semestre<br><select onchange="S.avSem=this.value;telaAvaliacoes()" style="margin-top:4px;min-width:120px">${d.semestres.map(x => `<option ${x.sem === d.atual ? 'selected' : ''}>${esc(x.sem)}<\/option>`).join('')}<\/select><\/label>
+      <div><small style="color:var(--grafite)">Período<\/small><br><b>${br(s.inicio)} a ${br(s.fim)}<\/b><\/div>
+      <div><small style="color:var(--grafite)">Prova do meio<\/small><br><b>${janelaAv(s.meio)}<\/b> <span class="chip">${lanc('meio')}/${al.length} notas<\/span><\/div>
+      <div><small style="color:var(--grafite)">Prova final<\/small><br><b>${janelaAv(s.final)}<\/b> <span class="chip">${lanc('final')}/${al.length} notas<\/span><\/div>
+      <div><small style="color:var(--grafite)">Média mínima<\/small><br><b>${nfAv(d.mediaMinima)}<\/b><\/div>
+    <\/div>
+    ${(d.avisos || []).map(a => `<div class="nota">${esc(a)}<\/div>`).join('')}
+    <div class="cartao"><h3>Alunos<span class="extra">${al.length}<\/span><\/h3><div class="lista">${al.length ? al.map(a => `
+      <div class="item"><div class="tx"><b>${esc(a.nome)}${a.nivel ? ' <span class="chip">' + esc(a.nivel) + '<\/span>' : ''}<\/b>
+        <small>Prova do meio ${esc(prova(a.provaMeio, s.meio))} · final ${esc(prova(a.provaFinal, s.final))} · ${nfAv(a.horasSem)} h no semestre · ${nfAv(a.horasTotal)} h no total<\/small><\/div>
+        <div class="ac">${chipNota(a.notas.meio, 'Meio')}${chipNota(a.notas.final, 'Final')}${a.media !== null ? `<span class="chip ${a.situacao === 'Média atingida' ? 'ok' : 'erro'}">Média ${nfAv(a.media)}<\/span>` : ''}
+          ${a.doc && a.doc.enviado ? `<span class="chip indigo">Enviado ${br(a.doc.enviado).slice(0, 5)}<\/span>` : ''}
+          <button class="btn peq" onclick="lancarNotas('${esc(a.id)}')">Notas<\/button>
+          <button class="btn sec peq" ${a.media === null ? 'disabled title="Lance as duas notas primeiro"' : ''} onclick="previaBoletim('${esc(a.id)}','boletim')">Boletim<\/button>
+          <button class="btn sec peq" ${a.media === null ? 'disabled' : ''} onclick="previaBoletim('${esc(a.id)}','certificado')">Certificado<\/button>
+          <button class="btn ambar peq" ${a.media === null ? 'disabled' : ''} onclick="emitirBoletim('${esc(a.id)}')">${a.doc && a.doc.enviado ? 'Reenviar' : 'Enviar por e-mail'}<\/button><\/div><\/div>`).join('')
+      : '<div class="vazio">Nenhum aluno ativo neste semestre.<\/div>'}<\/div><\/div>
+    <p style="font-size:12px;color:var(--grafite);margin-top:10px">A prova de cada aluno é a aula dele dentro da semana de provas. As horas contam as aulas dadas na Agenda (faltas avisadas não contam), mais as horas anteriores ao portal. O e-mail leva o boletim e o certificado em PDF e um botão para o portal (Meu progresso).<\/p>`;
+}
+function campoNota(k, h, v){ return `<label style="font-size:12px;color:var(--grafite)">${h}<input id="n_${k}_${h.toLowerCase()}" inputmode="decimal" value="${v === null || v === undefined ? '' : String(v).replace('.', ',')}" style="margin-top:3px"><\/label>`; }
+function lancarNotas(id){
+  const a = S.av.alunos.find(x => x.id === id); if (!a) return;
+  const bloco = (k, titulo, p, j) => { const x = a.notas[k] || { habilidades: {} };
+    return `<div class="cartao" style="margin-top:12px"><h3>${titulo}<span class="extra">${esc(p ? br(p.data) + (p.hora ? ' ' + p.hora : '') : 'semana ' + janelaAv(j))}<\/span><\/h3>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${['Reading', 'Listening', 'Writing', 'Speaking'].map(h => campoNota(k, h, x.habilidades[h.toLowerCase()])).join('')}<\/div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><label style="font-size:12px;color:var(--grafite)">Nota da prova (0 a 10)<input id="n_${k}_nota" inputmode="decimal" placeholder="média das habilidades" value="${x.nota === null || x.nota === undefined ? '' : String(x.nota).replace('.', ',')}" style="margin-top:3px"><\/label>
+      <label style="font-size:12px;color:var(--grafite)">Data da prova<input id="n_${k}_data" type="date" value="${esc(x.data || (p ? p.data : ''))}" style="margin-top:3px"><\/label><\/div>
+      <label class="rot">Comentário para o boletim<\/label><textarea id="n_${k}_com" rows="2">${esc(x.comentario || '')}<\/textarea><\/div>`; };
+  abrirLado(`<div class="cab"><h2>${esc(a.nome)}<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+    <div style="color:var(--grafite);font-size:13px">${esc(S.av.atual)} · notas de 0 a 10. Deixe a nota da prova em branco para usar a média das habilidades.<\/div>
+    ${bloco('meio', 'Prova do meio do semestre', a.provaMeio, S.av.semestre.meio)}${bloco('final', 'Prova final', a.provaFinal, S.av.semestre.final)}
+    <label class="rot">Horas de inglês antes do portal <em>(entra no total do certificado)<\/em><\/label><input id="nHoras" inputmode="decimal" value="${a.horasAnteriores ? String(a.horasAnteriores).replace('.', ',') : ''}" placeholder="0">
+    <div class="erro-msg" id="fErro"><\/div>
+    <div class="rodape"><button class="btn ambar" id="fSalvar" onclick="salvarNotas('${esc(id)}')">Salvar notas<\/button><button class="btn sec" onclick="fecharLado()">Cancelar<\/button><\/div>`);
+}
+function salvarNotas(id){
+  const v = x => ($(x) || {}).value || '';
+  const pega = k => ({ reading: v('n_' + k + '_reading'), listening: v('n_' + k + '_listening'), writing: v('n_' + k + '_writing'), speaking: v('n_' + k + '_speaking'),
+    nota: v('n_' + k + '_nota'), data: v('n_' + k + '_data'), comentario: v('n_' + k + '_com') });
+  $('fSalvar').disabled = true;
+  api('painelSalvarNotas', id, S.av.atual, { meio: pega('meio'), final: pega('final'), horasAnteriores: v('nHoras') }).then(f => {
+    fecharLado(); toast(f.media !== null ? 'Notas salvas. Média ' + nfAv(f.media) + '.' : 'Notas salvas.'); telaAvaliacoes();
+  }).catch(e => { $('fErro').textContent = e.message; $('fSalvar').disabled = false; });
+}
+function previaBoletim(id, tipo){
+  const a = S.av.alunos.find(x => x.id === id);
+  abrirLado(`<div class="cab"><h2>${tipo === 'certificado' ? 'Certificado' : 'Boletim'} · ${esc(a.nome)}<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>${carga()}`);
+  api('painelBoletimPrevia', id, S.av.atual, tipo).then(r => {
+    abrirLado(`<div class="cab"><h2>${tipo === 'certificado' ? 'Certificado' : 'Boletim'} · ${esc(a.nome)}<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+      <p style="font-size:12px;color:var(--grafite)">Prévia de como sai o PDF.<\/p><iframe id="ifBol" style="width:100%;height:70vh;border:1px solid var(--nevoa);border-radius:10px;background:#fff"><\/iframe>
+      <div class="rodape"><button class="btn ambar" onclick="emitirBoletim('${esc(id)}')">Enviar boletim e certificado por e-mail<\/button><\/div>`);
+    const f = $('ifBol');
+    f.onload = () => { try { const doc = f.contentDocument, larg = tipo === 'certificado' ? 1123 : 794; doc.body.style.zoom = String(Math.min(1, (f.clientWidth - 20) / larg)); } catch (e) {} };
+    f.srcdoc = r.html;
+  }).catch(e => { fecharLado(); falhou(e); });
+}
+function emitirBoletim(id){
+  const a = S.av.alunos.find(x => x.id === id);
+  confirmar('Enviar boletim e certificado', `${esc(a.nome)} recebe no e-mail (${esc(a.email || 'sem e-mail')}${a.emailResp ? ' e ' + esc(a.emailResp) : ''}) o boletim e o certificado de ${esc(S.av.atual)} em PDF, com um botão para o portal. Os PDFs ficam no seu Drive e no portal do aluno.`, 'Enviar', () => {
+    api('painelEmitirBoletim', id, S.av.atual, { enviar: true }).then(r => { fecharLado(); toast('Enviado para ' + r.enviadoPara + '.'); telaAvaliacoes(); }).catch(e => { fecharLado(); falhou(e); });
+  });
+}
+function emitirTodos(){
+  const prontos = (S.av ? S.av.alunos : []).filter(a => a.media !== null && !(a.doc && a.doc.enviado));
+  if (!prontos.length) { toast('Nenhum boletim pronto para enviar: lance as duas notas primeiro.', true); return; }
+  confirmar('Enviar boletins prontos', `${prontos.length} ${prontos.length === 1 ? 'aluno recebe' : 'alunos recebem'} boletim e certificado por e-mail: ${prontos.map(a => esc(a.nome.split(' ')[0])).join(', ')}.`, 'Enviar todos', () => {
+    api('painelEmitirTodos', S.av.atual).then(r => { fecharLado(); toast(r.enviados.length + ' enviados' + (r.erros.length ? ', ' + r.erros.length + ' com erro: ' + r.erros[0] : '') + (r.restantes ? '. Clique de novo para os outros ' + r.restantes + '.' : '.'), !!r.erros.length); telaAvaliacoes(); })
+      .catch(e => { fecharLado(); falhou(e); });
+  });
+}
+function abrirSemestre(sem){
+  const d = S.av || { semestres: [] };
+  const s = d.semestres.find(x => x.sem === (sem === undefined ? d.atual : sem)) || { sem: '', inicio: '', fim: '', meio: {}, final: {}, pesoMeio: 1, pesoFinal: 1 };
+  const c = (id, rot, val, tipo) => `<label style="font-size:12px;color:var(--grafite)">${rot}<input id="${id}" ${tipo ? 'type="' + tipo + '"' : ''} value="${esc(val === undefined ? '' : val)}" style="margin-top:3px"><\/label>`;
+  abrirLado(`<div class="cab"><h2>Calendário de provas<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+    <label style="font-size:12px;color:var(--grafite)">Semestre<select onchange="abrirSemestre(this.value)" style="margin-top:3px">${d.semestres.map(x => `<option ${x.sem === s.sem ? 'selected' : ''}>${esc(x.sem)}<\/option>`).join('')}<option value="" ${!s.sem ? 'selected' : ''}>+ Novo semestre<\/option><\/select><\/label>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+      ${c('sNome', 'Nome (ex.: 2027.1)', s.sem)}<span><\/span>${c('sIni', 'Início do semestre', s.inicio, 'date')}${c('sFim', 'Fim do semestre', s.fim, 'date')}
+      ${c('sMeioDe', 'Prova do meio: de', s.meio.de, 'date')}${c('sMeioAte', 'até', s.meio.ate, 'date')}
+      ${c('sFinDe', 'Prova final: de', s.final.de, 'date')}${c('sFinAte', 'até', s.final.ate, 'date')}
+      ${c('sPesoM', 'Peso da prova do meio', String(s.pesoMeio).replace('.', ','))}${c('sPesoF', 'Peso da prova final', String(s.pesoFinal).replace('.', ','))}
+      ${c('sMedia', 'Média mínima (0 a 10)', String(d.mediaMinima || 7).replace('.', ','))}${c('sAviso', 'Avisar quantos dias antes', d.avisoDias || 14)}
+    <\/div>
+    <div class="nota">O relatório do dia e o Planejamento avisam antes da semana de provas, durante e quando falta lançar nota. A aula do aluno nessa semana é a prova; a aula anterior aparece como revisão.<\/div>
+    <div class="erro-msg" id="fErro"><\/div>
+    <div class="rodape"><button class="btn ambar" id="fSalvar" onclick="salvarSemestre()">Salvar<\/button><button class="btn sec" onclick="fecharLado()">Cancelar<\/button><\/div>`);
+}
+function salvarSemestre(){
+  const v = x => $(x).value;
+  $('fSalvar').disabled = true;
+  api('painelSalvarSemestre', { sem: v('sNome'), inicio: v('sIni'), fim: v('sFim'), meioDe: v('sMeioDe'), meioAte: v('sMeioAte'), finalDe: v('sFinDe'), finalAte: v('sFinAte'),
+    pesoMeio: v('sPesoM'), pesoFinal: v('sPesoF'), mediaMinima: v('sMedia'), avisoDias: v('sAviso') })
+    .then(r => { fecharLado(); toast('Calendário de provas salvo.'); S.avSem = r.sem; telaAvaliacoes(); })
+    .catch(e => { $('fErro').textContent = e.message; $('fSalvar').disabled = false; });
 }
 
 /* ================= HOMEWORK ================= */
@@ -885,19 +1076,27 @@ function abrirFicha(id){
 }
 
 /* ================= v12 · BUSCA RÁPIDA (Ctrl K) ================= */
-let BUSCA_T = null, BUSCA_R = [], BUSCA_I = 0;
-function abrirBusca(){ $('busca').classList.remove('hide'); $('bQ').value = ''; $('bRes').innerHTML = '<p class="bx-dica">Digite pelo menos 2 letras. Dica: abra esta busca de qualquer tela com <b>Ctrl K<\/b> ou <b>/<\/b>.<\/p>'; setTimeout(() => $('bQ').focus(), 30); }
+let BUSCA_T = null, BUSCA_R = [], BUSCA_I = 0, BUSCA_CAB = '';
+function acoesBusca(q){
+  const b = String(q || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const tem = t => !b || t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').indexOf(b) >= 0;
+  return ACOES.filter(a => tem(a[1])).map(a => ({ tipo: 'Ação', titulo: a[1], acao: a[0] }))
+    .concat(b ? MENU.flatMap(g => g[1]).filter(x => tem(x[1])).map(x => ({ tipo: 'Tela', titulo: x[1], tela: x[0] })) : []);
+}
+function abrirBusca(){ $('busca').classList.remove('hide'); $('bQ').value = ''; BUSCA_R = acoesBusca(''); BUSCA_I = 0; desenharBusca('<p class="bx-sec">Ações rápidas<\/p>'); setTimeout(() => $('bQ').focus(), 30); }
 function fecharBusca(){ $('busca').classList.add('hide'); }
 function buscarDigitado(){
   clearTimeout(BUSCA_T); const q = $('bQ').value.trim();
-  if (q.length < 2) { $('bRes').innerHTML = '<p class="bx-dica">Digite pelo menos 2 letras.<\/p>'; BUSCA_R = []; return; }
-  BUSCA_T = setTimeout(() => api('painelBuscar', q).then(r => { if ($('bQ').value.trim() !== q) return; BUSCA_R = r; BUSCA_I = 0; desenharBusca(); }).catch(() => {}), 220);
+  if (q.length < 2) { BUSCA_R = acoesBusca(''); BUSCA_I = 0; desenharBusca('<p class="bx-sec">Ações rápidas<\/p>'); return; }
+  BUSCA_T = setTimeout(() => api('painelBuscar', q).then(r => { if ($('bQ').value.trim() !== q) return; BUSCA_R = r.concat(acoesBusca(q)); BUSCA_I = 0; desenharBusca(''); }).catch(() => {}), 220);
 }
-function desenharBusca(){
-  const ICB = { Aluno: '👤', Turma: '👥', Plano: '📝', Material: '📄' };
-  $('bRes').innerHTML = BUSCA_R.length ? BUSCA_R.map((r, i) => `<button class="bx-it ${i === BUSCA_I ? 'on' : ''}" onmouseenter="BUSCA_I=${i};desenharBusca()" onclick="abrirResultado(${i})"><span class="bx-ic">${ICB[r.tipo] || '•'}<\/span><span class="bx-tx"><b>${esc(r.titulo)}<\/b><small>${esc(r.sub || '')}<\/small><\/span><span class="chip">${esc(r.tipo)}<\/span><\/button>`).join('')
-    : '<p class="bx-dica">Nada encontrado.<\/p>';
+function desenharBusca(cab){
+  if (cab !== undefined) BUSCA_CAB = cab;
+  const ICB = { Aluno: '👤', Turma: '👥', Plano: '📝', Material: '📄', Aula: '📅', 'Cobrança': '💳', 'Ação': '⚡', Tela: '↗' };
+  $('bRes').innerHTML = (BUSCA_CAB || '') + (BUSCA_R.length ? BUSCA_R.map((r, i) => `<button class="bx-it ${i === BUSCA_I ? 'on' : ''}" onmouseenter="marcarBusca(${i})" onclick="abrirResultado(${i})"><span class="bx-ic">${ICB[r.tipo] || '•'}<\/span><span class="bx-tx"><b>${esc(r.titulo)}<\/b><small>${esc(r.sub || '')}<\/small><\/span><span class="chip">${esc(r.tipo)}<\/span><\/button>`).join('')
+    : '<p class="bx-dica">Nada encontrado.<\/p>');
 }
+function marcarBusca(i){ BUSCA_I = i; document.querySelectorAll('#bRes .bx-it').forEach((b, j) => b.classList.toggle('on', j === i)); }
 function teclaBusca(ev){
   if (ev.key === 'Escape') return fecharBusca();
   if (!BUSCA_R.length) return;
@@ -911,6 +1110,10 @@ function abrirResultado(i){
   else if (r.tipo === 'Turma') ir('turmas');
   else if (r.tipo === 'Plano') planejar({ planoId: r.id });
   else if (r.tipo === 'Material' && r.link) window.open(r.link, '_blank', 'noopener');
+  else if (r.tipo === 'Aula') ir('agenda');
+  else if (r.tipo === 'Cobrança') ir('financeiro');
+  else if (r.tipo === 'Ação') rodarAcao(r.acao);
+  else if (r.tipo === 'Tela') ir(r.tela);
 }
 document.addEventListener('keydown', ev => {
   if ($('app').classList.contains('hide')) return;
@@ -935,10 +1138,10 @@ function novoCodigo(id){
 
 /* ================= CONTRATOS ================= */
 function telaContratos(){
-  topo('Contratos', 'Matrícula, assinatura e ativação do aluno no portal.', `<button class="btn sec" onclick="linkCadastro()" title="Para matrícula pelo WhatsApp: o aluno preenche os dados e você completa o resto">Enviar link de cadastro<\/button><button class="btn ambar" onclick="novaMatricula()">+ Nova matrícula<\/button>`);
+  topo('Contratos', 'Matrícula, assinatura e ativação do aluno no portal.', `<button class="btn sec" onclick="linkCadastro()" title="Para matrícula pelo WhatsApp: o aluno preenche os dados e você completa o resto">Enviar link de cadastro<\/button><button class="btn sec" onclick="abrirRegulamento()">Regulamento<\/button><button class="btn ambar" onclick="novaMatricula()">+ Nova matrícula<\/button>`);
   api('painelContratos').then(d => {
     if (!d.configurado) {
-      $('tAcoes').innerHTML = '';
+      $('tAcoes').innerHTML = '<button class="btn sec" onclick="abrirRegulamento()">Regulamento<\/button>';
       $('tela').innerHTML = `<div class="cartao" style="max-width:620px"><h3>Ligar o gerador de contratos<\/h3>
         <p>Cole o link da planilha <b>English4Sure - Matrículas<\/b> (abra a planilha e copie o endereço do navegador). Os contratos continuam nela, e a página de assinatura do aluno continua a mesma.<\/p>
         ${d.erro ? `<div class="nota">${esc(d.erro)}<\/div>` : ''}
@@ -950,7 +1153,7 @@ function telaContratos(){
     const ag = d.lista.filter(x => x.status === 'Aguardando assinatura'), at = d.lista.filter(x => x.podeAtivar);
     S.pre = d.pre || []; const comp = S.pre.filter(x => x.status === 'Dados recebidos');
     S.badges = Object.assign(S.badges || {}, { contratos: at.length + comp.length }); desenharMenu();
-    const cor = s => s === 'Assinado' ? 'ok' : s === 'Cancelado' ? 'erro' : 'alerta';
+    const cor = s => s === 'Assinado' ? 'ok' : s === 'Cancelado' || s === 'Distrato' ? 'erro' : 'alerta';
     $('tela').innerHTML = `
       ${!d.formulario ? '<div class="nota">Na planilha de Matrículas, aba Config, falta o <b>formulario_url<\/b> (o link do app de assinatura). Sem ele não sai o link para o aluno assinar.<\/div>' : ''}
       <div class="grade g3"><button class="num" onclick="S.fCt='ativar';desenharContratos()"><b>${at.length}<\/b><span>${at.length === 1 ? 'assinado para ativar' : 'assinados para ativar'} no portal<\/span><\/button>
@@ -967,11 +1170,13 @@ function desenharContratos(){
   if (S.fCt === 'ativar') l = l.filter(x => x.podeAtivar); else if (S.fCt === 'ag') l = l.filter(x => x.status === 'Aguardando assinatura');
   $('lCt').innerHTML = `<div class="cartao"><div class="lista">${l.length ? l.map(c => `
     <div class="item"><div class="tx"><b>${esc(c.aluno)}${c.menor ? ' <small style="display:inline;color:var(--grafite)">· resp. ' + esc(c.contratante) + '<\/small>' : ''}<\/b>
-      <small>${esc(c.codigo)} · ${reais(c.mensalidade)} × ${c.parcelas} · ${br(c.inicio)} a ${br(c.fim)}${c.dias ? ' · ' + esc(c.dias) : ''}<\/small><\/div>
+      <small>${esc(c.codigo)} · ${reais(c.mensalidade)} × ${c.parcelas} · ${br(c.inicio)} a ${br(c.fim)}${c.dias ? ' · ' + esc(c.dias) : ''}${c.status === 'Distrato' && c.encerramento ? ' · encerra em ' + br(c.encerramento) : ''}<\/small><\/div>
     <div class="ac"><span class="chip ${S.cor(c.status)}">${esc(c.status)}<\/span>${c.alunoPortal ? `<span class="chip indigo">no portal · ${esc(c.alunoPortal)}<\/span>` : ''}
       ${c.link ? `<a class="btn verde peq" target="_blank" href="${zap(c.whatsapp, 'Olá, ' + c.contratante.split(' ')[0] + '! Aqui está o contrato da English 4Sure. É só abrir, ler e assinar na tela: ' + c.link)}">WhatsApp<\/a>
         <button class="btn sec peq" onclick="copiar('${esc(c.link)}')">Copiar link<\/button><button class="btn perigo peq" onclick="cancelarCt('${esc(c.codigo)}')">Cancelar<\/button>` : ''}
       ${c.pdf ? `<a class="btn sec peq" target="_blank" href="${esc(c.pdf)}">PDF<\/a>` : ''}
+      ${c.distratoPdf ? `<a class="btn sec peq" target="_blank" href="${esc(c.distratoPdf)}" title="Termo de distrato">Distrato PDF<\/a>` : ''}
+      ${c.podeDistrato ? `<button class="btn sec peq" onclick="distratoCt('${esc(c.codigo)}')" title="Rescindir o contrato conforme a Cláusula Quarta">Distrato<\/button>` : ''}
       ${c.podeAtivar ? (c.jaCadastrado ? `<button class="btn ambar peq" title="Já existe no portal (${esc(c.jaCadastrado.motivo)})" onclick="ativarCt('${esc(c.codigo)}')">Vincular a ${esc(c.jaCadastrado.nome.split(' ')[0])} (${esc(c.jaCadastrado.id)})<\/button>`
         : `<button class="btn ambar peq" onclick="ativarCt('${esc(c.codigo)}')">Ativar no portal<\/button>`) : ''}<\/div><\/div>`).join('') : '<div class="vazio">Nenhum contrato aqui.<\/div>'}<\/div><\/div>`;
 }
@@ -1017,6 +1222,53 @@ function completarPre(t){
 }
 function ligarContratos(){ $('bLk').disabled = true; api('painelLigarContratos', $('lkM').value).then(() => { toast('Contratos ligados.'); telaContratos(); }).catch(e => { $('fErro').textContent = e.message; $('bLk').disabled = false; }); }
 function cancelarCt(cod){ confirmar('Cancelar o link?', 'O aluno não consegue mais assinar por esse link. Para refazer, faça uma nova matrícula.', 'Cancelar o link', () => api('painelCancelarMatricula', cod).then(d => { fecharLado(); S.contratos = d.lista; desenharContratos(); toast('Link cancelado.'); }).catch(e => { fecharLado(); falhou(e); }), true); }
+/* ---------- v13: distrato (Cláusula Quarta do contrato) ---------- */
+function distratoCt(cod){
+  const c = S.contratos.find(x => x.codigo === cod);
+  S.dis = { codigo: cod, modo: '', aviso: hojeIso(), multa: '', vencMulta: '' };
+  abrirLado(`<div class="cab"><h2>Distrato · ${esc(c.aluno.split(' ')[0])}<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+    <p style="font-size:13px">Contrato ${esc(c.codigo)} · ${reais(c.mensalidade)} × ${c.parcelas} · ${br(c.inicio)} a ${br(c.fim)}. O cálculo segue a Cláusula Quarta do contrato.<\/p>
+    <div class="grade g2"><div><label class="rot" for="dsAviso">Data do pedido (por escrito)<\/label><input id="dsAviso" type="date" value="${S.dis.aviso}" onchange="S.dis.aviso=this.value;S.dis.multa='';S.dis.vencMulta='';calcDistrato()"><\/div>
+      <div><label class="rot" for="dsModo">Motivo<\/label><select id="dsModo" onchange="S.dis.modo=this.value;S.dis.multa='';calcDistrato()"><option value="">Automático<\/option><option value="aluno">Pedido do aluno (4.2)<\/option><option value="arrependimento">Arrependimento em 7 dias (4.1)<\/option><option value="inadimplencia">Escola: inadimplência (4.3)<\/option><\/select><\/div><\/div>
+    <div id="dsCalc">${carga()}<\/div>`);
+  calcDistrato();
+}
+function calcDistrato(){
+  const el = $('dsCalc'); if (!el) return;
+  const op = { modo: S.dis.modo, aviso: S.dis.aviso, multa: S.dis.multa, vencMulta: S.dis.vencMulta };
+  api('painelDistratoPrevia', S.dis.codigo, op).then(c => {
+    S.dis.calc = c;
+    const lst = (t, arr, tot) => arr.length ? `<p class="rot" style="margin-top:10px">${t}<\/p><div class="lista">${arr.map(p => `<div class="item"><div class="tx"><b>${esc(p.ref)}<\/b><small>vence ${br(p.venc)}<\/small><\/div><div class="ac"><b>${reais(p.valor)}<\/b><\/div><\/div>`).join('')}<div class="item"><div class="tx"><b>Total<\/b><\/div><div class="ac"><b>${reais(tot)}<\/b><\/div><\/div><\/div>` : '';
+    el.innerHTML = `
+      <div class="nota" style="margin-top:12px"><b>${esc(c.modoNome)}<\/b><br>
+        ${c.modo === 'aluno' ? `Aviso de 30 dias: as aulas continuam até <b>${br(c.encerramento)}<\/b>.` : `O contrato se encerra em <b>${br(c.encerramento)}<\/b>.`}
+        ${c.aulasCanceladas ? ` ${c.aulasCanceladas} aula(s) depois disso saem da Agenda e do Google Agenda.` : ''}
+        ${c.noPortal ? (c.saiAgora ? ' O acesso ao portal é desligado agora.' : ` O acesso ao portal acaba sozinho depois de ${br(c.encerramento)}.`) : ' Este contrato não está ligado a um aluno no portal: só o termo e a planilha mudam.'}
+        ${c.podeArrependimento && c.modo !== 'arrependimento' ? '<br><small>Assinado há ' + c.diasAssinatura + ' dia(s): ainda cabe o arrependimento sem multa (4.1).<\/small>' : ''}<\/div>
+      ${lst(c.modo === 'inadimplencia' ? 'Vencidas que continuam devidas' : 'Parcelas que continuam valendo', c.mantidas, c.totalMantidas)}
+      ${lst('Parcelas que serão canceladas', c.canceladas, c.totalCanceladas)}
+      ${c.modo === 'arrependimento' && c.pagas.length ? lst('Já pagas: devolver ao aluno', c.pagas, c.devolver) : ''}
+      ${c.modo === 'aluno' ? `<div class="grade g2" style="margin-top:10px"><div><label class="rot" for="dsMulta">Multa rescisória (10% de ${reais(c.base)})<\/label><input id="dsMulta" inputmode="decimal" value="${String(c.multa.toFixed(2)).replace('.', ',')}" onchange="S.dis.multa=this.value;calcDistrato()"><\/div>
+        <div><label class="rot" for="dsVenc">Vencimento da multa<\/label><input id="dsVenc" type="date" value="${c.vencMulta}" onchange="S.dis.vencMulta=this.value"><\/div><\/div>
+        <p style="font-size:12px;color:var(--grafite)">A multa vira uma cobrança no portal (Pix). Pode mudar o valor se combinarem outro; o termo registra isso.<\/p>` : ''}
+      <label class="rot" for="dsObs">Observação no termo <small>(opcional)<\/small><\/label><textarea id="dsObs" rows="2" placeholder="Ex.: aluno pediu por WhatsApp em 19/12."><\/textarea>
+      <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-top:8px"><input type="checkbox" id="dsEmail" checked style="width:auto"> Enviar o termo em PDF para ${esc(S.contratos.find(x => x.codigo === S.dis.codigo).email || 'o e-mail do contrato')}<\/label>
+      <div class="erro-msg" id="fErro"><\/div>
+      <div class="rodape"><button class="btn perigo" id="dsOk" onclick="fazerDistrato()">Fazer o distrato<\/button><button class="btn sec" onclick="fecharLado()">Voltar<\/button><\/div>`;
+  }).catch(e => { el.innerHTML = `<div class="nota" style="margin-top:12px">${esc(e.message)}<\/div>`; });
+}
+function fazerDistrato(){
+  const c = S.dis.calc; if (!c) return;
+  const op = { modo: c.modo, aviso: S.dis.aviso, multa: $('dsMulta') ? $('dsMulta').value : '', vencMulta: $('dsVenc') ? $('dsVenc').value : '', obs: $('dsObs').value, enviarEmail: $('dsEmail').checked };
+  confirmar('Fazer o distrato?', `Cancela ${c.canceladas.length} parcela(s)${c.multa > 0 && c.modo === 'aluno' ? ', cria a multa' : ''}${c.aulasCanceladas ? ', tira ' + c.aulasCanceladas + ' aula(s) da Agenda' : ''} e gera o termo. <b>Não dá para desfazer pelo painel.<\/b>`, 'Fazer o distrato', () =>
+    api('painelDistrato', S.dis.codigo, op).then(r => {
+      abrirLado(`<div class="cab"><h2>Distrato feito<\/h2><button class="fechar" onclick="fecharLado();telaContratos()">×<\/button><\/div>
+        <p>Contrato ${esc(r.codigo)} encerrado em <b>${br(r.encerramento)}<\/b>. ${r.canceladas.length} parcela(s) cancelada(s)${r.multaRef ? ', multa de ' + reais(r.multa) + ' lançada' : ''}${r.aulasCanceladas ? ', ' + r.aulasCanceladas + ' aula(s) removida(s)' : ''}.${r.email ? ' O termo foi para o e-mail do aluno.' : ''}<\/p>
+        <textarea readonly id="dsMsg" rows="5">${esc(r.mensagem)}<\/textarea>
+        <div class="rodape">${r.whatsappLink ? `<a class="btn verde" target="_blank" href="${esc(r.whatsappLink)}">Avisar no WhatsApp<\/a>` : ''}${r.pdf ? `<a class="btn sec" target="_blank" href="${esc(r.pdf)}">Abrir o termo<\/a>` : ''}<button class="btn sec" onclick="copiar($('dsMsg').value)">Copiar<\/button><\/div>
+        <div class="rodape"><button class="btn" onclick="fecharLado();telaContratos()">Pronto<\/button><\/div>`);
+    }).catch(e => { distratoCt(S.dis.codigo); setTimeout(() => { const f = $('fErro'); if (f) f.textContent = e.message; else falhou(e); }, 900); }), true);
+}
 const NOMES_DIA = [[1, 'Seg', 'seg'], [2, 'Ter', 'ter'], [3, 'Qua', 'qua'], [4, 'Qui', 'qui'], [5, 'Sex', 'sex'], [6, 'Sáb', 'sab'], [0, 'Dom', 'dom']];
 function ativarCt(cod){
   const c = S.contratos.find(x => x.codigo === cod);
@@ -1065,11 +1317,131 @@ function confirmarAtivar(cod){
 
 /* ================= PROFESSORES ================= */
 function telaProfessores(){
-  topo('Professores', 'Quem dá aula e entra na área do professor (cada um vê só as próprias turmas).', '');
-  $('tela').innerHTML = '<div id="lkProf"><\/div><div id="tPr"><\/div>';
+  topo('Professores', 'Horas dadas no mês, valor a pagar, agenda da semana e acesso à área do professor.', '');
+  S.prMes = S.prMes || hojeIso().slice(0, 7);
+  $('tela').innerHTML = '<div id="prMes">' + carga() + '<\/div><div id="lkProf" style="margin-top:14px"><\/div><div id="tPr"><\/div>';
+  carregarHorasProf();
   api('painelLinks').then(l => { $('lkProf').innerHTML = l.professor ? `<div class="cartao" style="margin-bottom:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:200px"><b>Link da área do professor<\/b><div style="font-size:12px;color:var(--grafite);word-break:break-all">${esc(l.professor)}<\/div><\/div><button class="btn sec peq" onclick="copiar('${esc(l.professor)}')">Copiar<\/button><\/div>` : ''; }).catch(() => {});
   tabela('professores', 'tPr', { cols: ['Nome', 'Email', 'Ativo', 'Vê todas as turmas'], novo: 'Novo professor', padrao: { Ativo: 'Sim', 'Vê todas as turmas': 'Não' },
     notaForm: 'O professor entra com este e-mail e o código. As turmas dele são as que têm o nome dele na coluna Professor (em Turmas).' });
+}
+const horasBr = h => String(Math.round(h * 10) / 10).replace('.', ',') + ' h';
+function carregarHorasProf(){
+  api('painelProfessoresMes', S.prMes).then(d => {
+    if (S.tela !== 'professores') return;
+    const opMes = []; const b = new Date(); b.setDate(1); b.setMonth(b.getMonth() + 1);
+    for (let i = 0; i < 13; i++) { const x = new Date(b.getFullYear(), b.getMonth() - i, 1); const v = x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0'); opMes.push(`<option value="${v}" ${v === d.ref ? 'selected' : ''}>${mesLongo(v + '-01')}<\/option>`); }
+    $('prMes').innerHTML = `<div class="cartao"><h3>Horas do mês<span class="extra"><select onchange="S.prMes=this.value;carregarHorasProf()" style="width:auto">${opMes.join('')}<\/select><\/span><\/h3>
+      <p class="mudo" style="font-size:12.5px;margin:-4px 0 10px">Conta as aulas que já passaram. Aula cancelada com menos de 24h conta como dada (regulamento). Falta avisada e aula a reagendar não contam.<\/p>
+      ${d.lista.length ? `<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Teacher<\/th><th>Aulas dadas<\/th><th>Menos de 24h<\/th><th>Ainda no mês<\/th><th>Horas<\/th><th>Valor por hora<\/th><th>A pagar<\/th><th>Previsto no mês<\/th><\/tr><\/thead><tbody>
+      ${d.lista.map((p, i) => `<tr><td><b>${esc(p.nome)}<\/b>${p.ativo ? '' : ' <span class="chip">inativo<\/span>'}<br><small class="mudo">${pl(p.turmas, 'turma', 'turmas')}<\/small><\/td><td>${p.dadas}<\/td><td>${p.tarde}<\/td><td>${p.marcadas}<\/td><td><b>${horasBr(p.horas)}<\/b><\/td>
+        <td><input id="vh${i}" inputmode="decimal" style="width:90px" value="${p.valorHora ? String(p.valorHora).replace('.', ',') : ''}" placeholder="R$" onchange="salvarValorHora(${esc(JSON.stringify(p.nome))},this.value)"><\/td>
+        <td><b>${p.valorHora ? reais(p.aPagar) : '—'}<\/b><\/td><td>${p.valorHora ? reais(p.previstoPagar) : horasBr(p.previstas)}<\/td><\/tr>`).join('')}
+      <tr><td><b>Total<\/b><\/td><td colspan="3"><\/td><td><b>${horasBr(d.total.horas)}<\/b><\/td><td><\/td><td><b>${reais(d.total.aPagar)}<\/b><\/td><td><\/td><\/tr><\/tbody><\/table><\/div>
+      <div class="grade g2" style="margin-top:14px">${d.lista.filter(p => p.proximas.length).map(p => `<div><b style="font-size:13px">${esc(p.nome)} · próximos 7 dias<\/b><div class="lista">${p.proximas.map(a => `<div class="item">${blocoData(a.data)}<div class="tx"><b>${esc(a.hora)} · ${esc(a.para)}<\/b><\/div><\/div>`).join('')}<\/div><\/div>`).join('') || '<div class="vazio">Nenhuma aula nos próximos 7 dias.<\/div>'}<\/div>`
+      : '<div class="vazio">Nenhum teacher com aulas neste mês.<\/div>'}<\/div>`;
+  }).catch(e => { $('prMes').innerHTML = `<div class="cartao">${esc(e.message)}<\/div>`; });
+}
+function salvarValorHora(nome, v){ api('painelSalvarValorHora', nome, v).then(() => { toast('Valor por hora salvo.'); carregarHorasProf(); }).catch(falhou); }
+
+/* ================= FUNIL DE MATRÍCULAS ================= */
+function telaFunil(){
+  topo('Funil de matrículas', 'Do primeiro contato até o aluno ativo no portal. Contratos e pré-cadastros entram sozinhos.',
+    `<button class="btn ambar" onclick="editarInteressado()">+ Interessado<\/button><button class="btn sec" onclick="S.fuTab=!S.fuTab;telaFunil()">${S.fuTab ? 'Ver funil' : 'Tabela completa'}<\/button>`);
+  if (S.fuTab) { $('tela').innerHTML = '<div id="tFu"><\/div>'; tabela('interessados', 'tFu', { cols: ['Nome', 'WhatsApp', 'Origem', 'Etapa', 'Próximo passo'], novo: 'Novo interessado', padrao: { Etapa: 'Novo contato' } }); return; }
+  S.fuDias = S.fuDias || 180;
+  api('painelFunil', S.fuDias).then(desenharFunil).catch(e => { $('tela').innerHTML = `<div class="cartao">${esc(e.message)}<\/div>`; });
+}
+function desenharFunil(d){
+  if (S.tela !== 'funil') return;
+  S.fu = d;
+  const cartaoLead = l => l.fonte === 'lead' ? `<div class="fcard" onclick="editarInteressado(${l.linha})"><b>${esc(l.nome)}<\/b>
+      <small>${esc(l.etapa)}${l.experimental ? ' · ' + br(l.experimental).slice(0, 5) : ''}${l.origem ? ' · ' + esc(l.origem) : ''}<\/small>${l.proximo ? `<small class="prox">→ ${esc(l.proximo)}<\/small>` : ''}
+      <span class="fac" onclick="event.stopPropagation()">${l.whatsapp ? `<a class="btn sec peq" target="_blank" href="${esc(zap(l.whatsapp, 'Olá, ' + l.nome.split(' ')[0] + '!'))}">WhatsApp<\/a>` : ''}
+      <select class="peq" onchange="moverInteressado(${l.linha},this.value)"><option value="">Mover para…<\/option>${d.etapas.filter(e => e !== l.etapa).map(e => `<option>${esc(e)}<\/option>`).join('')}<\/select><\/span><\/div>`
+    : `<div class="fcard auto"><b>${esc(l.nome)}<\/b><small>${esc(l.etapa || '')}${l.criado ? ' · ' + br(l.criado).slice(0, 5) : ''}<\/small><span class="chip">${l.fonte === 'pre' ? 'pré-cadastro' : 'contrato'}<\/span><\/div>`;
+  $('tela').innerHTML = `
+    <div class="grade g4">
+      <div class="num claro"><b>${d.total}<\/b><span>contatos em ${d.dias} dias<\/span><\/div>
+      <div class="num claro"><b>${d.chegou[1]}<\/b><span>chegaram à aula experimental<\/span><\/div>
+      <div class="num"><b>${d.conversao === null ? '—' : d.conversao + '%'}<\/b><span>viraram matrícula<\/span><\/div>
+      <div class="num claro"><b>${d.perdidos.length}<\/b><span>perdidos<\/span><\/div>
+    <\/div>
+    <div class="cartao" style="margin-top:14px"><h3>Etapas<span class="extra"><select onchange="S.fuDias=+this.value;telaFunil()" style="width:auto">${[90, 180, 365].map(n => `<option value="${n}" ${n === d.dias ? 'selected' : ''}>últimos ${n} dias<\/option>`).join('')}<\/select><\/span><\/h3>
+      ${d.ligado ? '' : '<div class="nota">Ligue os contratos (Painel › Contratos) para ver pré-cadastros e contratos aqui também.<\/div>'}
+      <div class="funil">${d.colunas.map((c, i) => `<div class="fcol"><div class="fcab"><b>${esc(c.titulo)}<\/b><span class="chip ${i === 4 ? 'ok' : ''}">${c.n}<\/span><\/div>
+        <div class="fbar"><span style="width:${d.chegou[0] ? Math.round(d.chegou[i] / d.chegou[0] * 100) : 0}%"><\/span><\/div>
+        ${c.itens.length ? c.itens.map(cartaoLead).join('') : '<div class="vazio" style="padding:10px 4px">—<\/div>'}<\/div>`).join('')}<\/div><\/div>
+    <div class="grade g2" style="margin-top:14px">
+      <div class="cartao"><h3>De onde vêm<\/h3>${d.porOrigem.length ? `<table class="tbl"><thead><tr><th>Origem<\/th><th>Contatos<\/th><th>Matriculados<\/th><\/tr><\/thead><tbody>${d.porOrigem.map(o => `<tr><td>${esc(o.origem)}<\/td><td>${o.total}<\/td><td>${o.matriculados}<\/td><\/tr>`).join('')}<\/tbody><\/table>` : '<div class="vazio">Cadastre os interessados com a origem para ver o que traz mais alunos.<\/div>'}<\/div>
+      <div class="cartao"><h3>Perdidos<span class="extra">${d.perdidos.length}<\/span><\/h3><div class="lista">${d.perdidos.length ? d.perdidos.slice(0, 12).map(l => `<div class="item" style="cursor:pointer" onclick="editarInteressado(${l.linha})"><div class="tx"><b>${esc(l.nome)}<\/b><small>${esc(l.obs || l.origem || '')}<\/small><\/div><\/div>`).join('') : '<div class="vazio">Ninguém perdido no período.<\/div>'}<\/div><\/div>
+    <\/div>`;
+}
+function editarInteressado(linha){
+  const d = S.fu || { etapas: ['Novo contato'], origens: [] };
+  const todos = d.colunas ? d.colunas.flatMap(c => c.itens).concat(d.perdidos) : [];
+  const l = todos.find(x => x.fonte === 'lead' && x.linha === linha) || { etapa: 'Novo contato' };
+  const c = (id, rot, val, extra) => `<label style="font-size:12px;color:var(--grafite)">${rot}<input id="${id}" value="${esc(val || '')}" ${extra || ''} style="margin-top:3px"><\/label>`;
+  abrirLado(`<div class="cab"><h2>${linha ? 'Interessado' : 'Novo interessado'}<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+    <div style="display:grid;gap:10px">
+      ${c('iNome', 'Nome', l.nome)}${c('iZap', 'WhatsApp', l.whatsapp, 'inputmode="tel"')}${c('iEmail', 'E-mail', l.email, 'type="email"')}
+      <label style="font-size:12px;color:var(--grafite)">Origem<select id="iOrig" style="margin-top:3px"><option value=""><\/option>${d.origens.map(o => `<option ${o === l.origem ? 'selected' : ''}>${esc(o)}<\/option>`).join('')}<\/select><\/label>
+      ${c('iInt', 'Interesse (ex.: conversação, Cambridge B2, filho de 12 anos)', l.interesse)}
+      <label style="font-size:12px;color:var(--grafite)">Etapa<select id="iEt" style="margin-top:3px">${d.etapas.map(o => `<option ${o === l.etapa ? 'selected' : ''}>${esc(o)}<\/option>`).join('')}<\/select><\/label>
+      ${c('iExp', 'Aula experimental', l.experimental, 'type="date"')}${c('iProx', 'Próximo passo', l.proximo)}
+      <label style="font-size:12px;color:var(--grafite)">Observações<textarea id="iObs" rows="3" style="margin-top:3px">${esc(l.obs || '')}<\/textarea><\/label>
+    <\/div>
+    <div class="rodape"><button class="btn ambar" id="iOk">Salvar<\/button><button class="btn sec" onclick="fecharLado()">Voltar<\/button><\/div>`);
+  $('iOk').onclick = () => { $('iOk').disabled = true;
+    api('painelSalvarInteressado', { linha: linha || null, nome: $('iNome').value, whatsapp: $('iZap').value, email: $('iEmail').value, origem: $('iOrig').value, interesse: $('iInt').value,
+      etapa: $('iEt').value, experimental: $('iExp').value, proximo: $('iProx').value, obs: $('iObs').value })
+      .then(() => { fecharLado(); toast('Interessado salvo.'); telaFunil(); }).catch(e => { $('iOk').disabled = false; falhou(e); }); };
+}
+function moverInteressado(linha, etapa){ if (!etapa) return; api('painelMoverInteressado', linha, etapa).then(() => { toast('Movido para ' + etapa + '.'); telaFunil(); }).catch(falhou); }
+
+/* ================= SIMULADOS ================= */
+function telaSimulados(){
+  topo('Simulados', 'Provas de prática no formato Cambridge, com questões próprias da escola. Correção automática; o Writing fica para o teacher.',
+    `<button class="btn sec" onclick="S.siTab='questoes';telaSimulados()">Questões<\/button><button class="btn sec" onclick="S.siTab='simulados';telaSimulados()">Lista de simulados<\/button>${S.siTab ? `<button class="btn" onclick="S.siTab='';telaSimulados()">Ver resumo<\/button>` : ''}`);
+  if (S.siTab === 'questoes') { $('tela').innerHTML = '<div class="nota">Use questões próprias. Não copie provas ou livros da Cambridge: escreva no mesmo formato, com textos e perguntas da escola. Opções: "A) …|B) …". Resposta aceita alternativas separadas por "/".<\/div><div id="tSq"><\/div>'; tabela('questoes', 'tSq', { cols: ['Simulado ID', 'Nº', 'Tipo', 'Pergunta', 'Resposta'], novo: 'Nova questão', padrao: { Tipo: 'Múltipla escolha', Pontos: 1 } }); return; }
+  if (S.siTab === 'simulados') { $('tela').innerHTML = '<div id="tSi"><\/div>'; tabela('simulados', 'tSi', { cols: ['ID', 'Título', 'Exame', 'Tempo (min)', 'Para', 'Ativo'], novo: 'Novo simulado', padrao: { Ativo: 'Sim', Para: 'Todos' } }); return; }
+  api('painelSimulados').then(d => {
+    if (S.tela !== 'simulados') return;
+    S.si = d;
+    const corrigir = d.resultados.filter(r => r.status === 'Writing para corrigir');
+    $('tela').innerHTML = `
+      <div class="grade g3">${d.simulados.map(s => `<div class="cartao"><h3>${esc(s.exame)}<span class="extra"><span class="chip ${s.ativo ? 'ok' : ''}">${s.ativo ? 'No portal' : 'Desligado'}<\/span><\/span><\/h3>
+        <b>${esc(s.titulo)}<\/b><p class="mudo" style="font-size:12.5px;margin:4px 0 10px">${esc(s.parte)} · ${s.tempo} min · ${pl(s.questoes, 'questão', 'questões')}${s.para && s.para !== 'Todos' ? ' · só ' + esc(s.para) : ''}<\/p>
+        <span class="chip">${pl(s.feitos, 'entrega', 'entregas')}<\/span> ${s.media !== null ? `<span class="chip indigo">média ${String(s.media).replace('.', ',')}<\/span>` : ''}<\/div>`).join('')}<\/div>
+      <div class="cartao" style="margin-top:14px"><h3>Writing para corrigir<span class="extra">${corrigir.length}<\/span><\/h3><div class="lista">${corrigir.length ? corrigir.map(r => `<div class="item"><div class="tx"><b>${esc(r.aluno)} · ${esc(r.simulado)}<\/b><small>${br(r.em)} · parte objetiva ${r.acertos}/${r.total} (${String(r.nota).replace('.', ',')})<\/small><\/div><div class="ac"><button class="btn ambar peq" onclick="corrigirSimulado(${r.linha})">Corrigir<\/button><\/div><\/div>`).join('') : '<div class="vazio">Nada para corrigir.<\/div>'}<\/div><\/div>
+      <div class="cartao" style="margin-top:14px"><h3>Últimas entregas<\/h3><div class="lista">${d.resultados.length ? d.resultados.slice(0, 30).map(r => `<div class="item"><div class="tx"><b>${esc(r.aluno)} · ${esc(r.simulado)}<\/b><small>${br(r.em)} · ${r.acertos}/${r.total} certas${r.notaTeacher !== null ? ' · Writing ' + String(r.notaTeacher).replace('.', ',') : ''}<\/small><\/div>
+        <div class="ac"><span class="chip ${r.nota >= 7 ? 'ok' : 'alerta'}">${r.nota === null ? '—' : String(r.nota).replace('.', ',')}<\/span><span class="chip ${r.status === 'Corrigido' || r.status === 'Corrigido automaticamente' ? 'ok' : 'alerta'}">${esc(r.status)}<\/span>${r.writing ? `<button class="btn sec peq" onclick="corrigirSimulado(${r.linha})">Writing<\/button>` : ''}<\/div><\/div>`).join('') : '<div class="vazio">Nenhum aluno fez simulado ainda. Eles aparecem no portal do aluno, em Estudar › Simulados.<\/div>'}<\/div><\/div>`;
+  }).catch(e => { $('tela').innerHTML = `<div class="cartao">${esc(e.message)}<\/div>`; });
+}
+function corrigirSimulado(linha){
+  const r = (S.si && S.si.resultados || []).find(x => x.linha === linha); if (!r) return;
+  abrirLado(`<div class="cab"><h2>Writing · ${esc(r.aluno)}<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+    <p class="mudo" style="font-size:12.5px">${esc(r.simulado)} · entregue em ${br(r.em)}<\/p>
+    <div class="cartao" style="background:var(--papel);white-space:pre-wrap;font-size:14px;line-height:1.5">${esc(r.writing || '(sem texto)')}<\/div>
+    <div style="display:grid;gap:10px;margin-top:12px">
+      <label style="font-size:12px;color:var(--grafite)">Nota do Writing (0 a 10)<input id="wNota" inputmode="decimal" value="${r.notaTeacher !== null ? String(r.notaTeacher).replace('.', ',') : ''}" style="margin-top:3px"><\/label>
+      <label style="font-size:12px;color:var(--grafite)">Feedback para o aluno<textarea id="wFb" rows="5" style="margin-top:3px">${esc(r.feedback || '')}<\/textarea><\/label>
+    <\/div>
+    <div class="rodape"><button class="btn ambar" id="wOk">Salvar correção<\/button><button class="btn sec" onclick="fecharLado()">Voltar<\/button><\/div>`);
+  $('wOk').onclick = () => { $('wOk').disabled = true; api('painelCorrigirSimulado', linha, $('wNota').value, $('wFb').value).then(() => { fecharLado(); toast('Correção salva. O aluno vê no portal.'); telaSimulados(); }).catch(e => { $('wOk').disabled = false; falhou(e); }); };
+}
+
+/* ================= REGULAMENTO (Documentos do aluno) ================= */
+function abrirRegulamento(){
+  abrirLado(`<div class="cab"><h2>Regulamento<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>${carga()}`);
+  api('painelLinks').then(l => {
+    $('painelLado').innerHTML = `<div class="cab"><h2>Regulamento<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+      <p>O regulamento aparece para o aluno em <b>Eu › Documentos<\/b>, junto com o contrato, os recibos e a declaração de matrícula.<\/p>
+      <label style="font-size:12px;color:var(--grafite)">Link do PDF no Google Drive<input id="rUrl" value="${esc(l.regulamento || '')}" placeholder="https://drive.google.com/file/d/…" style="margin-top:3px"><\/label>
+      <p class="mudo" style="font-size:12px">No Drive: botão direito no PDF › Compartilhar › Copiar link.<\/p>
+      <div class="rodape"><button class="btn ambar" id="rOk">Salvar<\/button><button class="btn sec" onclick="fecharLado()">Voltar<\/button><\/div>`;
+    $('rOk').onclick = () => { $('rOk').disabled = true; api('painelSalvarRegulamento', $('rUrl').value).then(() => { fecharLado(); toast('Regulamento salvo.'); }).catch(e => { $('rOk').disabled = false; falhou(e); }); };
+  }).catch(falhou);
 }
 
 /* ================= FINANCEIRO ================= */
