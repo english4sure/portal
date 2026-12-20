@@ -11,3 +11,19 @@ self.addEventListener('fetch', e => {
     return salvo || rede;
   })));
 });
+// v15 · Novidades da escola: o aviso chega vazio (sem dados) e o texto vem do portal, só desta inscrição.
+const API = 'https://script.google.com/macros/s/AKfycbx6UqJxNfp20SDhf-_7R9GbslwmUWfXw7ZjTCPqFeU0jAsdsbplzYWKgBMVS3scb1SVhA/exec';
+self.addEventListener('push', e => {
+  const padrao = { titulo: 'English 4Sure', texto: 'Tem novidade da escola para você no portal.', link: './' };
+  e.waitUntil(self.registration.pushManager.getSubscription().then(sub => sub ? fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'novidadePush', args: [sub.endpoint] }) })
+    .then(r => r.json()).then(r => (r && r.ok && r.v) || padrao) : padrao).catch(() => padrao)
+    .then(v => self.registration.showNotification(v.titulo || padrao.titulo, { body: v.texto || padrao.texto, icon: 'icon-192-v2.png', badge: 'favicon-32-v2.png', tag: 'e4s-novidade', data: { link: v.link || './' } })));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const alvo = new URL((e.notification.data && e.notification.data.link) || './', self.registration.scope).href;
+  e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(ws => {
+    const w = ws.find(x => x.url === alvo); if (w) return w.focus();
+    return clients.openWindow(alvo);
+  }));
+});

@@ -491,6 +491,7 @@ const IC = {
   planejar: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
   homework: '<path d="M5 4h11l3 3v13H5z"/><path d="M9 12l2 2 4-4"/>',
   alunos: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 6 5"/>',
+  campanhas: '<path d="M3 10v4a1 1 0 0 0 1 1h2l5 4V5L6 9H4a1 1 0 0 0-1 1z"/><path d="M15 9a3 3 0 0 1 0 6M18 6a7 7 0 0 1 0 12"/>',
   funil: '<path d="M3 4h18l-7 8v6l-4 2v-8z"/>',
   simulados: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/><circle cx="17" cy="17" r="0"/>',
   avaliacoes: '<circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5 7 21l5-2.5 5 2.5-1.5-7.5"/><path d="m10 9 1.5 1.5L14.5 7.5"/>',
@@ -505,7 +506,7 @@ const IC = {
 const MENU = [
   ['Dia a dia', [['inicio','Início'],['agenda','Agenda'],['planejar','Planejar aulas'],['homework','Homework']]],
   ['Pessoas', [['alunos','Alunos'],['avaliacoes','Avaliações'],['funil','Funil de matrículas'],['contratos','Contratos'],['professores','Professores']]],
-  ['Escola', [['financeiro','Financeiro'],['ia','Anna'],['conteudos','Conteúdos'],['simulados','Simulados'],['turmas','Turmas']]],
+  ['Escola', [['financeiro','Financeiro'],['ia','Anna'],['conteudos','Conteúdos'],['simulados','Simulados'],['campanhas','Campanhas'],['turmas','Turmas']]],
   ['Sistema', [['config','Configurações']]]
 ];
 const CURTO = { planejar: 'Planejar', funil: 'Funil', config: 'Ajustes' };
@@ -524,6 +525,7 @@ const ACOES = [
   ['avulsa', 'Cobrança avulsa', () => { ir('financeiro'); setTimeout(() => gerarMes(String(new Date().getMonth() + 1).padStart(2, '0') + '/' + new Date().getFullYear(), 'avulsa'), 50); }],
   ['notas', 'Lançar notas', () => ir('avaliacoes')],
   ['corrigir', 'Corrigir homework', () => ir('homework')],
+  ['campanha', 'Nova campanha', () => { ir('campanhas'); setTimeout(() => editarCampanha(), 300); }],
   ['interessado', 'Novo interessado', () => { ir('funil'); setTimeout(() => editarInteressado(), 50); }],
   ['horas', 'Horas dos professores', () => ir('professores')],
   ['relatorio', 'Relatório do dia', () => { ir('config'); setTimeout(() => typeof previaRelatorio === 'function' && previaRelatorio(), 600); }],
@@ -550,7 +552,7 @@ function ir(t){
   S.tela = t; ARM.set('painel_tela', t); ABA_URL.gravar(t); $('lado').classList.remove('aberto'); desenharMenu();
   $('tela').innerHTML = carga(); topo(MENU.flatMap(g => g[1]).find(x => x[0] === t)[1], '', '');
   ({ inicio: telaInicio, agenda: telaAgenda, planejar: telaPlanejar, homework: telaHomework, alunos: telaAlunos, contratos: telaContratos,
-     professores: telaProfessores, avaliacoes: telaAvaliacoes, funil: telaFunil, simulados: telaSimulados, financeiro: telaFinanceiro, ia: telaIA, conteudos: telaConteudos, turmas: telaTurmas, config: telaConfig })[t]();
+     professores: telaProfessores, avaliacoes: telaAvaliacoes, funil: telaFunil, simulados: telaSimulados, campanhas: telaCampanhas, financeiro: telaFinanceiro, ia: telaIA, conteudos: telaConteudos, turmas: telaTurmas, config: telaConfig })[t]();
   window.scrollTo(0, 0);
 }
 function iniciar(){
@@ -1430,6 +1432,89 @@ function corrigirSimulado(linha){
     <\/div>
     <div class="rodape"><button class="btn ambar" id="wOk">Salvar correção<\/button><button class="btn sec" onclick="fecharLado()">Voltar<\/button><\/div>`);
   $('wOk').onclick = () => { $('wOk').disabled = true; api('painelCorrigirSimulado', linha, $('wNota').value, $('wFb').value).then(() => { fecharLado(); toast('Correção salva. O aluno vê no portal.'); telaSimulados(); }).catch(e => { $('wOk').disabled = false; falhou(e); }); };
+}
+
+/* ================= CAMPANHAS (novidades com consentimento) ================= */
+const CANAL_ROT = { email: 'E-mail', celular: 'Celular', whatsapp: 'WhatsApp' };
+function telaCampanhas(){
+  topo('Campanhas', 'Novidades da escola por e-mail, notificação no celular e WhatsApp da Anna. Só recebe quem aceitou.', `<button class="btn ambar" onclick="editarCampanha()">+ Nova campanha<\/button>`);
+  api('painelCampanhas').then(d => {
+    if (S.tela !== 'campanhas') return;
+    S.camp = d; const a = d.aceitam;
+    const st = s => s === 'Enviada' ? 'ok' : s === 'Parcial' ? 'alerta' : '';
+    $('tela').innerHTML = `
+      <div class="grade g4">
+        <div class="num claro"><b>${a.email}<\/b><span>aceitam e-mail<\/span><\/div>
+        <div class="num claro"><b>${a.celular}<\/b><span>com notificação no celular<\/span><\/div>
+        <div class="num claro"><b>${a.whatsapp}<\/b><span>aceitam WhatsApp<\/span><\/div>
+        <div class="num"><b>${a.responderam}/${a.total}<\/b><span>alunos já escolheram<\/span><\/div>
+      <\/div>
+      <div class="nota" style="margin-top:14px">LGPD: cada aluno escolhe no portal (Eu › Minha conta) o que quer receber. Todo e-mail tem o link "Não quero mais receber", e no WhatsApp basta responder SAIR. Avisos de aula e de mensalidade não dependem disso.<\/div>
+      <div class="cartao" style="margin-top:14px"><h3>Campanhas<span class="extra">${d.lista.length}<\/span><\/h3><div class="lista">${d.lista.length ? d.lista.map(c => `
+        <div class="item"><div class="tx"><b>${esc(c.titulo)}<\/b><small>${esc(c.publico)} · ${c.canais.map(k => CANAL_ROT[k]).join(', ')}${c.enviada ? ' · enviada ' + br(c.enviada) : ' · criada ' + br(c.criada)}${c.status !== 'Rascunho' ? ' · ' + c.enviados.email + ' e-mails, ' + c.enviados.celular + ' celulares, ' + c.enviados.whatsapp + ' WhatsApps' + (c.falhas ? ', ' + c.falhas + ' falhas' : '') : ''}${c.detalhe ? ' · ' + esc(c.detalhe) : ''}<\/small><\/div>
+          <div class="ac"><span class="chip ${st(c.status)}">${esc(c.status)}<\/span>
+            ${c.status === 'Rascunho' ? `<button class="btn peq" onclick="editarCampanha('${esc(c.id)}')">Abrir<\/button>` : c.status === 'Parcial' ? `<button class="btn ambar peq" onclick="enviarCampanha('${esc(c.id)}')">Continuar envio<\/button>` : ''}
+            <button class="btn sec peq" onclick="editarCampanha('${esc(c.id)}',true)">Duplicar<\/button><\/div><\/div>`).join('') : '<div class="vazio">Nenhuma campanha ainda. Comece por "+ Nova campanha".<\/div>'}<\/div><\/div>
+      <div class="cartao" style="margin-top:14px"><h3>Modelo do WhatsApp (Meta)<\/h3>
+        <p style="font-size:13px;margin:0 0 8px">Para mandar novidades pela Anna, crie na Meta um modelo da categoria <b>Marketing<\/b> com o nome <b>${esc(d.modeloZap.nome)}<\/b>, idioma Português (BR), com este texto:<\/p>
+        <div class="cartao" style="background:var(--papel);font-size:13px">${esc(d.modeloZap.texto)}<\/div>
+        <p class="mudo" style="font-size:12px;margin-top:8px">A Meta cobra cerca de R$ ${String(d.custoZap.toFixed(2)).replace('.', ',')} por mensagem de marketing no Brasil. ${d.zapLigado ? (d.zapTeste ? 'A Anna está em modo de teste: tudo vai para o número de teste.' : '') : 'A Anna no WhatsApp ainda não está ligada.'}<\/p>
+        <button class="btn sec peq" onclick="copiar(${esc(JSON.stringify(d.modeloZap.texto))})">Copiar texto do modelo<\/button><\/div>`;
+  }).catch(e => { $('tela').innerHTML = `<div class="cartao">${esc(e.message)}<\/div>`; });
+}
+function dadosCampanha(){
+  return { id: S.campId || null, titulo: $('cTit').value, mensagem: $('cMsg').value, link: $('cLink').value.trim(), publico: $('cPub').value,
+    canais: [...document.querySelectorAll('#painelLado input[name=cCan]:checked')].map(x => x.value) };
+}
+function editarCampanha(id, duplicar){
+  const d = S.camp || { lista: [], publicos: ['Todos os alunos ativos'], custoZap: 0.33, cotaEmail: null };
+  const c = d.lista.find(x => x.id === id) || { titulo: '', mensagem: '', link: '', publico: 'Todos os alunos ativos', canais: ['email', 'celular'] };
+  S.campId = duplicar ? null : (id || null);
+  abrirLado(`<div class="cab"><h2>${S.campId ? 'Campanha' : 'Nova campanha'}<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+    <div style="display:grid;gap:10px">
+      <label style="font-size:12px;color:var(--grafite)">Título (vira o assunto do e-mail e o título da notificação)<input id="cTit" maxlength="120" value="${esc(c.titulo)}" style="margin-top:3px"><\/label>
+      <label style="font-size:12px;color:var(--grafite)">Mensagem<textarea id="cMsg" rows="6" maxlength="1500" style="margin-top:3px">${esc(c.mensagem)}<\/textarea><\/label>
+      <label style="font-size:12px;color:var(--grafite)">Link (opcional, começa com https://). Sem link, o botão abre o portal.<input id="cLink" value="${esc(c.link)}" style="margin-top:3px"><\/label>
+      <label style="font-size:12px;color:var(--grafite)">Para quem<select id="cPub" style="margin-top:3px">${d.publicos.map(p => `<option ${p === c.publico ? 'selected' : ''}>${esc(p)}<\/option>`).join('')}<\/select><\/label>
+      <div style="font-size:12px;color:var(--grafite)">Canais<div class="dias" style="margin-top:6px">${['email', 'celular', 'whatsapp'].map(k => `<label class="chip" style="cursor:pointer;padding:6px 10px"><input type="checkbox" name="cCan" value="${k}" ${c.canais.indexOf(k) >= 0 ? 'checked' : ''} style="width:auto;margin-right:4px">${CANAL_ROT[k]}<\/label>`).join('')}<\/div><\/div>
+    <\/div>
+    <div id="cPrev" style="margin-top:12px"><\/div>
+    <div class="rodape" style="flex-wrap:wrap"><button class="btn ambar" id="cEnv" onclick="confirmarEnvioCampanha()">Enviar…<\/button><button class="btn" onclick="previaCampanha()">Prévia e quantos recebem<\/button><button class="btn sec" onclick="testarCampanha()">Enviar teste para mim<\/button><button class="btn sec" onclick="salvarCampanha()">Salvar rascunho<\/button><\/div>`);
+  if (c.titulo) previaCampanha();
+}
+function salvarCampanha(depois){
+  return api('painelSalvarCampanha', dadosCampanha()).then(r => { S.campId = r.id; if (!depois) { toast('Rascunho salvo.'); } return r; }).catch(e => { falhou(e); throw e; });
+}
+function previaCampanha(){
+  $('cPrev').innerHTML = carga();
+  api('painelPreviaCampanha', dadosCampanha()).then(p => {
+    const q = p.quantos, can = dadosCampanha().canais;
+    $('cPrev').innerHTML = `<div class="cartao" style="background:var(--papel)"><b style="font-size:13px">${pl(p.publico, 'aluno no público', 'alunos no público')}. Recebem:<\/b>
+      <div class="lista">${can.map(k => `<div class="item"><div class="tx"><b>${CANAL_ROT[k]}<\/b><small>${k === 'email' ? pl(q.email, 'aluno aceitou', 'alunos aceitaram') + (S.camp && S.camp.cotaEmail !== null ? ' · o Google ainda deixa mandar ' + S.camp.cotaEmail + ' e-mails hoje' : '')
+        : k === 'celular' ? pl(q.celular, 'aluno', 'alunos') + ' com notificação ligada (' + pl(p.aparelhos, 'aparelho', 'aparelhos') + ')'
+        : pl(q.whatsapp, 'aluno aceitou', 'alunos aceitaram') + ' · custo estimado R$ ' + p.custoZap.toFixed(2).replace('.', ',')}<\/small><\/div><\/div>`).join('')}<\/div><\/div>
+      ${can.indexOf('celular') >= 0 ? `<div class="cartao" style="margin-top:8px"><small class="mudo">Notificação no celular<\/small><div style="display:flex;gap:10px;align-items:flex-start;margin-top:6px"><span style="width:34px;height:34px;border-radius:9px;background:var(--indigo);color:var(--ambar);display:grid;place-items:center;font:800 12px Montserrat;flex:none">E4<\/span><div><b style="font-size:13px">${esc(p.push.titulo)}<\/b><div style="font-size:12.5px">${esc(p.push.texto)}<\/div><\/div><\/div><\/div>` : ''}
+      ${can.indexOf('whatsapp') >= 0 ? `<div class="cartao" style="margin-top:8px"><small class="mudo">WhatsApp da Anna<\/small><div style="background:#E7F8DE;border-radius:10px;padding:10px;margin-top:6px;font-size:13px">${esc(p.zap)}<\/div><\/div>` : ''}
+      ${can.indexOf('email') >= 0 ? `<div style="margin-top:8px"><small class="mudo">E-mail<\/small><iframe id="cMail" style="width:100%;height:420px;border:0;border-radius:12px;margin-top:6px;background:#fff"><\/iframe><\/div>` : ''}`;
+    if ($('cMail')) $('cMail').srcdoc = p.email;
+    S.campPrev = p;
+  }).catch(e => { $('cPrev').innerHTML = `<div class="nota">${esc(e.message)}<\/div>`; });
+}
+function testarCampanha(){ api('painelTestarCampanha', dadosCampanha()).then(r => toast(r.mensagens.join(' ') || 'Teste enviado.')).catch(falhou); }
+function confirmarEnvioCampanha(){
+  api('painelPreviaCampanha', dadosCampanha()).then(p => {
+    const q = p.quantos, can = dadosCampanha().canais, tot = can.reduce((s, k) => s + (q[k] || 0), 0);
+    if (!tot) return toast('Ninguém deste público aceitou receber por estes canais ainda.', true);
+    const dados = dadosCampanha();
+    confirmar('Enviar a campanha?', `<b>${esc(dados.titulo)}<\/b> vai para: ${can.map(k => CANAL_ROT[k] + ' ' + (q[k] || 0)).join(' · ')}.${can.indexOf('whatsapp') >= 0 && q.whatsapp ? ' O WhatsApp custa cerca de R$ ' + p.custoZap.toFixed(2).replace('.', ',') + ' (cobrado pela Meta).' : ''} Depois de enviada, ela não pode ser desfeita.`, 'Enviar agora', () => {
+      api('painelSalvarCampanha', dados).then(r => enviarCampanha(r.id)).catch(e => { fecharLado(); falhou(e); });
+    });
+  }).catch(falhou);
+}
+function enviarCampanha(id){
+  toast('Enviando… pode levar alguns minutos.');
+  api('painelEnviarCampanha', id).then(r => { fecharLado(); toast(r.status === 'Enviada' ? 'Campanha enviada: ' + r.enviados.email + ' e-mails, ' + r.enviados.celular + ' celulares, ' + r.enviados.whatsapp + ' WhatsApps.' : 'Envio parcial. ' + r.detalhe); telaCampanhas(); })
+    .catch(e => { fecharLado(); falhou(e); telaCampanhas(); });
 }
 
 /* ================= REGULAMENTO (Documentos do aluno) ================= */

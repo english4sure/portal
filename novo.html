@@ -400,6 +400,14 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') addEventList
   .hub-ic .i{width:22px;height:22px}
   .hub-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.hub-t b{font-family:var(--f-titulo);font-size:15px}.hub-t small{color:var(--grafite);font-size:13px}
   .hub-c .seta{color:var(--grafite)}.hub-c .bolinha{position:static}
+  /* v15 · Novidades da escola (consentimento e notificações) */
+  .mk-op{display:flex;align-items:flex-start;gap:10px;font-weight:400;margin:12px 0 0;cursor:pointer}
+  .mk-op input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--indigo);flex:none}
+  .mk-op small{display:block;color:var(--grafite);font-size:12.5px;margin-top:2px}
+  .mk-op.off{opacity:.62;cursor:default}
+  .mk-dica{background:var(--creme, #FFF7E6);border-radius:var(--r-sm);padding:10px 12px;font-size:13px;margin-top:10px}
+  .nov{padding:12px 0;border-top:1px solid rgba(0,0,0,.06)}.eyebrow + .nov{border-top:0}
+  .nov h4{margin:0 0 4px;font-size:15px}
   .voltar-hub{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--grafite);font-weight:600;font-size:14px;padding:4px 0;margin:0 0 6px;cursor:pointer}
   .voltar-hub .i{width:18px;height:18px}
   .doc-l{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--nevoa)}.doc-l:first-child{border-top:0;padding-top:0}
@@ -910,7 +918,7 @@ function telaEstudar(){
 function telaEu(){
   const t = abas().map(a => a[0]), c = contagens(), p = S.p, a = p.aluno;
   const desc = { financeiro: c.financeiro ? pl(c.financeiro, 'mensalidade em aberto', 'mensalidades em aberto') : 'Mensalidades e pagamentos', documentos: 'Contrato, regulamento, recibos e declaração',
-    extras: 'Arquivos úteis e cursos gratuitos', conta: 'Código de acesso e contato com a escola' };
+    extras: 'Arquivos úteis e cursos gratuitos', conta: 'Código de acesso, novidades da escola e contato' };
   return `<div class="titulo-sec"><h2>Eu<\/h2><\/div>
     <div class="cartao"><div class="linha-flex" style="gap:14px"><div class="avatar" style="width:52px;height:52px;font-size:18px;cursor:default">${esc(iniciais(a.nome))}<\/div>
       <div><h3 style="margin:0">${esc(a.nome)}<\/h3><p class="peq mudo">Turma ${esc(p.turma.nome || a.turma)} · Matrícula ${esc(a.id)}<\/p><\/div><\/div><\/div>
@@ -1309,6 +1317,7 @@ function telaInicio(){
   return `
     <div class="ola"><div><h2>Hello, ${esc(nome)}.<\/h2><p>${esc(p.escola.boasVindas)}<\/p><\/div><span class="ola-data">${esc(hojeTxt)}<\/span><\/div>
     <div class="ini-topo">${cardProx || ''}${turma}<\/div>
+    ${cartoesNovidadesInicio()}
     ${stats}
     ${continuar}
     <div class="ini-baixo">${avisos}<div>${proximasMini()}<\/div><\/div>`;
@@ -1677,10 +1686,69 @@ function telaConta(){
       <label for="c-novo">Novo código (mínimo 4 caracteres)<\/label><input id="c-novo" type="password" autocomplete="new-password">
       <button class="btn bloco" onclick="trocarCod(this)">Salvar novo código<\/button>
     <\/div>
+    ${cartaoNovidadesConta()}
     ${(e.whatsapp || e.email) ? `<div class="cartao"><h3>Fale com a escola<\/h3><div class="linha-flex" style="margin-top:12px">
       ${e.whatsapp ? `<a class="btn suave peq" href="https://wa.me/${esc(e.whatsapp)}" target="_blank" rel="noopener">WhatsApp<\/a>` : ''}
       ${e.email ? `<a class="btn linha peq" href="mailto:${esc(e.email)}">${esc(e.email)}<\/a>` : ''}<\/div><\/div>` : ''}
     <button class="btn linha bloco" onclick="sairConta()">Sair do portal<\/button>`;
+}
+
+/* ================= v15 · Novidades da escola: o aluno escolhe por onde recebe (LGPD) ================= */
+function pushPossivel(){ return !!(NO_GOOGLE && window.E4S_API && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window); }
+function ehIOS(){ return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+function naTelaInicio(){ return !!((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone); }
+function cartaoNovidadesConta(){
+  const m = S.p.marketing; if (!m) return '';
+  const pode = pushPossivel(), iosSemApp = ehIOS() && !naTelaInicio();
+  let dica = '';
+  if (!pode && !NO_GOOGLE) dica = 'Para receber notificações no celular, abra o portal pelo endereço <b>english4sure.github.io/portal/novo.html<\/b> e ative aqui.';
+  else if (iosSemApp) dica = 'No iPhone: toque em <b>Compartilhar<\/b> › <b>Adicionar à Tela de Início<\/b>, abra o portal pelo ícone e ative aqui.';
+  else if (!pode) dica = 'Este navegador não aceita notificações. Tente pelo Chrome, Edge ou Safari atualizado.';
+  else if (Notification.permission === 'denied') dica = 'As notificações estão bloqueadas para este site. Libere nas configurações do navegador e tente de novo.';
+  const op = (id, chk, titulo, sub, off) => `<label class="mk-op${off ? ' off' : ''}"><input type="checkbox" id="${id}"${chk ? ' checked' : ''}${off ? ' disabled' : ''}><span>${titulo}<small>${sub}<\/small><\/span><\/label>`;
+  return `<div class="cartao" id="novidades-conta">
+      <h3>Novidades da escola<\/h3>
+      <p class="peq mudo">Eventos, promoções e avisos especiais da English 4Sure. Você escolhe por onde quer receber e pode mudar quando quiser.<\/p>
+      ${op('mk-email', m.email, 'Por e-mail', m.temEmail ? esc(S.p.aluno.email) : 'Sem e-mail no cadastro', !m.temEmail)}
+      ${op('mk-zap', m.whatsapp, 'Pelo WhatsApp, com a Anna da E4S', m.temWhatsApp ? 'Para parar, é só responder SAIR' : 'Sem WhatsApp no cadastro', !m.temWhatsApp)}
+      ${op('mk-cel', m.celular, 'Notificação neste celular ou computador', 'Aparece como aviso na tela, mesmo com o portal fechado', !pode || iosSemApp)}
+      ${dica ? `<p class="mk-dica">${dica}<\/p>` : ''}
+      <button class="btn bloco" style="margin-top:14px" onclick="salvarNovidades(this)">Salvar preferências<\/button>
+    <\/div>`;
+}
+function b64urlBytes(b){ const s = atob(String(b).replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((String(b).length + 3) % 4)); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+function ativarPush(){
+  const chave = S.p.marketing && S.p.marketing.chavePush;
+  if (!pushPossivel() || !chave) return Promise.reject(new Error('Este aparelho não aceita notificações.'));
+  return Notification.requestPermission().then(perm => {
+    if (perm !== 'granted') throw new Error('Para receber, permita as notificações quando o navegador perguntar.');
+    return navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready);
+  }).then(reg => reg.pushManager.getSubscription().then(sub => sub || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64urlBytes(chave) })))
+    .then(sub => api('salvarPush', S.token, sub.toJSON(), (navigator.userAgentData && navigator.userAgentData.platform) || (ehIOS() ? 'iPhone/iPad' : /android/i.test(navigator.userAgent) ? 'Android' : 'Computador')));
+}
+function salvarNovidades(btn){
+  const v = id => !!($(id) && $(id).checked && !$(id).disabled);
+  const quer = { email: v('mk-email'), whatsapp: v('mk-zap'), celular: $('mk-cel') && $('mk-cel').disabled ? !!S.p.marketing.celular : v('mk-cel') };
+  ocupado(btn, 'Salvando…');
+  const precisaPush = v('mk-cel') && !(S.p.marketing.celular && guardar.get('portal_push') === '1');
+  (precisaPush ? ativarPush().then(() => guardar.set('portal_push', '1', guardar.longo())) : Promise.resolve())
+    .then(() => api('preferenciasMarketing', S.token, quer))
+    .then(r => { Object.assign(S.p.marketing, r); guardarDados(S.p); livre(btn); toast('Preferências salvas. Thank you!'); render(); })
+    .catch(e => { livre(btn); tratarErro(e); });
+}
+function respostaNovidades(sim){
+  if (sim) { ir('conta'); setTimeout(() => { const c = $('novidades-conta'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120); return; }
+  S.p.marketing.respondido = true; render();
+  api('preferenciasMarketing', S.token, {}).then(r => { Object.assign(S.p.marketing, r); guardarDados(S.p); }).catch(() => {});
+}
+function cartoesNovidadesInicio(){
+  const m = S.p.marketing, nov = S.p.novidades || [];
+  const pede = m && !m.respondido ? `<div class="cartao" style="box-shadow:0 0 0 2px var(--ambar)"><div class="eyebrow">Novidades da escola<\/div>
+      <h3 style="margin-top:8px">Quer receber as novidades da E4S?<\/h3>
+      <p class="peq mudo">Eventos, promoções e avisos especiais, por e-mail, WhatsApp ou notificação no celular. Só por onde você escolher.<\/p>
+      <div class="linha-flex" style="margin-top:12px"><button class="btn peq" onclick="respostaNovidades(true)">Escolher<\/button><button class="btn linha peq" onclick="respostaNovidades(false)">Agora não<\/button><\/div><\/div>` : '';
+  const lista = nov.length ? `<div class="cartao"><div class="eyebrow">Novidades da escola<\/div>${nov.map(n => `<div class="nov"><h4>${esc(n.titulo)}<\/h4><p class="peq pre">${esc(n.mensagem)}<\/p>${n.link ? `<a class="btn suave peq" style="margin-top:8px" href="${esc(n.link)}" target="_blank" rel="noopener">Saiba mais<\/a>` : ''}<\/div>`).join('')}<\/div>` : '';
+  return pede || lista ? `<div class="ini-sec">${pede}${lista}<\/div>` : '';
 }
 
 function trocarCod(btn){
