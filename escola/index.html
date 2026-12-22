@@ -5,10 +5,16 @@
 <!-- Painel da escola English 4Sure · versão 2026-12-19 · v15 · gerado do Painel.html do Apps Script. Não edite aqui. -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32-v2.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon-v2.png">
+<meta name="apple-mobile-web-app-title" content="Painel E4S">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <title>Painel da escola · English 4Sure</title>
 <script>window.E4S_API = 'https://script.google.com/macros/s/AKfycbx6UqJxNfp20SDhf-_7R9GbslwmUWfXw7ZjTCPqFeU0jAsdsbplzYWKgBMVS3scb1SVhA/exec';</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#231D4F">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -295,6 +301,76 @@ a.lk{text-decoration:none;border-bottom:1.5px solid transparent}a.lk:hover{borde
   #fixados{display:none}
   #buscaBtn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+/* ===== v15 · celular (iPhone): abas embaixo, topo fixo, telas cheias e campos sem zoom ===== */
+#abasCel,#maisCel,.marcaCel{display:none}
+.url,.item .tx small{overflow-wrap:anywhere}
+.cartao,.grade>*{min-width:0}
+button,a,label,select{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media (hover:none){ #buscaBtn kbd{display:none} }
+@media (max-width: 760px){
+  html{-webkit-text-size-adjust:100%}
+  #app{grid-template-columns:1fr}
+  #lado,#menuBtn{display:none!important}
+  main{padding:0 14px calc(98px + env(safe-area-inset-bottom))}
+  .barraT{position:sticky;top:0;z-index:40;margin:0 -14px 14px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;gap:10px;flex-wrap:nowrap;
+    background:rgba(246,243,236,.9);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid rgba(35,29,79,.07)}
+  .marcaCel{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--indigo);color:var(--ambar);font:800 14px Montserrat;flex:none;border:0}
+  #buscaBtn{max-width:none;min-width:0;min-height:42px;padding:10px 14px;border-radius:14px;font-size:15px}
+  #buscaBtn span{min-width:0}
+  #buscaBtn kbd{display:none}
+  .tab{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .topo{margin-bottom:16px;gap:10px}
+  .topo h1{font-size:25px;line-height:1.15}
+  .topo .sub{font-size:14px}
+  .topo .acoes{margin-left:0;width:100%}
+  .topo .acoes .btn{flex:1 1 calc(50% - 8px);justify-content:center}
+  input,select,textarea,.bx-in input{font-size:16px!important}
+  input,select{min-height:44px}
+  .btn{min-height:42px;padding:10px 16px;font-size:13.5px;justify-content:center}
+  .btn.peq{min-height:38px;padding:8px 13px;font-size:12.5px}
+  .item .ac{gap:8px}
+  .tbl{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap}
+  .funil{grid-template-columns:repeat(5,84%);scroll-snap-type:x mandatory;margin:0 -14px;padding:0 14px 8px;scroll-padding:0 14px}
+  .fcol{scroll-snap-align:start}
+  #toast{bottom:calc(88px + env(safe-area-inset-bottom))}
+  /* painel lateral vira tela cheia, com o botão de salvar sempre à vista */
+  #painelLado{width:100%;border-radius:0;padding:0 18px calc(18px + env(safe-area-inset-bottom));box-shadow:none}
+  #painelLado .cab{position:sticky;top:0;z-index:3;background:var(--papel);margin:0 -18px 10px;padding:calc(12px + env(safe-area-inset-top)) 18px 10px;border-bottom:1px solid var(--nevoa)}
+  #painelLado .cab .fechar{width:40px;height:40px;font-size:22px}
+  #painelLado .rodape{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));z-index:3;background:var(--papel);margin:18px -18px 0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--nevoa)}
+  #painelLado .rodape .btn{flex:1 1 auto}
+  #busca{padding:calc(8px + env(safe-area-inset-top)) 8px 8px;align-items:stretch}
+  #busca .bx{display:flex;flex-direction:column;max-height:100%;border-radius:16px}
+  #busca #bRes{overflow:auto;flex:1}
+  .bx-in kbd{display:none}
+  #ferr .barraF{padding:calc(10px + env(safe-area-inset-top)) 12px 10px}
+  #ferr .barraF button{min-height:38px}
+  /* abas fixas embaixo */
+  #abasCel{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.94);
+    -webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-top:1px solid rgba(35,29,79,.08);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  #abasCel button{border:0;background:none;color:var(--grafite);display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0 4px;font:700 10.5px Montserrat;position:relative;border-radius:12px;min-height:50px}
+  #abasCel button svg{width:23px;height:23px}
+  #abasCel button.on{color:var(--indigo)}
+  #abasCel button.on svg{color:var(--indigo);background:#FDF0D2;border-radius:10px;padding:2px 10px;box-sizing:content-box;margin:-2px 0}
+  #abasCel .n{position:absolute;top:2px;left:calc(50% + 6px);background:var(--ambar);color:var(--indigo);border-radius:999px;font:800 10px/16px Montserrat;min-width:16px;padding:0 4px}
+  /* "Mais": todas as telas em grade */
+  #maisCel{display:flex;position:fixed;inset:0;z-index:85;background:rgba(26,21,64,.45);align-items:flex-end}
+  #maisCel.hide{display:none}
+  #maisCel .folha{width:100%;max-height:88%;overflow:auto;background:var(--papel);border-radius:22px 22px 0 0;padding:8px 16px calc(20px + env(safe-area-inset-bottom));animation:sobe .22s ease-out}
+  #maisCel .pega{width:40px;height:5px;border-radius:9px;background:#D9D6E5;margin:4px auto 10px}
+  #maisCel h4{font:700 10.5px Montserrat;letter-spacing:.14em;text-transform:uppercase;color:var(--grafite);margin:14px 4px 8px}
+  .maisG{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .maisG button{border:0;background:#fff;border-radius:14px;padding:14px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:7px;color:var(--indigo);font:700 12px/1.2 Montserrat;position:relative;box-shadow:0 1px 2px rgba(35,29,79,.05);min-height:84px;text-align:center}
+  .maisG button svg{width:24px;height:24px}
+  .maisG button.on{background:var(--ambar)}
+  .maisG .n{position:absolute;top:6px;right:8px;background:var(--ambar);color:var(--indigo);border-radius:999px;font:800 10px/16px Montserrat;min-width:16px;padding:0 4px}
+  .maisG button.on .n{background:var(--indigo);color:var(--ambar)}
+  .maisA{display:flex;gap:8px;flex-wrap:wrap}
+  .maisA .fixo{padding:10px 14px;font-size:12.5px}
+  .maisPe{display:flex;align-items:center;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--nevoa);font-size:12.5px;color:var(--grafite)}
+  .maisPe span{flex:1;min-width:0;overflow-wrap:anywhere}
+}
+@keyframes sobe{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -343,7 +419,7 @@ H204.48L215.42 -81.95Z M284.62 0.0V-90.03H354.62V-70.89H308.86V-19.15H356.34V0.0
     <input id="lEmail" type="email" autocomplete="username" required>
     <label class="rot" for="lSenha">Senha do painel</label>
     <input id="lSenha" type="password" autocomplete="current-password" required>
-    <label class="manter"><input id="lManter" type="checkbox" checked> Manter conectado neste computador (7 dias)</label>
+    <label class="manter"><input id="lManter" type="checkbox" checked> Manter conectado neste aparelho (7 dias)</label>
     <div class="erro-msg" id="lErro"></div>
     <button class="btn ambar bloco" id="lBtn" type="submit">Entrar</button>
     <p class="dica hide" id="lBloq" style="margin-top:12px">Seu navegador está bloqueando o armazenamento deste site, então o login não fica salvo entre as abas. Para liberar no Chrome: Configurações › Privacidade e segurança › Cookies de terceiros › Sites permitidos a usar cookies de terceiros › Adicionar: <b>[*.]googleusercontent.com</b></p>
@@ -361,6 +437,7 @@ H204.48L215.42 -81.95Z M284.62 0.0V-90.03H354.62V-70.89H308.86V-19.15H356.34V0.0
   <main>
     <div class="barraT">
       <button class="btn sec peq" id="menuBtn" onclick="$('lado').classList.toggle('aberto')">☰</button>
+      <button class="marcaCel" onclick="ir('inicio')" title="Início">E4</button>
       <button id="buscaBtn" onclick="abrirBusca()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar aluno, aula, cobrança ou ação…</span><kbd>Ctrl K</kbd></button>
       <div id="fixados"></div>
     </div>
@@ -370,7 +447,9 @@ H204.48L215.42 -81.95Z M284.62 0.0V-90.03H354.62V-70.89H308.86V-19.15H356.34V0.0
     </div>
     <div id="tela"></div>
   </main>
+  <nav id="abasCel" aria-label="Menu"></nav>
 </div>
+<div id="maisCel" class="hide" onclick="if(event.target===this)fecharMais()"><div class="folha"><div class="pega"></div><div id="maisLista"></div></div></div>
 
 <div id="fundo" class="hide" onclick="if(event.target===this)fecharLado()"><div id="painelLado"></div></div>
 <div id="busca" class="hide" onclick="if(event.target===this)fecharBusca()"><div class="bx"><div class="bx-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="bQ" placeholder="Buscar aluno, aula, cobrança, plano ou ação…" autocomplete="off" oninput="buscarDigitado()" onkeydown="teclaBusca(event)"><kbd>Esc</kbd></div><div id="bRes"><p class="bx-dica">Digite pelo menos 2 letras. Dica: abra esta busca de qualquer tela com <b>Ctrl K</b> ou <b>/</b>.</p></div></div></div>
@@ -514,8 +593,26 @@ function desenharMenu(){
   const n = S.badges || {};
   $('nav').innerHTML = MENU.map(([g, itens], gi) => (gi ? `<div class="grupo" title="${g}">${g}<\/div>` : '') + itens.map(([k, t]) =>
     `<button class="${S.tela === k ? 'on' : ''}" onclick="ir('${k}')" title="${t}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[k]}<\/svg>${CURTO[k] || t}${n[k] ? `<span class="n">${n[k]}<\/span>` : ''}<\/button>`).join('')).join('');
-  desenharFixados();
+  desenharFixados(); desenharAbasCel();
 }
+/* v15 · celular: 4 telas do dia a dia + "Mais" com todas as outras */
+const ABAS_CEL = ['inicio', 'agenda', 'planejar', 'alunos'];
+const svgIc = k => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[k]}<\/svg>`;
+function desenharAbasCel(){
+  if (!$('abasCel')) return;
+  const n = S.badges || {}, nome = k => (MENU.flatMap(g => g[1]).find(x => x[0] === k) || [k, k])[1].replace('Planejar aulas', 'Planejar');
+  const resto = MENU.flatMap(g => g[1]).map(x => x[0]).filter(k => ABAS_CEL.indexOf(k) < 0), nMais = resto.reduce((t, k) => t + (n[k] || 0), 0);
+  $('abasCel').innerHTML = ABAS_CEL.map(k => `<button class="${S.tela === k ? 'on' : ''}" onclick="ir('${k}')">${svgIc(k)}${nome(k)}${n[k] ? `<span class="n">${n[k]}<\/span>` : ''}<\/button>`).join('') +
+    `<button class="${ABAS_CEL.indexOf(S.tela) < 0 ? 'on' : ''}" onclick="abrirMais()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/><\/svg>Mais${nMais ? `<span class="n">${nMais}<\/span>` : ''}<\/button>`;
+}
+function abrirMais(){
+  const n = S.badges || {}, f = fixadosAtuais();
+  $('maisLista').innerHTML = (f.length ? `<h4>Atalhos<\/h4><div class="maisA">${f.map(k => { const a = ACOES.find(x => x[0] === k); return a ? `<button class="fixo" onclick="fecharMais();rodarAcao('${k}')">${esc(a[1])}<\/button>` : ''; }).join('')}<button class="fixo ed" onclick="fecharMais();editarFixados()">✎ Escolher<\/button><\/div>` : '') +
+    MENU.map(([g, itens]) => `<h4>${g}<\/h4><div class="maisG">${itens.map(([k, t]) => `<button class="${S.tela === k ? 'on' : ''}" onclick="ir('${k}')">${svgIc(k)}${esc(t)}${n[k] ? `<span class="n">${n[k]}<\/span>` : ''}<\/button>`).join('')}<\/div>`).join('') +
+    `<div class="maisPe"><span>${esc($('quem').textContent || '')}<\/span><button class="btn sec peq" onclick="fecharMais();sair()">Sair<\/button><\/div>`;
+  $('maisCel').classList.remove('hide');
+}
+function fecharMais(){ $('maisCel').classList.add('hide'); }
 /* v15 · ações rápidas: aparecem na busca (Ctrl K) e podem ser fixadas no topo */
 const ACOES = [
   ['planejar', 'Planejar aula', () => planejar()],
@@ -549,7 +646,7 @@ function editarFixados(){
 function topo(titulo, sub, acoes){ $('tTitulo').textContent = titulo; $('tSub').innerHTML = sub || ''; $('tAcoes').innerHTML = acoes || ''; }
 function ir(t){
   if (!MENU.flatMap(g => g[1]).some(x => x[0] === t)) t = 'inicio';
-  S.tela = t; ARM.set('painel_tela', t); ABA_URL.gravar(t); $('lado').classList.remove('aberto'); desenharMenu();
+  S.tela = t; ARM.set('painel_tela', t); ABA_URL.gravar(t); $('lado').classList.remove('aberto'); fecharMais(); desenharMenu();
   $('tela').innerHTML = carga(); topo(MENU.flatMap(g => g[1]).find(x => x[0] === t)[1], '', '');
   ({ inicio: telaInicio, agenda: telaAgenda, planejar: telaPlanejar, homework: telaHomework, alunos: telaAlunos, contratos: telaContratos,
      professores: telaProfessores, avaliacoes: telaAvaliacoes, funil: telaFunil, simulados: telaSimulados, campanhas: telaCampanhas, financeiro: telaFinanceiro, ia: telaIA, conteudos: telaConteudos, turmas: telaTurmas, config: telaConfig })[t]();
