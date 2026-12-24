@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<!-- Painel da escola English 4Sure · versão 2026-12-19 · v15 · gerado do Painel.html do Apps Script. Não edite aqui. -->
+<!-- Painel da escola English 4Sure · versão 2026-12-24 · v16 · gerado do Painel.html do Apps Script. Não edite aqui. -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32-v2.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon-v2.png">
@@ -532,7 +532,7 @@ function preCarregar(){
     setTimeout(() => { if (!MEMO[fn]) api(fn).then(d => guardarMemo(fn, d)).catch(() => {}); }, 300 + i * 150));
 }
 function api(fn, ...args){
-  const leitura = LEITURAS.indexOf(fn) >= 0 || fn === 'painelLinks' || fn === 'painelTabela' || fn === 'painelAvaliacoes' || fn === 'painelBoletimPrevia';
+  const leitura = LEITURAS.indexOf(fn) >= 0 || fn === 'painelLinks' || fn === 'painelTabela' || fn === 'painelAvaliacoes' || fn === 'painelBoletimPrevia' || ['painelAprendizagem', 'painelAprendizagemFicha', 'painelAprendizagemPrevia'].indexOf(fn) >= 0;
   return chamar('painelChamar', [TOKEN, fn, args]).then(r => { if (!leitura) limparMemo(); return r; }).catch(e => {
     const m = String(e && e.message || e);
     if (/SESSAO_EXPIRADA/.test(m)) { pedirLogin('Sua sessão terminou. Entre de novo.'); throw new Error('Entre de novo para continuar.'); }
@@ -574,6 +574,7 @@ const IC = {
   funil: '<path d="M3 4h18l-7 8v6l-4 2v-8z"/>',
   simulados: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/><circle cx="17" cy="17" r="0"/>',
   avaliacoes: '<circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5 7 21l5-2.5 5 2.5-1.5-7.5"/><path d="m10 9 1.5 1.5L14.5 7.5"/>',
+  aprendizagem: '<path d="M4 20h4v-5H4zM10 20h4V10h-4zM16 20h4V5h-4z"/>',
   contratos: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 13h7M9 17h4"/><path d="M14 3v5h5"/>',
   professores: '<circle cx="12" cy="7" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/><path d="M15 15l2 2 3-3"/>',
   financeiro: '<rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M2.5 10h19"/><circle cx="16.5" cy="14.5" r="1.5"/>',
@@ -584,11 +585,11 @@ const IC = {
 };
 const MENU = [
   ['Dia a dia', [['inicio','Início'],['agenda','Agenda'],['planejar','Planejar aulas'],['homework','Homework']]],
-  ['Pessoas', [['alunos','Alunos'],['avaliacoes','Avaliações'],['funil','Funil de matrículas'],['contratos','Contratos'],['professores','Professores']]],
+  ['Pessoas', [['alunos','Alunos'],['avaliacoes','Avaliações'],['aprendizagem','Relatório do aluno'],['funil','Funil de matrículas'],['contratos','Contratos'],['professores','Professores']]],
   ['Escola', [['financeiro','Financeiro'],['ia','Anna'],['conteudos','Conteúdos'],['simulados','Simulados'],['campanhas','Campanhas'],['turmas','Turmas']]],
   ['Sistema', [['config','Configurações']]]
 ];
-const CURTO = { planejar: 'Planejar', funil: 'Funil', config: 'Ajustes' };
+const CURTO = { planejar: 'Planejar', aprendizagem: 'Relatórios', funil: 'Funil', config: 'Ajustes' };
 function desenharMenu(){
   const n = S.badges || {};
   $('nav').innerHTML = MENU.map(([g, itens], gi) => (gi ? `<div class="grupo" title="${g}">${g}<\/div>` : '') + itens.map(([k, t]) =>
@@ -621,6 +622,7 @@ const ACOES = [
   ['mensalidades', 'Gerar mensalidades', () => { ir('financeiro'); setTimeout(() => gerarMes(String(new Date().getMonth() + 1).padStart(2, '0') + '/' + new Date().getFullYear()), 50); }],
   ['avulsa', 'Cobrança avulsa', () => { ir('financeiro'); setTimeout(() => gerarMes(String(new Date().getMonth() + 1).padStart(2, '0') + '/' + new Date().getFullYear(), 'avulsa'), 50); }],
   ['notas', 'Lançar notas', () => ir('avaliacoes')],
+  ['aprendizagem', 'Relatórios de aprendizagem', () => ir('aprendizagem')],
   ['corrigir', 'Corrigir homework', () => ir('homework')],
   ['campanha', 'Nova campanha', () => { ir('campanhas'); setTimeout(() => editarCampanha(), 300); }],
   ['interessado', 'Novo interessado', () => { ir('funil'); setTimeout(() => editarInteressado(), 50); }],
@@ -649,7 +651,7 @@ function ir(t){
   S.tela = t; ARM.set('painel_tela', t); ABA_URL.gravar(t); $('lado').classList.remove('aberto'); fecharMais(); desenharMenu();
   $('tela').innerHTML = carga(); topo(MENU.flatMap(g => g[1]).find(x => x[0] === t)[1], '', '');
   ({ inicio: telaInicio, agenda: telaAgenda, planejar: telaPlanejar, homework: telaHomework, alunos: telaAlunos, contratos: telaContratos,
-     professores: telaProfessores, avaliacoes: telaAvaliacoes, funil: telaFunil, simulados: telaSimulados, campanhas: telaCampanhas, financeiro: telaFinanceiro, ia: telaIA, conteudos: telaConteudos, turmas: telaTurmas, config: telaConfig })[t]();
+     professores: telaProfessores, avaliacoes: telaAvaliacoes, aprendizagem: telaAprendizagem, funil: telaFunil, simulados: telaSimulados, campanhas: telaCampanhas, financeiro: telaFinanceiro, ia: telaIA, conteudos: telaConteudos, turmas: telaTurmas, config: telaConfig })[t]();
   window.scrollTo(0, 0);
 }
 function iniciar(){
@@ -1089,6 +1091,87 @@ function salvarSemestre(){
     pesoMeio: v('sPesoM'), pesoFinal: v('sPesoF'), mediaMinima: v('sMedia'), avisoDias: v('sAviso') })
     .then(r => { fecharLado(); toast('Calendário de provas salvo.'); S.avSem = r.sem; telaAvaliacoes(); })
     .catch(e => { $('fErro').textContent = e.message; $('fSalvar').disabled = false; });
+}
+
+/* ================= RELATÓRIO DO ALUNO (aprendizagem, CEFR) ================= */
+function telaAprendizagem(){
+  topo('Relatório do aluno', 'O que cada aluno aprendeu no mês e quanto falta para o próximo nível do CEFR.', '');
+  api('painelAprendizagem', S.aprRef || '').then(desenharApr).catch(e => { $('tela').innerHTML = `<div class="cartao">${esc(e.message)}<\/div>`; });
+}
+function desenharApr(d){
+  if (S.tela !== 'aprendizagem') return;
+  S.apr = d; S.aprRef = d.ref;
+  const al = d.alunos, rev = al.filter(a => a.revisado || a.enviado).length, dia = br(d.fim).slice(0, 5);
+  const estado = a => a.enviado ? `<span class="chip ok">Enviado ${br(a.enviado).slice(0, 5)}<\/span>` : a.revisado ? '<span class="chip indigo">Revisado<\/span>' : '<span class="chip alerta">Falta revisar<\/span>';
+  $('tela').innerHTML = `
+    <div class="cartao" style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px">
+      <label style="font-size:12px;color:var(--grafite)">Mês<br><select id="aprMes" onchange="S.aprRef=this.value;telaAprendizagem()" style="margin-top:4px;min-width:170px">${d.meses.map(m => `<option value="${m.ref}" ${m.ref === d.ref ? 'selected' : ''}>${esc(m.nome)}<\/option>`).join('')}<\/select><\/label>
+      <div><small style="color:var(--grafite)">Revisados<\/small><br><b>${rev} de ${al.length}<\/b><\/div>
+      <div><small style="color:var(--grafite)">Envio<\/small><br><b>${d.ligada ? dia + ', às 20h45' : 'Automático desligado'}<\/b><\/div>
+      ${d.ligada ? '' : '<button class="btn ambar" id="aprLigar" onclick="ligarApr()">Ligar o envio automático<\/button>'}
+    <\/div>
+    <div class="cartao"><h3>Alunos<span class="extra">${al.length}<\/span><\/h3><div class="lista">${al.length ? al.map(a => `
+      <div class="item"><div class="tx"><b>${esc(a.nome)}${a.nivel ? ` <span class="chip">${esc(a.nivel)}<\/span>` : ''}<\/b>
+        <small>${!a.nivel ? 'Sem nível: defina em Turmas' : a.alvo ? `${a.feitos} de ${a.total} objetivos do ${a.alvo}${a.novos ? ' · ' + pl(a.novos, 'novo', 'novos') + ' no mês' : ''}` : 'Nível mais alto do CEFR'} · ${pl(a.aulas, 'aula', 'aulas')} no mês<\/small><\/div>
+        <div class="ac">${estado(a)}
+          ${a.nivel ? `<button class="btn peq" onclick="revisarApr('${esc(a.id)}')">Revisar<\/button><button class="btn sec peq" onclick="previaApr('${esc(a.id)}')">Ver relatório<\/button>` : `<button class="btn sec peq" onclick="ir('turmas')">Definir nível<\/button>`}<\/div><\/div>`).join('') : '<div class="vazio">Nenhum aluno ativo neste mês.<\/div>'}<\/div><\/div>
+    <p style="font-size:12px;color:var(--grafite);margin-top:10px">Só o relatório revisado vai para o aluno. Três dias antes do fim do mês, você recebe um e-mail com os que faltam. O que for revisado até o dia 3 do mês seguinte ainda sai, às 20h45.<\/p>`;
+}
+function ligarApr(){
+  $('aprLigar').disabled = true;
+  api('painelLigarAutomacao', 'aprendizagem', true).then(() => { toast('Envio automático ligado.'); telaAprendizagem(); }).catch(e => { falhou(e); if ($('aprLigar')) $('aprLigar').disabled = false; });
+}
+function revisarApr(id){
+  const ref = S.apr.ref;
+  abrirLado(`<div class="cab"><h2>Revisar relatório<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>${carga()}`);
+  api('painelAprendizagemFicha', id, ref).then(f => {
+    const op = [['nao', 'A começar'], ['pratica', 'Em prática'], ['ok', 'Conquistado']];
+    abrirLado(`<div class="cab"><h2>${esc(f.nome)}<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>
+      <div style="color:var(--grafite);font-size:13px">Relatório de ${esc(f.mes)} · nível ${esc(f.nivel)}${f.alvo ? ' a caminho do ' + f.alvo : ''}<\/div>
+      ${f.enviado ? '<div class="nota">Este relatório já foi enviado. As mudanças só chegam ao aluno se você enviar de novo.<\/div>' : ''}
+      ${f.habilidades.map(h => `<div class="cartao" style="margin-top:12px"><h3>${h.nome}<span class="extra">${h.pt}<\/span><\/h3>${h.itens.map(x => `
+        <label style="display:grid;grid-template-columns:minmax(0,1fr) 156px;gap:10px;align-items:center;padding:6px 0;font-size:13px"><span>${esc(x.txt)}<\/span><select data-cod="${x.cod}">${op.map(o => `<option value="${o[0]}" ${o[0] === x.sit ? 'selected' : ''}>${o[1]}<\/option>`).join('')}<\/select><\/label>`).join('')}<\/div>`).join('')}
+      ${f.alvo ? `<label class="rot">Horas de aula no nível ${esc(f.nivel)} até ${br(f.ate).slice(0, 5)} <em>(preencha uma vez; depois o portal soma sozinho)<\/em><\/label><input id="aprHoras" inputmode="decimal" placeholder="em branco: o relatório sai sem a previsão" value="${f.horasNivel === null ? '' : String(f.horasNivel).replace('.', ',')}">` : ''}
+      <label class="rot">Resumo do mês<\/label><textarea id="aprResumo" rows="4" maxlength="${f.limites.resumo}">${esc(f.resumo)}<\/textarea>
+      <label class="rot">Foco do próximo mês<\/label><textarea id="aprFoco" rows="2" maxlength="${f.limites.foco}">${esc(f.foco)}<\/textarea>
+      <label class="rot">Recado do teacher <em>(opcional)<\/em><\/label><textarea id="aprRecado" rows="3" maxlength="${f.limites.recado}">${esc(f.recado)}<\/textarea>
+      <div class="erro-msg" id="fErro"><\/div>
+      <div class="rodape"><button class="btn ambar" id="fSalvar" onclick="salvarApr('${esc(id)}')">Salvar como revisado<\/button><button class="btn sec" onclick="fecharLado()">Cancelar<\/button><\/div>`);
+  }).catch(e => { fecharLado(); falhou(e); });
+}
+function salvarApr(id){
+  const v = x => ($(x) || {}).value || '', objetivos = {};
+  document.querySelectorAll('#painelLado select[data-cod]').forEach(s => objetivos[s.dataset.cod] = s.value);
+  $('fSalvar').disabled = true;
+  api('painelSalvarAprendizagem', id, S.apr.ref, { objetivos: objetivos, horas: v('aprHoras'), resumo: v('aprResumo'), foco: v('aprFoco'), recado: v('aprRecado') })
+    .then(() => { fecharLado(); toast('Relatório revisado.'); telaAprendizagem(); })
+    .catch(e => { $('fErro').textContent = e.message; $('fSalvar').disabled = false; });
+}
+function previaApr(id){
+  const a = S.apr.alunos.find(x => x.id === id), cab = `<div class="cab"><h2>${esc(a.nome)}<\/h2><button class="fechar" onclick="fecharLado()">×<\/button><\/div>`;
+  abrirLado(cab + carga());
+  api('painelAprendizagemPrevia', id, S.apr.ref).then(r => {
+    const pode = S.apr.terminou && a.revisado;
+    abrirLado(`${cab}<div style="display:flex;gap:8px;margin-bottom:10px"><button class="btn peq" id="aprPdf">PDF<\/button><button class="btn sec peq" id="aprEmail">E-mail<\/button><\/div>
+      <iframe id="ifApr" title="Prévia do relatório" style="width:100%;height:66vh;border:1px solid var(--nevoa);border-radius:10px;background:#fff"><\/iframe>
+      ${pode ? '' : `<p style="font-size:12px;color:var(--grafite)">${S.apr.terminou ? 'Revise o relatório para poder enviar.' : 'O envio para o aluno abre em ' + br(S.apr.fim).slice(0, 5) + ', depois da sua revisão.'}<\/p>`}
+      <div class="rodape">${pode ? `<button class="btn ambar" onclick="enviarApr('${esc(id)}')">${a.enviado ? 'Enviar de novo' : 'Enviar para o aluno'}<\/button>` : ''}<button class="btn sec" id="aprTeste" onclick="testarApr('${esc(id)}')">Enviar teste para mim<\/button><\/div>`);
+    const f = $('ifApr');
+    const ver = t => { $('aprPdf').className = 'btn peq' + (t === 'html' ? '' : ' sec'); $('aprEmail').className = 'btn peq' + (t === 'email' ? '' : ' sec');
+      f.onload = () => { try { f.contentDocument.body.style.zoom = t === 'html' ? String(Math.min(1, (f.clientWidth - 20) / 794)) : '1'; } catch (e) {} };
+      f.srcdoc = r[t]; };
+    $('aprPdf').onclick = () => ver('html'); $('aprEmail').onclick = () => ver('email'); ver('html');
+  }).catch(e => { fecharLado(); falhou(e); });
+}
+function testarApr(id){
+  $('aprTeste').disabled = true;
+  api('painelEnviarAprendizagem', id, S.apr.ref, true).then(r => toast('Teste enviado para ' + r.para + '.')).catch(falhou).then(() => { if ($('aprTeste')) $('aprTeste').disabled = false; });
+}
+function enviarApr(id){
+  const a = S.apr.alunos.find(x => x.id === id);
+  confirmar('Enviar relatório', `${esc(a.nome)} recebe em ${esc(a.email || 'sem e-mail')} o relatório de ${esc(S.apr.mes)} com o PDF em anexo.`, 'Enviar', () => {
+    api('painelEnviarAprendizagem', id, S.apr.ref, false).then(r => { fecharLado(); toast('Enviado para ' + r.para + '.'); telaAprendizagem(); }).catch(e => { fecharLado(); falhou(e); });
+  });
 }
 
 /* ================= HOMEWORK ================= */
